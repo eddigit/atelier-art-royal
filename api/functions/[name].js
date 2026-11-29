@@ -1,6 +1,6 @@
 import { requireAuth, requireAdmin } from '../lib/auth.js';
 import { createBugTicket, reportAlert, alertFromError, ensureSupportTable } from '../lib/support.js';
-import { sendEmail } from '../lib/ses.js';
+import { sendEmail } from '../lib/mailer.js';
 import { query } from '../lib/db.js';
 import { emailLayout, goldButton, SITE_URL } from '../lib/emailTemplate.js';
 

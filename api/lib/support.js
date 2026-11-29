@@ -12,9 +12,9 @@
  */
 import crypto from 'crypto';
 import { query } from './db.js';
-import { sendEmail, setEmailFailureHook } from './ses.js';
+import { sendEmail, setEmailFailureHook } from './mailer.js';
 
-const ALERT_EMAILS = (process.env.ALERT_EMAILS || process.env.SES_FROM_EMAIL || 'contact@artroyal.fr')
+const ALERT_EMAILS = (process.env.ALERT_EMAILS || process.env.SMTP_USER || 'contact@artroyal.fr')
   .split(',')
   .map((s) => s.trim())
   .filter(Boolean);
@@ -123,7 +123,7 @@ export async function reportAlert({ source, title, detail, page_url, user_agent 
         console.error('[support] cannot store alert:', dbErr.message);
       }
       if (shouldEmail) {
-        await notify(`[Art Royal] ALERTE ${source} : ${String(title).slice(0, 120)}`, [
+        await notify(`[Art Royal] Alerte ${source} : ${String(title).slice(0, 90)}`, [
           ['Source', source],
           ['Erreur', title],
           ['Page / route', page_url || '-'],
@@ -152,7 +152,7 @@ export function alertFromError(source, req, error) {
 setEmailFailureHook(({ to, subject, error }) =>
   reportAlert({
     source: 'email',
-    title: `Envoi e-mail échoué : ${String(error).replace(/[\w.+-]+@[\w.-]+/g, '<adresse>')}`,
+    title: `E-mail non envoyé : ${String(error).replace(/[\w.+-]+@[\w.-]+/g, '').slice(0, 80)}`,
     detail: `Destinataire : ${to}\nSujet : ${subject}\nErreur : ${error}`,
   })
 );

@@ -1,5 +1,5 @@
 import { alertFromError } from '../lib/support.js';
-import { sendEmail } from '../lib/ses.js';
+import { sendEmail } from '../lib/mailer.js';
 
 function cors(res) {
   res.setHeader('Access-Control-Allow-Origin', '*');
