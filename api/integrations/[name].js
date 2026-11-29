@@ -1,3 +1,4 @@
+import { requireAdmin } from '../lib/auth.js';
 import { alertFromError } from '../lib/support.js';
 import { sendEmail } from '../lib/mailer.js';
 
@@ -15,7 +16,13 @@ function stub(name) {
 }
 
 async function handleSendEmail(req, res) {
-  const { to, subject, body, html } = req.body;
+  if (req.method !== 'POST') {
+    res.setHeader('Allow', 'POST, OPTIONS');
+    return res.status(405).json({ error: 'Method not allowed' });
+  }
+  if (!requireAdmin(req, res)) return;
+
+  const { to, subject, body, html } = req.body || {};
   if (!to || !subject) return res.status(400).json({ error: 'to and subject required' });
 
   const result = await sendEmail({
