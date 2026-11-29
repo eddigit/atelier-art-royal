@@ -2,7 +2,7 @@
 // All emails use this consistent layout with logo, header, and footer.
 
 const LOGO_URL = 'https://res.cloudinary.com/dezvsjtz5/image/upload/v1774512031/artroyal/logo.png';
-const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || 'https://artroyal.fr';
+const SITE_URL = process.env.SHOP_URL || 'https://artroyal.fr';
 
 function emailLayout({ title, body }) {
   return `<!DOCTYPE html>

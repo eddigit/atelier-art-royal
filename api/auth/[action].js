@@ -3,7 +3,7 @@ import bcrypt from 'bcryptjs';
 import jwt from 'jsonwebtoken';
 import { query } from '../lib/db.js';
 import { signToken, verifyToken, requireAuth } from '../lib/auth.js';
-import { sendEmail } from '../lib/ses.js';
+import { sendEmail } from '../lib/mailer.js';
 import { emailLayout, goldButton, SITE_URL } from '../lib/emailTemplate.js';
 
 function cors(res) {
