@@ -20,7 +20,7 @@ const ALERT_EMAILS = (process.env.ALERT_EMAILS || process.env.SMTP_USER || 'cont
   .filter(Boolean);
 const ALERT_DEDUP_MINUTES = 60;
 const ALERT_MAX_EMAILS_PER_HOUR = 10;
-const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || 'https://artroyal.fr';
+const SITE_URL = process.env.SHOP_URL || 'https://artroyal.fr';
 
 let tableReady = false;
 
