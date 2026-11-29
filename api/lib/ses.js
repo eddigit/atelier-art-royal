@@ -3,6 +3,26 @@
  * Works on Vercel serverless without extra dependencies.
  */
 import crypto from 'crypto';
+import nodemailer from 'nodemailer';
+
+// Preferred transport: the shop's own OVH mailbox over SMTP (no Amazon account needed).
+// Enabled as soon as SMTP_HOST / SMTP_USER / SMTP_PASS are set in Vercel; SES stays as fallback.
+const SMTP_HOST = process.env.SMTP_HOST;
+const SMTP_USER = process.env.SMTP_USER;
+const SMTP_PASS = process.env.SMTP_PASS;
+const SMTP_PORT = Number(process.env.SMTP_PORT || 465);
+let smtpTransport = null;
+function getSmtp() {
+  if (!SMTP_HOST || !SMTP_USER || !SMTP_PASS) return null;
+  if (!smtpTransport) {
+    smtpTransport = nodemailer.createTransport({
+      host: SMTP_HOST, port: SMTP_PORT, secure: SMTP_PORT === 465,
+      auth: { user: SMTP_USER, pass: SMTP_PASS },
+      connectionTimeout: 8000, greetingTimeout: 8000, socketTimeout: 10000,
+    });
+  }
+  return smtpTransport;
+}
 
 const REGION = process.env.AWS_SES_REGION || 'eu-north-1';
 const ACCESS_KEY = process.env.AWS_SES_ACCESS_KEY_ID;
@@ -38,6 +58,20 @@ async function failed(result, to, subject, noAlert) {
  * Send an email via SES API (v1 Action=SendEmail)
  */
 export async function sendEmail({ to, subject, bodyHtml, bodyText, from, replyTo, noAlert = false }) {
+  const smtp = getSmtp();
+  if (smtp) {
+    try {
+      const info = await smtp.sendMail({
+        from: `"Atelier Art Royal" <${SMTP_USER}>`, to, subject,
+        html: bodyHtml || undefined, text: bodyText || undefined, replyTo: replyTo || undefined,
+      });
+      console.log(`Email sent via SMTP: ${info.messageId}`);
+      return { success: true, messageId: info.messageId, transport: 'smtp' };
+    } catch (err) {
+      console.error(`SMTP error: ${err.message}`);
+      return failed({ success: false, error: `SMTP: ${err.message}` }, to, subject, noAlert);
+    }
+  }
   if (!ACCESS_KEY || !SECRET_KEY) {
     console.error('SES credentials not configured');
     return failed({ success: false, error: 'SES not configured' }, to, subject, noAlert);
