@@ -24,13 +24,23 @@ function getSignatureKey(key, dateStamp, region, service) {
   return hmac(kService, 'aws4_request');
 }
 
+// Optional hook called when a send fails (set by lib/support.js → e-mail alert)
+let emailFailureHook = null;
+export function setEmailFailureHook(fn) { emailFailureHook = fn; }
+async function failed(result, to, subject, noAlert) {
+  if (!noAlert && emailFailureHook) {
+    try { await emailFailureHook({ to, subject, error: result.error }); } catch { /* never break sending */ }
+  }
+  return result;
+}
+
 /**
  * Send an email via SES API (v1 Action=SendEmail)
  */
-export async function sendEmail({ to, subject, bodyHtml, bodyText, from, replyTo }) {
+export async function sendEmail({ to, subject, bodyHtml, bodyText, from, replyTo, noAlert = false }) {
   if (!ACCESS_KEY || !SECRET_KEY) {
     console.error('SES credentials not configured');
-    return { success: false, error: 'SES not configured' };
+    return failed({ success: false, error: 'SES not configured' }, to, subject, noAlert);
   }
 
   const fromAddr = from || FROM_EMAIL;
@@ -98,10 +108,10 @@ export async function sendEmail({ to, subject, bodyHtml, bodyText, from, replyTo
     } else {
       const errorMsg = text.match(/<Message>([^<]+)<\/Message>/)?.[1] || text.slice(0, 200);
       console.error(`SES error: ${errorMsg}`);
-      return { success: false, error: errorMsg };
+      return failed({ success: false, error: errorMsg }, to, subject, noAlert);
     }
   } catch (err) {
     console.error('SES fetch error:', err);
-    return { success: false, error: err.message };
+    return failed({ success: false, error: err.message }, to, subject, noAlert);
   }
 }

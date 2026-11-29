@@ -1,4 +1,5 @@
-import { requireAuth } from '../lib/auth.js';
+import { requireAuth, requireAdmin } from '../lib/auth.js';
+import { createBugTicket, reportAlert, alertFromError, ensureSupportTable } from '../lib/support.js';
 import { sendEmail } from '../lib/ses.js';
 import { query } from '../lib/db.js';
 import { emailLayout, goldButton, SITE_URL } from '../lib/emailTemplate.js';
@@ -363,6 +364,57 @@ async function notifyLeadCreated(req, res) {
   return res.status(200).json({ success: true, results });
 }
 
+// === Support : tickets (admin) & erreurs navigateur ===
+async function createSupportTicket(req, res) {
+  const user = requireAdmin(req, res);
+  if (!user) return;
+  const { title, description, priority, page_url } = req.body || {};
+  if (!title || !String(title).trim()) return res.status(400).json({ error: 'Titre requis' });
+  const t = await createBugTicket({
+    title: String(title).trim(), description, priority, page_url,
+    user_agent: req.headers['user-agent'], reporter_email: user.email,
+  });
+  return res.status(201).json(t);
+}
+
+async function listSupportTickets(req, res) {
+  const user = requireAdmin(req, res);
+  if (!user) return;
+  await ensureSupportTable();
+  const status = (req.body || {}).status;
+  const r = status
+    ? await query(`SELECT * FROM support_tickets WHERE status = $1 ORDER BY last_seen_at DESC LIMIT 200`, [status])
+    : await query(`SELECT * FROM support_tickets ORDER BY (status = 'open') DESC, last_seen_at DESC LIMIT 200`);
+  return res.status(200).json(r.rows);
+}
+
+async function updateSupportTicket(req, res) {
+  const user = requireAdmin(req, res);
+  if (!user) return;
+  const { id, status } = req.body || {};
+  if (!id || !['open', 'in_progress', 'resolved'].includes(status)) {
+    return res.status(400).json({ error: 'id et status (open|in_progress|resolved) requis' });
+  }
+  await ensureSupportTable();
+  const r = await query(`UPDATE support_tickets SET status = $1, updated_at = NOW() WHERE id = $2 RETURNING *`, [status, id]);
+  if (!r.rows.length) return res.status(404).json({ error: 'Ticket introuvable' });
+  return res.status(200).json(r.rows[0]);
+}
+
+// Public, but de-duplicated and capped in lib/support.js
+async function reportClientError(req, res) {
+  const { message, stack, page_url } = req.body || {};
+  if (!message) return res.status(400).json({ error: 'message requis' });
+  await reportAlert({
+    source: 'browser',
+    title: String(message).slice(0, 300),
+    detail: String(stack || '').slice(0, 2000),
+    page_url: String(page_url || '').slice(0, 500),
+    user_agent: req.headers['user-agent'],
+  });
+  return res.status(204).end();
+}
+
 // === Stub functions (remaining) ===
 function stub(name) {
   return async (_req, res) => {
@@ -377,6 +429,10 @@ const HANDLERS = {
   sendOrderConfirmation,
   notifyOrderStatus,
   notifyLeadCreated,
+  createSupportTicket,
+  listSupportTickets,
+  updateSupportTicket,
+  reportClientError,
   generateInvoice: stub('generateInvoice'),
   generateQuotePdf: stub('generateQuotePdf'),
   aiChat: stub('aiChat'),
@@ -400,6 +456,7 @@ export default async function handler(req, res) {
     return await fn(req, res);
   } catch (error) {
     console.error('Function error:', error);
+    await alertFromError(`function ${req.query?.name || ''}`.trim(), req, error);
     return res.status(500).json({ error: error.message });
   }
 }

@@ -1,3 +1,4 @@
+import { alertFromError } from '../lib/support.js';
 import { sendEmail } from '../lib/ses.js';
 
 function cors(res) {
@@ -44,6 +45,7 @@ export default async function handler(req, res) {
     return await fn(req, res);
   } catch (error) {
     console.error('Integration error:', error);
+    await alertFromError(`integration ${req.query?.name || ''}`.trim(), req, error);
     return res.status(500).json({ error: error.message });
   }
 }

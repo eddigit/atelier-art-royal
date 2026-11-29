@@ -11,6 +11,7 @@ import {
   isSafeColumn,
   PROTECTED_COLUMNS,
 } from '../lib/helpers.js';
+import { alertFromError } from '../lib/support.js';
 
 // Tables reserved to admins for every method (customer data / back-office)
 const ADMIN_ONLY_ENTITIES = new Set(['users', 'production_items', 'business_opportunities']);
@@ -222,7 +223,10 @@ export default async function handler(req, res) {
     return res.status(405).json({ error: `Method ${req.method} not allowed` });
   } catch (error) {
     const status = error.statusCode || 500;
-    if (status === 500) console.error('Entity API error:', error);
+    if (status === 500) {
+      console.error('Entity API error:', error);
+      await alertFromError(`api ${req.query?.entity || ''}`.trim(), req, error);
+    }
     return res.status(status).json({ error: error.message || 'Internal server error', code: error.code });
   }
 }

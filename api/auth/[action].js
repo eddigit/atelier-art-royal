@@ -1,3 +1,4 @@
+import { alertFromError } from '../lib/support.js';
 import bcrypt from 'bcryptjs';
 import jwt from 'jsonwebtoken';
 import { query } from '../lib/db.js';
@@ -211,6 +212,7 @@ export default async function handler(req, res) {
     }
   } catch (error) {
     console.error('Auth error:', error);
+    await alertFromError(`auth ${req.query?.action || ''}`.trim(), req, error);
     return res.status(500).json({ error: 'Internal server error' });
   }
 }

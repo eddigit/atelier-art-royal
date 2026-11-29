@@ -2,7 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { useQuery } from '@tanstack/react-query';
 import { base44 } from '@/api/base44Client';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
-import { AlertCircle, LayoutDashboard, Package, Users, Factory, ShoppingCart, Award, Warehouse, Star, Sparkles, Building2, GraduationCap, Home, TrendingUp, ClipboardList, Grid, Briefcase, MessageCircle, Download, Key, BookOpen, UserCog } from 'lucide-react';
+import { AlertCircle, LayoutDashboard, Package, Users, Factory, ShoppingCart, Award, Warehouse, Star, Sparkles, Building2, GraduationCap, Home, TrendingUp, ClipboardList, Grid, Briefcase, MessageCircle, Download, Key, BookOpen, UserCog, LifeBuoy } from 'lucide-react';
 import AdminDashboard from './AdminDashboard';
 import AdminProducts from './AdminProducts';
 import AdminCustomers from './AdminCustomers';
@@ -26,6 +26,7 @@ import AdminSecrets from './AdminSecrets';
 import AdminDocumentation from './AdminDocumentation';
 import AdminProductRelations from './AdminProductRelations';
 import AdminUsers from './AdminUsers';
+import AdminSupport from './AdminSupport';
 
 export default function AdminPanel() {
   const urlParams = new URLSearchParams(window.location.search);
@@ -129,6 +130,10 @@ export default function AdminPanel() {
           <TabsTrigger value="stock" className="flex flex-col items-center justify-center gap-2 py-4 px-3 rounded-none border border-border data-[state=active]:bg-primary data-[state=active]:text-primary-foreground">
             <Warehouse className="w-5 h-5" />
             <span className="text-xs font-medium">Stocks</span>
+          </TabsTrigger>
+          <TabsTrigger value="support" className="flex flex-col items-center justify-center gap-2 py-4 px-3 rounded-none border border-border data-[state=active]:bg-primary data-[state=active]:text-primary-foreground">
+            <LifeBuoy className="w-5 h-5" />
+            <span className="text-xs font-medium">Support</span>
           </TabsTrigger>
           <TabsTrigger value="inventory" className="flex flex-col items-center justify-center gap-2 py-4 px-3 rounded-none border border-border data-[state=active]:bg-primary data-[state=active]:text-primary-foreground">
             <ClipboardList className="w-5 h-5" />
@@ -238,6 +243,10 @@ export default function AdminPanel() {
 
         <TabsContent value="analytics" className="space-y-4">
           <AdminAnalytics />
+        </TabsContent>
+
+        <TabsContent value="support" className="space-y-4">
+          <AdminSupport />
         </TabsContent>
 
         <TabsContent value="inventory" className="space-y-4">
