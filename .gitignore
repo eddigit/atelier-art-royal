@@ -34,3 +34,4 @@ dist-ssr
 scripts/downloaded-images/
 scripts/id-mapping.json
 scripts/image-url-mapping.json
+base44/.app.jsonc
