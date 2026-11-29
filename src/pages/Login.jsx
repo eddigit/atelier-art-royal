@@ -13,7 +13,21 @@ import { createPageUrl } from '@/utils';
 export default function Login() {
   const navigate = useNavigate();
   const [searchParams] = useSearchParams();
-  const returnUrl = searchParams.get('returnUrl') || '/';
+  // After login: go to the customer account, unless the user was sent here from a
+  // specific page (checkout, product…). Only same-site paths are accepted.
+  const returnUrl = (() => {
+    const raw = searchParams.get('returnUrl');
+    if (!raw) return '/Account';
+    try {
+      const u = new URL(raw, window.location.origin);
+      if (u.origin !== window.location.origin) return '/Account';
+      const path = u.pathname + u.search;
+      if (path === '/' || /^\/(home|login)\b/i.test(u.pathname)) return '/Account';
+      return path;
+    } catch {
+      return '/Account';
+    }
+  })();
   const { login, register, isAuthenticated } = useAuth();
   
   const [activeTab, setActiveTab] = useState('login');
