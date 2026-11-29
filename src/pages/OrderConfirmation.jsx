@@ -15,38 +15,10 @@ export default function OrderConfirmation() {
 
   const { data: order, isLoading } = useQuery({
     queryKey: ['order', orderId],
-    queryFn: async () => {
-      const orders = await base44.entities.Order.filter({ id: orderId });
-      const orderData = orders[0];
-      
-      // If card payment, verify SumUp payment status
-      if (orderData && orderData.payment_method === 'card' && orderData.stripe_payment_id) {
-        try {
-          const { data: verification } = await base44.functions.invoke('verifySumupPayment', {
-            checkoutId: orderData.stripe_payment_id
-          });
-          
-          if (verification.paid) {
-            // Update order to paid
-            await base44.entities.Order.update(orderData.id, {
-              payment_status: 'paid'
-            });
-            orderData.payment_status = 'paid';
-            
-            // Send confirmation emails
-            try {
-              await base44.functions.invoke('sendOrderConfirmation', { orderId: orderData.id });
-            } catch (emailError) {
-              console.error('Email error:', emailError);
-            }
-          }
-        } catch (error) {
-          console.error('Payment verification error:', error);
-        }
-      }
-      
-      return orderData;
-    },
+    // Server-side: reads the order, confirms the SumUp payment and sends the e-mail once.
+    // Works even if the browser lost its session during the payment redirect.
+    queryFn: async () => (await base44.functions.invoke('getOrderConfirmation', { orderId })).data,
+    retry: 1,
     enabled: !!orderId
   });
 

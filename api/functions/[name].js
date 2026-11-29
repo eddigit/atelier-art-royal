@@ -13,6 +13,59 @@ function cors(res) {
   res.setHeader('Access-Control-Allow-Headers', 'Content-Type,Authorization');
 }
 
+// Origin of the shop the request came from (so the customer comes back where his session lives)
+function shopOrigin(req) {
+  const o = req.headers.origin || '';
+  if (/^https:\/\/(www\.)?artroyal\.fr$/.test(o) || /^https:\/\/atelier-art-royal[a-z0-9-]*\.vercel\.app$/.test(o)) return o;
+  return 'https://artroyal.fr';
+}
+
+async function sumupStatus(checkoutId) {
+  if (!SUMUP_API_KEY || !checkoutId) return null;
+  const r = await fetch(`https://api.sumup.com/v0.1/checkouts/${encodeURIComponent(checkoutId)}`, {
+    headers: { Authorization: `Bearer ${SUMUP_API_KEY}` },
+  });
+  if (!r.ok) throw new Error(`SumUp checkout ${checkoutId}: HTTP ${r.status}`);
+  return r.json();
+}
+
+// === getOrderConfirmation (public: the order UUID is the secret; returns no address/e-mail) ===
+async function getOrderConfirmation(req, res) {
+  const { orderId } = req.body || {};
+  if (!orderId || !/^[0-9a-f-]{36}$/i.test(String(orderId))) return res.status(400).json({ error: 'orderId invalide' });
+  const r = await query(`SELECT * FROM orders WHERE id = $1`, [orderId]);
+  let order = r.rows[0];
+  if (!order) return res.status(404).json({ error: 'Commande introuvable' });
+
+  // Card payment: confirm with SumUp server-side, then send the confirmation e-mail exactly once
+  if (order.payment_method === 'card' && order.payment_status !== 'paid' && order.stripe_payment_id) {
+    const checkout = await sumupStatus(order.stripe_payment_id);
+    if (checkout?.status === 'PAID' && String(checkout.checkout_reference) === String(order.id)) {
+      const upd = await query(
+        `UPDATE orders SET payment_status = 'paid', updated_at = NOW()
+         WHERE id = $1 AND payment_status <> 'paid' RETURNING *`,
+        [order.id]
+      );
+      if (upd.rows[0]) {
+        order = upd.rows[0];
+        // reuse the existing e-mail function on a fake res
+        const sink = { status() { return this; }, json() { return this; } };
+        await sendOrderConfirmation({ body: { orderId: order.id }, headers: {} }, sink);
+      }
+    }
+  }
+
+  const items = (Array.isArray(order.items) ? order.items : []).map((i) => ({
+    product_name: i.product_name, quantity: i.quantity, price: i.price, total: i.total,
+  }));
+  return res.status(200).json({
+    id: order.id, order_number: order.order_number, status: order.status,
+    payment_status: order.payment_status, payment_method: order.payment_method,
+    subtotal: Number(order.subtotal), shipping_cost: Number(order.shipping_cost), total: Number(order.total),
+    items, shipping_address: order.shipping_address, created_date: order.created_at,
+  });
+}
+
 // === createSumupCheckout ===
 async function createSumupCheckout(req, res) {
   const user = requireAuth(req, res);
@@ -39,7 +92,7 @@ async function createSumupCheckout(req, res) {
     currency: 'EUR',
     merchant_code: SUMUP_MERCHANT_CODE,
     description: description || 'Atelier Art Royal - Commande',
-    redirect_url: `${process.env.NEXT_PUBLIC_SITE_URL || 'https://artroyal.fr'}/OrderConfirmation?order=${reference}`,
+    redirect_url: `${shopOrigin(req)}/OrderConfirmation?order=${reference}`,
     hosted_checkout: { enabled: true },
   };
 
@@ -60,6 +113,8 @@ async function createSumupCheckout(req, res) {
   if (!checkout.id || !checkout.hosted_checkout_url) {
     return res.status(500).json({ success: false, error: 'Invalid SumUp response' });
   }
+
+  await query(`UPDATE orders SET stripe_payment_id = $1, updated_at = NOW() WHERE id::text = $2`, [checkout.id, String(reference)]);
 
   return res.status(200).json({
     success: true, checkoutId: checkout.id, checkoutUrl: checkout.hosted_checkout_url,
@@ -427,6 +482,7 @@ const HANDLERS = {
   createSumupCheckout,
   verifySumupPayment,
   sendOrderConfirmation,
+  getOrderConfirmation,
   notifyOrderStatus,
   notifyLeadCreated,
   createSupportTicket,
