@@ -7,7 +7,31 @@ import {
   mapToDb,
   mapFromDb,
   buildFilterQuery,
+  getTableColumns,
+  isSafeColumn,
+  PROTECTED_COLUMNS,
 } from '../lib/helpers.js';
+
+// Tables reserved to admins for every method (customer data / back-office)
+const ADMIN_ONLY_ENTITIES = new Set(['users', 'production_items', 'business_opportunities']);
+
+// Owner column per table: non-admins only see / change their own rows
+const OWNER_COLUMN = {
+  orders: 'customer_id',
+  quotes: 'customer_id',
+  cart_items: 'user_id',
+  wishlist_items: 'user_id',
+  saved_customizations: 'user_id',
+  product_reviews: 'user_id',
+  loyalty_points: 'user_id',
+  lead_requests: 'user_id',
+};
+
+// Reviews are readable by every logged-in user (shown on product pages)
+const SHARED_READ_ENTITIES = new Set(['product_reviews']);
+
+// Fields a customer may change on his own order (payment status is set server-side)
+const CUSTOMER_ORDER_UPDATABLE = new Set(['stripe_payment_id']);
 
 function cors(res) {
   res.setHeader('Access-Control-Allow-Origin', '*');
@@ -15,30 +39,73 @@ function cors(res) {
   res.setHeader('Access-Control-Allow-Headers', 'Content-Type,Authorization');
 }
 
+/** Keep only real, writable columns of the table. */
+function sanitizeBody(body, columns) {
+  const clean = {};
+  for (const [col, val] of Object.entries(body || {})) {
+    if (PROTECTED_COLUMNS.has(col)) continue;
+    if (!isSafeColumn(col, columns)) continue; // unknown column → ignored instead of SQL error
+    clean[col] = columns.json?.has(col) && val !== null && typeof val === 'object' ? JSON.stringify(val) : val;
+  }
+  return clean;
+}
+
+/** Recompute order lines and totals from DB prices (never trust client prices). */
+async function recomputeOrder(data) {
+  let items = data.items;
+  if (typeof items === 'string') { try { items = JSON.parse(items); } catch { items = []; } }
+  items = Array.isArray(items) ? items : [];
+  if (items.length === 0) {
+    throw Object.assign(new Error('Order has no items'), { statusCode: 400 });
+  }
+  const ids = items.map((i) => i.product_id);
+  const r = await query(`SELECT id, price, name, sku FROM "products" WHERE id::text = ANY($1)`, [ids]);
+  const byId = new Map(r.rows.map((p) => [String(p.id), p]));
+  let subtotal = 0;
+  const lines = items.map((i) => {
+    const p = byId.get(String(i.product_id));
+    if (!p) throw Object.assign(new Error(`Unknown product ${i.product_id}`), { statusCode: 400 });
+    const qty = Math.max(1, parseInt(i.quantity, 10) || 1);
+    const price = Number(p.price) || 0;
+    subtotal += price * qty;
+    return { ...i, product_name: p.name, product_sku: p.sku || '', quantity: qty, price, total: price * qty };
+  });
+  // Same rule as Checkout.jsx: pickup = 0, free from 500 EUR, otherwise 15 EUR
+  const shipping = subtotal >= 500 || Number(data.shipping_cost) === 0 ? 0 : 15;
+  return { ...data, items: lines, subtotal, shipping_cost: shipping, total: subtotal + shipping };
+}
+
 export default async function handler(req, res) {
   cors(res);
   if (req.method === 'OPTIONS') return res.status(200).end();
 
   try {
-    // Resolve entity → table
     const entityName = req.query.entity;
     const tableName = ENTITY_TABLE_MAP[entityName];
-
     if (!tableName) {
       return res.status(404).json({ error: `Unknown entity: ${entityName}` });
     }
 
+    const columns = await getTableColumns(query, tableName);
     const isPublicRead = PUBLIC_READ_ENTITIES.has(tableName);
     const isAdminWrite = ADMIN_WRITE_ENTITIES.has(tableName);
+    const authUser = authenticateRequest(req);
+    const isAdmin = authUser?.role === 'admin';
+    const ownerCol = OWNER_COLUMN[tableName];
+
+    // Back-office tables: admin only, whatever the method
+    if (ADMIN_ONLY_ENTITIES.has(tableName)) {
+      const user = requireAdmin(req, res);
+      if (!user) return;
+    }
 
     // -----------------------------------------------------------------------
     // GET - list / filter
     // -----------------------------------------------------------------------
     if (req.method === 'GET') {
-      // Public-read entities don't require auth; others do
       if (!isPublicRead) {
         const user = requireAuth(req, res);
-        if (!user) return; // 401 already sent
+        if (!user) return;
       }
 
       let filters = {};
@@ -49,13 +116,18 @@ export default async function handler(req, res) {
           return res.status(400).json({ error: 'Invalid filter JSON' });
         }
       }
+      // Support ?id=... (used by Entity.get)
+      if (req.query.id && !filters.id) filters.id = req.query.id;
+
+      // Non-admins only read their own rows
+      if (!isAdmin && ownerCol && !SHARED_READ_ENTITIES.has(tableName) && columns.has(ownerCol)) {
+        filters[ownerCol] = authUser.id;
+      }
 
       const sort = req.query.sort || '-created_date';
       const limit = req.query.limit || 100;
-
-      const { text, values } = buildFilterQuery(tableName, filters, sort, limit);
+      const { text, values } = buildFilterQuery(tableName, filters, sort, limit, columns);
       const result = await query(text, values);
-
       return res.status(200).json(result.rows.map(mapFromDb));
     }
 
@@ -64,29 +136,28 @@ export default async function handler(req, res) {
     // -----------------------------------------------------------------------
     if (req.method === 'POST') {
       if (isAdminWrite) {
-        const user = requireAdmin(req, res);
-        if (!user) return;
-      } else {
-        const user = requireAuth(req, res);
-        if (!user) return;
+        if (!requireAdmin(req, res)) return;
+      } else if (!requireAuth(req, res)) {
+        return;
       }
 
-      const body = mapToDb(req.body);
-      if (!body || Object.keys(body).length === 0) {
+      let body = sanitizeBody(mapToDb(req.body), columns);
+      if (!isAdmin && ownerCol && columns.has(ownerCol)) body[ownerCol] = authUser.id;
+      if (!isAdmin && tableName === 'orders') {
+        body = await recomputeOrder(body);
+        body.status = 'pending';
+        body.payment_status = 'pending';
+        body = sanitizeBody(body, columns);
+      }
+      if (Object.keys(body).length === 0) {
         return res.status(400).json({ error: 'Request body is empty' });
       }
 
-      // Remove id if present (auto-generated)
-      delete body.id;
-
-      const columns = Object.keys(body);
-      const values = Object.values(body);
-      const placeholders = columns.map((_, i) => `$${i + 1}`).join(', ');
-      const colNames = columns.map((c) => `"${c}"`).join(', ');
-
+      const cols = Object.keys(body);
+      const placeholders = cols.map((_, i) => `$${i + 1}`).join(', ');
+      const colNames = cols.map((c) => `"${c}"`).join(', ');
       const text = `INSERT INTO "${tableName}" (${colNames}) VALUES (${placeholders}) RETURNING *`;
-      const result = await query(text, values);
-
+      const result = await query(text, Object.values(body));
       return res.status(201).json(mapFromDb(result.rows[0]));
     }
 
@@ -95,34 +166,32 @@ export default async function handler(req, res) {
     // -----------------------------------------------------------------------
     if (req.method === 'PUT') {
       if (isAdminWrite) {
-        const user = requireAdmin(req, res);
-        if (!user) return;
-      } else {
-        const user = requireAuth(req, res);
-        if (!user) return;
+        if (!requireAdmin(req, res)) return;
+      } else if (!requireAuth(req, res)) {
+        return;
       }
 
-      const { id, ...rest } = req.body;
-      if (!id) {
-        return res.status(400).json({ error: 'Missing id in request body' });
-      }
+      const { id, ...rest } = req.body || {};
+      if (!id) return res.status(400).json({ error: 'Missing id in request body' });
 
-      const data = mapToDb(rest);
-      const columns = Object.keys(data);
-      if (columns.length === 0) {
-        return res.status(400).json({ error: 'No fields to update' });
+      let data = sanitizeBody(mapToDb(rest), columns);
+      if (!isAdmin && ownerCol) delete data[ownerCol];
+      if (!isAdmin && tableName === 'orders') {
+        data = Object.fromEntries(Object.entries(data).filter(([k]) => CUSTOMER_ORDER_UPDATABLE.has(k)));
       }
+      const cols = Object.keys(data);
+      if (cols.length === 0) return res.status(400).json({ error: 'No fields to update' });
 
-      const setClauses = columns.map((c, i) => `"${c}" = $${i + 1}`).join(', ');
+      const setClauses = cols.map((c, i) => `"${c}" = $${i + 1}`).join(', ');
       const values = [...Object.values(data), id];
-
-      const text = `UPDATE "${tableName}" SET ${setClauses}, "updated_at" = NOW() WHERE id = $${values.length} RETURNING *`;
-      const result = await query(text, values);
-
-      if (result.rows.length === 0) {
-        return res.status(404).json({ error: 'Record not found' });
+      const touch = columns.has('updated_at') ? `, "updated_at" = NOW()` : '';
+      let text = `UPDATE "${tableName}" SET ${setClauses}${touch} WHERE id = $${values.length}`;
+      if (!isAdmin && ownerCol && columns.has(ownerCol)) {
+        values.push(authUser.id);
+        text += ` AND "${ownerCol}"::text = $${values.length}::text`;
       }
-
+      const result = await query(`${text} RETURNING *`, values);
+      if (result.rows.length === 0) return res.status(404).json({ error: 'Record not found' });
       return res.status(200).json(mapFromDb(result.rows[0]));
     }
 
@@ -130,32 +199,30 @@ export default async function handler(req, res) {
     // DELETE
     // -----------------------------------------------------------------------
     if (req.method === 'DELETE') {
-      if (isAdminWrite) {
-        const user = requireAdmin(req, res);
-        if (!user) return;
-      } else {
-        const user = requireAuth(req, res);
-        if (!user) return;
+      if (isAdminWrite || tableName === 'orders') {
+        if (!requireAdmin(req, res)) return;
+      } else if (!requireAuth(req, res)) {
+        return;
       }
 
-      const { id } = req.body;
-      if (!id) {
-        return res.status(400).json({ error: 'Missing id in request body' });
+      const { id } = req.body || {};
+      if (!id) return res.status(400).json({ error: 'Missing id in request body' });
+
+      const values = [id];
+      let text = `DELETE FROM "${tableName}" WHERE id = $1`;
+      if (!isAdmin && ownerCol && columns.has(ownerCol)) {
+        values.push(authUser.id);
+        text += ` AND "${ownerCol}"::text = $2::text`;
       }
-
-      const text = `DELETE FROM "${tableName}" WHERE id = $1 RETURNING id`;
-      const result = await query(text, [id]);
-
-      if (result.rows.length === 0) {
-        return res.status(404).json({ error: 'Record not found' });
-      }
-
+      const result = await query(`${text} RETURNING id`, values);
+      if (result.rows.length === 0) return res.status(404).json({ error: 'Record not found' });
       return res.status(200).json({ success: true, id });
     }
 
     return res.status(405).json({ error: `Method ${req.method} not allowed` });
   } catch (error) {
-    console.error('Entity API error:', error);
-    return res.status(500).json({ error: error.message || 'Internal server error', code: error.code });
+    const status = error.statusCode || 500;
+    if (status === 500) console.error('Entity API error:', error);
+    return res.status(status).json({ error: error.message || 'Internal server error', code: error.code });
   }
 }

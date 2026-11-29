@@ -61,6 +61,32 @@ const ADMIN_WRITE_ENTITIES = new Set([
 ]);
 
 // ---------------------------------------------------------------------------
+// Identifier safety: only real table columns may reach SQL text
+// ---------------------------------------------------------------------------
+const IDENT_RE = /^[a-z_][a-z0-9_]*$/;
+const _columnsCache = new Map();
+
+async function getTableColumns(query, tableName) {
+  if (_columnsCache.has(tableName)) return _columnsCache.get(tableName);
+  const r = await query(
+    `SELECT column_name, data_type FROM information_schema.columns WHERE table_schema = 'public' AND table_name = $1`,
+    [tableName]
+  );
+  const cols = new Set(r.rows.map((x) => x.column_name));
+  // json/jsonb columns: values must be sent as JSON text (pg would send JS arrays as PG arrays)
+  cols.json = new Set(r.rows.filter((x) => x.data_type === 'json' || x.data_type === 'jsonb').map((x) => x.column_name));
+  _columnsCache.set(tableName, cols);
+  return cols;
+}
+
+function isSafeColumn(col, columns) {
+  return typeof col === 'string' && IDENT_RE.test(col) && (!columns || columns.has(col));
+}
+
+// Columns the client must never write directly
+const PROTECTED_COLUMNS = new Set(['id', 'created_at', 'updated_at', 'created_by']);
+
+// ---------------------------------------------------------------------------
 // Mapping helpers
 // ---------------------------------------------------------------------------
 
@@ -143,7 +169,7 @@ function resolveIdColumn(column, filterValues) {
  * @param {number} [limit=100] - Max rows
  * @returns {{ text: string, values: Array }}
  */
-function buildFilterQuery(tableName, filters, sort, limit = 100) {
+function buildFilterQuery(tableName, filters, sort, limit = 100, columns = null) {
   const conditions = [];
   const values = [];
   let idx = 1;
@@ -151,6 +177,9 @@ function buildFilterQuery(tableName, filters, sort, limit = 100) {
   if (filters && typeof filters === 'object') {
     for (const [field, value] of Object.entries(filters)) {
       let column = FIELD_TO_COLUMN[field] || field;
+      if (!isSafeColumn(column, columns)) {
+        throw Object.assign(new Error(`Invalid filter field: ${field}`), { statusCode: 400 });
+      }
 
       if (Array.isArray(value)) {
         // IN query — redirect id→old_id if MongoDB IDs detected
@@ -220,7 +249,8 @@ function buildFilterQuery(tableName, filters, sort, limit = 100) {
     }
   }
 
-  const { column: sortCol, direction } = parseSort(sort);
+  let { column: sortCol, direction } = parseSort(sort);
+  if (!isSafeColumn(sortCol, columns)) sortCol = columns && !columns.has('created_at') ? 'id' : 'created_at';
   const safeLimit = Math.min(Math.max(parseInt(limit, 10) || 100, 1), 1000);
 
   let text = `SELECT * FROM "${tableName}"`;
@@ -244,4 +274,7 @@ export {
   mapFromDb,
   parseSort,
   buildFilterQuery,
+  getTableColumns,
+  isSafeColumn,
+  PROTECTED_COLUMNS,
 };

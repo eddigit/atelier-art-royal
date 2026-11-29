@@ -214,7 +214,7 @@ export default function QuickViewModal({ product, open, onClose }) {
                   variant="ghost"
                   size="sm"
                   onClick={() => setQuantity(quantity + 1)}
-                  disabled={quantity >= product.stock_quantity}
+                  disabled={!product.allow_backorders && quantity >= (product.stock_quantity || 0)}
                 >
                   +
                 </Button>
@@ -227,7 +227,7 @@ export default function QuickViewModal({ product, open, onClose }) {
                 size="lg"
                 className="w-full bg-primary hover:bg-primary/90"
                 onClick={() => addToCartMutation.mutate()}
-                disabled={product.stock_quantity <= 0 || addToCartMutation.isPending}
+                disabled={(product.stock_quantity <= 0 && !product.allow_backorders) || addToCartMutation.isPending}
               >
                 <ShoppingCart className="w-5 h-5 mr-2" />
                 Ajouter au panier

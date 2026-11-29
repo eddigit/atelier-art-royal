@@ -18,7 +18,7 @@ export default function Checkout() {
   const queryClient = useQueryClient();
   const [sameAddress, setSameAddress] = useState(true);
   const [isProcessing, setIsProcessing] = useState(false);
-  const [createAccount, setCreateAccount] = useState(false);
+  const [createAccount, setCreateAccount] = useState(true); // requis : l'API commande exige une session
   const [guestEmail, setGuestEmail] = useState('');
   const [guestPassword, setGuestPassword] = useState('');
   const [paymentMethod, setPaymentMethod] = useState('card');
@@ -282,17 +282,18 @@ export default function Checkout() {
             {!user && (
               <Card>
                 <CardHeader>
-                  <CardTitle>Créer un compte (optionnel)</CardTitle>
+                  <CardTitle>Créer votre compte client</CardTitle>
                 </CardHeader>
                 <CardContent className="space-y-4">
                   <div className="flex items-center gap-2 mb-4">
                     <Checkbox
                       id="create-account"
-                      checked={createAccount}
-                      onCheckedChange={(checked) => setCreateAccount(checked)}
+                      checked={true}
+                      disabled
                     />
-                    <Label htmlFor="create-account" className="cursor-pointer">
-                      Je souhaite créer un compte pour suivre ma commande
+                    <Label htmlFor="create-account">
+                      Un compte est nécessaire pour commander et suivre votre commande.{' '}
+                      <a href={`/Login?returnUrl=${encodeURIComponent('/Checkout')}`} className="underline">Déjà client ? Connectez-vous</a>
                     </Label>
                   </div>
                   {createAccount && (

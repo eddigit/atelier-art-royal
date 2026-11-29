@@ -17,7 +17,18 @@ async function createSumupCheckout(req, res) {
   const user = requireAuth(req, res);
   if (!user) return;
 
-  const { amount, reference, description } = req.body;
+  const { reference, description } = req.body;
+  // Amount always comes from the stored order, never from the browser
+  const orderRes = await query(
+    `SELECT id, total, customer_id FROM orders WHERE id::text = $1`,
+    [String(reference || '')]
+  );
+  const order = orderRes.rows[0];
+  if (!order) return res.status(404).json({ error: 'Order not found' });
+  if (user.role !== 'admin' && String(order.customer_id) !== String(user.id)) {
+    return res.status(403).json({ error: 'Forbidden' });
+  }
+  const amount = Number(order.total);
   if (!amount || amount <= 0) return res.status(400).json({ error: 'Invalid amount' });
   if (!SUMUP_API_KEY) return res.status(500).json({ error: 'Payment gateway not configured' });
 

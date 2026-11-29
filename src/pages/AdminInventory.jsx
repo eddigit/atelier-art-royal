@@ -67,7 +67,7 @@ export default function AdminInventory() {
 
   const { data: stockMovements = [] } = useQuery({
     queryKey: ['stock-movements'],
-    queryFn: () => base44.entities.StockMovement.list('-created_date', 500),
+    queryFn: () => base44.entities.StockMovement.list('-created_date', 500).catch(() => []),
     initialData: []
   });
 
@@ -77,7 +77,7 @@ export default function AdminInventory() {
       const previousStock = product.stock_quantity || 0;
       const quantity = newStock - previousStock;
 
-      await base44.entities.StockMovement.create({
+      try { await base44.entities.StockMovement.create({
         product_id: productId,
         movement_type: movementData.movement_type,
         quantity: quantity,
@@ -88,11 +88,10 @@ export default function AdminInventory() {
         supplier: movementData.supplier,
         cost_per_unit: movementData.cost_per_unit,
         notes: movementData.notes
-      });
+      }); } catch (e) { console.warn('StockMovement non enregistré', e); }
 
       await base44.entities.Product.update(productId, {
-        stock_quantity: newStock,
-        last_restock_date: new Date().toISOString()
+        stock_quantity: newStock
       });
     },
     onSuccess: () => {

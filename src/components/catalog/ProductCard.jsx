@@ -220,7 +220,7 @@ export default function ProductCard({ product }) {
                 addToCartMutation.mutate();
               }
             }}
-            disabled={product.stock_quantity <= 0 || addToCartMutation.isPending}
+            disabled={(product.stock_quantity <= 0 && !product.allow_backorders) || addToCartMutation.isPending}
             title={hasVariants ? 'Choisir les options' : 'Ajouter au panier'}
           >
             <ShoppingCart className="w-4 h-4" />

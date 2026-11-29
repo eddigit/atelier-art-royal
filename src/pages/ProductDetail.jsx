@@ -429,7 +429,7 @@ export default function ProductDetail() {
                 variant="ghost"
                 size="icon"
                 onClick={() => setQuantity(quantity + 1)}
-                disabled={quantity >= product.stock_quantity}
+                disabled={!product.allow_backorders && quantity >= (product.stock_quantity || 0)}
               >
                 +
               </Button>
