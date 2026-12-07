@@ -1,3 +1,4 @@
+import { stockInfo, STOCK_TONE_CLASS } from '@/lib/stockLabel';
 import React, { useState, useEffect } from 'react';
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import { base44 } from '@/api/base44Client';
@@ -333,17 +334,9 @@ export default function ProductDetail() {
           )}
 
           {/* Stock */}
-          {product.stock_quantity > 0 ? (
-            product.stock_quantity <= product.low_stock_threshold ? (
-              <p className="text-sm text-destructive">
-                Plus que {product.stock_quantity} en stock
-              </p>
-            ) : (
-              <p className="text-sm text-green-600">En stock</p>
-            )
-          ) : (
-            <p className="text-sm text-destructive">Rupture de stock</p>
-          )}
+          {(() => { const s = stockInfo(product); return (
+            <p className={`text-sm ${STOCK_TONE_CLASS[s.tone]}`}>{s.label}</p>
+          ); })()}
 
           {/* Variant Selectors */}
           {product.sizes?.length > 0 && (

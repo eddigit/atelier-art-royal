@@ -1,3 +1,4 @@
+import { stockInfo, STOCK_TONE_CLASS } from '@/lib/stockLabel';
 import React, { useState } from 'react';
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import { base44 } from '@/api/base44Client';
@@ -185,17 +186,12 @@ export default function QuickViewModal({ product, open, onClose }) {
             </div>
 
             {/* Stock */}
-            {product.stock_quantity > 0 ? (
-              <div className="flex items-center gap-2 text-sm text-green-600">
+            {(() => { const s = stockInfo(product); return (
+              <div className={`flex items-center gap-2 text-sm ${STOCK_TONE_CLASS[s.tone]}`}>
                 <Package className="w-4 h-4" />
-                {product.stock_quantity <= product.low_stock_threshold 
-                  ? `Plus que ${product.stock_quantity} en stock`
-                  : 'En stock'
-                }
+                {s.label}
               </div>
-            ) : (
-              <Badge variant="secondary">Rupture de stock</Badge>
-            )}
+            ); })()}
 
             {/* Quantity */}
             <div className="flex items-center gap-3">

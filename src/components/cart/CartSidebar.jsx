@@ -83,7 +83,8 @@ export default function CartSidebar({ open, onClose }) {
     return sum + (product?.price || 0) * item.quantity;
   }, 0);
 
-  const shipping = deliveryMethod === 'pickup' ? 0 : (subtotal > 100 ? 0 : 8.90);
+  // Same rule as Cart, Checkout and the server: 15 € shipping, free from 500 €
+  const shipping = deliveryMethod === 'pickup' ? 0 : (subtotal >= 500 ? 0 : 15);
   const total = subtotal + shipping;
 
   if (!user) return null;
@@ -222,7 +223,7 @@ export default function CartSidebar({ open, onClose }) {
                         <span>Livraison à domicile</span>
                       </div>
                       <span className="text-xs text-muted-foreground">
-                        {subtotal > 100 ? 'Gratuite' : '8.90€'}
+                        {subtotal >= 500 ? 'Gratuite' : '15.00€'}
                       </span>
                     </Label>
                   </div>
@@ -252,7 +253,7 @@ export default function CartSidebar({ open, onClose }) {
                     {shipping === 0 ? 'Gratuit' : `${shipping.toFixed(2)}€`}
                   </span>
                 </div>
-                {subtotal < 100 && subtotal > 0 && (
+                {subtotal < 500 && subtotal > 0 && (
                   <motion.div
                     initial={{ opacity: 0, y: -10 }}
                     animate={{ opacity: 1, y: 0 }}
@@ -260,7 +261,7 @@ export default function CartSidebar({ open, onClose }) {
                   >
                     <Sparkles className="w-4 h-4 text-primary" />
                     <p className="text-xs font-medium text-primary">
-                      Plus que {(100 - subtotal).toFixed(2)}€ pour la livraison gratuite !
+                      Plus que {(500 - subtotal).toFixed(2)}€ pour la livraison gratuite !
                     </p>
                   </motion.div>
                 )}

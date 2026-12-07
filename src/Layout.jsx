@@ -646,17 +646,30 @@ export default function Layout({ children, currentPageName }) {
                 <span>© {new Date().getFullYear()} Atelier Art Royal</span>
               </div>
               <span className="hidden md:inline">•</span>
-              <span>
-                Design et E-commerce réalisé par{' '}
-                <a
-                  href="https://coachdigitalparis.com"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="font-semibold hover:text-primary transition-colors"
-                >
-                  GILLES KORZEC
-                </a>
-              </span>
+              <a
+                href="https://mybotia.com"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2 hover:text-primary transition-colors"
+              >
+                <span>Propulsé par G.KORZEC</span>
+                <span>-</span>
+                <img
+                  src="https://res.cloudinary.com/dniurvpzd/image/upload/v1772032713/Logo_Collaborateur_IA_coujhr.svg"
+                  alt="MyBotIA"
+                  className="h-4 w-4"
+                  loading="lazy"
+                />
+                <span className="font-semibold" style={{ fontFamily: "'Orbitron', sans-serif" }}>MyBotIA.com</span>
+                {__COMMIT_DATE__ && (
+                  <>
+                    <span>-</span>
+                    <time dateTime={__COMMIT_DATE__}>
+                      {new Date(__COMMIT_DATE__).toLocaleString('fr-FR', { dateStyle: 'short', timeStyle: 'short', timeZone: 'Europe/Paris' })}
+                    </time>
+                  </>
+                )}
+              </a>
             </div>
           </div>
         </div>

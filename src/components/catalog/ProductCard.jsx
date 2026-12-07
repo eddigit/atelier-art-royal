@@ -1,3 +1,4 @@
+import { stockInfo, STOCK_TONE_CLASS } from '@/lib/stockLabel';
 import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { createPageUrl } from '@/utils';
@@ -236,11 +237,9 @@ export default function ProductCard({ product }) {
           </div>
         )}
 
-        {product.stock_quantity > 0 && product.stock_quantity <= product.low_stock_threshold && (
-          <p className="text-xs text-destructive mt-2">
-            Plus que {product.stock_quantity} en stock
-          </p>
-        )}
+        {(() => { const s = stockInfo(product); return s.tone !== 'ok' && (
+          <p className={`text-xs mt-2 ${STOCK_TONE_CLASS[s.tone]}`}>{s.label}</p>
+        ); })()}
       </CardContent>
     </Card>
 

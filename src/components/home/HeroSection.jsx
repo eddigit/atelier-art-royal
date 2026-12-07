@@ -5,6 +5,9 @@ import { Input } from '@/components/ui/input';
 import { Search } from 'lucide-react';
 import { toast } from 'sonner';
 
+// Frame of the hero video, shown while it loads or when autoplay is blocked (mobile low-power, data saver)
+const HERO_POSTER = 'https://res.cloudinary.com/dkvhbcuaz/video/upload/so_1,w_1920,q_auto/background_hero_video_raji06.jpg';
+
 export default function HeroSection() {
   const navigate = useNavigate();
 
@@ -42,8 +45,13 @@ export default function HeroSection() {
   return (
     <section className="relative h-[90vh] flex items-center justify-center overflow-hidden">
       {/* Background Video */}
-      <div className="absolute inset-0">
+      <div
+        className="absolute inset-0 bg-cover bg-center"
+        style={{ backgroundImage: `url(${HERO_POSTER})` }}
+      >
         <video
+          poster={HERO_POSTER}
+          preload="metadata"
           autoPlay
           loop
           muted
