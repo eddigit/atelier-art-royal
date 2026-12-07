@@ -257,7 +257,13 @@ function buildFilterQuery(tableName, filters, sort, limit = 100, columns = null)
   if (conditions.length > 0) {
     text += ` WHERE ${conditions.join(' AND ')}`;
   }
-  text += ` ORDER BY "${sortCol}" ${direction}`;
+  // Catalogue: products with a photo always come first, then the requested order
+  const photoFirst = tableName === 'products' && columns && columns.has('images')
+    ? (columns.json?.has('images')
+        ? `COALESCE(jsonb_array_length(CASE WHEN jsonb_typeof("images"::jsonb) = 'array' THEN "images"::jsonb END), 0) > 0 DESC, `
+        : `COALESCE(cardinality("images"), 0) > 0 DESC, `)
+    : '';
+  text += ` ORDER BY ${photoFirst}"${sortCol}" ${direction}`;
   text += ` LIMIT $${idx}`;
   values.push(safeLimit);
 
