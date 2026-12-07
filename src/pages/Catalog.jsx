@@ -104,9 +104,22 @@ export default function Catalog() {
   });
 
   const { data: products = [], isLoading } = useQuery({
-    queryKey: ['products', filters, sortBy],
+    queryKey: ['products', filters, sortBy, allDegreeOrders.length],
     queryFn: async () => {
-      let allProducts = await base44.entities.Product.filter({ is_active: true }, sortBy, 500);
+      let allProducts = await base44.entities.Product.filter({ is_active: true }, sortBy, 1000);
+
+      // Names of linked rites / obediences / degrees / categories, so a text search for
+      // "REAA", "Grand Orient", "Maître" or "Sautoir" also finds products tagged with them
+      const [allRites, allObediences, allCategories] = filters.search
+        ? await Promise.all([
+            base44.entities.Rite.list('order', 200).catch(() => []),
+            base44.entities.Obedience.list('order', 200).catch(() => []),
+            base44.entities.Category.list('order', 200).catch(() => []),
+          ])
+        : [[], [], []];
+      const nameOf = (list, ids) => (Array.isArray(ids) ? ids : [])
+        .map((id) => list.find((x) => String(x.id) === String(id))?.name)
+        .filter(Boolean);
       
       // Filter by stock availability if requested
       if (filters.inStockOnly) {
@@ -206,7 +219,12 @@ export default function Catalog() {
             product.short_description,
             ...(product.materials || []),
             ...(product.colors || []),
-            ...(product.tags || [])
+            ...(product.tags || []),
+            product.sku,
+            ...nameOf(allRites, product.rite_ids),
+            ...nameOf(allObediences, product.obedience_ids),
+            ...nameOf(allCategories, product.category_ids),
+            ...nameOf(allDegreeOrders, product.degree_order_ids),
           ].filter(Boolean).join(' '));
 
           // Filtrer les mots de recherche pour enlever les stop words
