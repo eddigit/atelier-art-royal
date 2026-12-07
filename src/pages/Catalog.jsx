@@ -125,6 +125,10 @@ export default function Catalog() {
         });
       }
       
+      // Products with a real photo first (stable sort keeps the chosen order inside each group)
+      const hasPhoto = (p) => Array.isArray(p.images) && p.images.length > 0;
+      allProducts = [...allProducts].sort((a, b) => Number(hasPhoto(b)) - Number(hasPhoto(a)));
+
       // Apply filters
       return allProducts.filter(product => {
         // Normaliser les IDs des relations (supporter anciens et nouveaux formats)

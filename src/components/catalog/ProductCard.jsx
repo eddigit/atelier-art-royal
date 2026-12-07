@@ -165,7 +165,7 @@ export default function ProductCard({ product }) {
             >
               <Heart className={`w-4 h-4 transition-all ${isInWishlist ? 'fill-current text-red-500 scale-110' : ''}`} />
             </Button>
-            {product.stock_quantity <= 0 && (
+            {product.stock_quantity <= 0 && !product.allow_backorders && (
               <div className="absolute inset-0 bg-black/60 flex items-center justify-center">
                 <Badge variant="secondary">Rupture de stock</Badge>
               </div>

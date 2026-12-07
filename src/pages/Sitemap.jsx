@@ -6,7 +6,7 @@ import { Loader2 } from 'lucide-react';
 export default function Sitemap() {
   const { data: products = [] } = useQuery({
     queryKey: ['sitemap-products'],
-    queryFn: () => base44.entities.Product.filter({ is_active: true }),
+    queryFn: () => base44.entities.Product.filter({ is_active: true }, '-created_date', 1000),
     initialData: []
   });
 
