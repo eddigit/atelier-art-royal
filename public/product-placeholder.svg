@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 800" role="img" aria-label="Photo à venir">
+  <rect width="800" height="800" fill="#f3f1ec"/>
+  <rect x="40" y="40" width="720" height="720" fill="none" stroke="#c9a84c" stroke-width="2" opacity="0.6"/>
+  <text x="400" y="380" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="56" fill="#1a1a1a">Atelier Art Royal</text>
+  <text x="400" y="440" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="28" letter-spacing="4" fill="#8a7a55">PHOTO À VENIR</text>
+</svg>

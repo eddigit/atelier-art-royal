@@ -39,7 +39,7 @@ export default function ProductCard({ product }) {
   // Use product-level rating data if available (avoids N+1 queries)
   const averageRating = product.average_rating || 0;
   const reviewCount = product.review_count || 0;
-  const primaryImage = product.images?.[0] || 'https://images.unsplash.com/photo-1434389677669-e08b4cac3105?q=80&w=2105';
+  const primaryImage = product.images?.[0] || '/product-placeholder.svg';
   
   const hasDiscount = product.compare_at_price && product.compare_at_price > product.price;
   const discountPercent = hasDiscount 

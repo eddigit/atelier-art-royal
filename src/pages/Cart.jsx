@@ -261,7 +261,7 @@ export default function Cart() {
                     <Link to={createPageUrl('ProductDetail') + `?id=${product.id}`}>
                       <div className="w-24 h-24 rounded-lg overflow-hidden bg-muted flex-shrink-0">
                         <img
-                          src={product.images?.[0] || 'https://images.unsplash.com/photo-1434389677669-e08b4cac3105'}
+                          src={product.images?.[0] || '/product-placeholder.svg'}
                           alt={product.name}
                           className="w-full h-full object-cover"
                         />

@@ -124,7 +124,7 @@ export default function CartSidebar({ open, onClose }) {
                   const product = getProductForItem(item);
                   if (!product) return null;
 
-                  const primaryImage = product.images?.[0] || 'https://images.unsplash.com/photo-1434389677669-e08b4cac3105?q=80&w=2105';
+                  const primaryImage = product.images?.[0] || '/product-placeholder.svg';
 
                   return (
                     <motion.div 

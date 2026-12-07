@@ -81,7 +81,7 @@ export default function QuickViewModal({ product, open, onClose }) {
     : 0;
 
   const images = product.images || [];
-  const primaryImage = images[selectedImage] || 'https://images.unsplash.com/photo-1434389677669-e08b4cac3105';
+  const primaryImage = images[selectedImage] || '/product-placeholder.svg';
 
   return (
     <Dialog open={open} onOpenChange={onClose}>

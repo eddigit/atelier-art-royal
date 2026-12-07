@@ -255,7 +255,7 @@ export default function ProductDetail() {
     );
   }
 
-  const images = product.images || ['https://images.unsplash.com/photo-1434389677669-e08b4cac3105?q=80&w=2105'];
+  const images = product.images?.length ? product.images : ['/product-placeholder.svg'];
   const hasDiscount = product.compare_at_price && product.compare_at_price > product.price;
 
   return (

@@ -80,7 +80,7 @@ export default function DynamicGallery() {
             >
               <div className={`relative w-full ${idx === 0 ? 'h-[500px]' : 'h-64'} overflow-hidden`}>
                 <img
-                  src={product.images?.[0] || 'https://images.unsplash.com/photo-1434389677669-e08b4cac3105?q=80&w=2105'}
+                  src={product.images?.[0] || '/product-placeholder.svg'}
                   alt={product.name}
                   className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110"
                 />
