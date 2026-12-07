@@ -19,6 +19,9 @@ import {
   Heart
 } from 'lucide-react';
 import ChatWidget from '@/components/chat/ChatWidget';
+
+// Chat désactivé (07/12/2026) : pas de backend IA ni de table ChatMessage. Remettre à true une fois corrigé.
+const CHAT_ENABLED = false;
 import CartSidebar from '@/components/cart/CartSidebar';
 import WelcomeOnboarding from '@/components/onboarding/WelcomeOnboarding';
 import SignUpBanner from '@/components/onboarding/SignUpBanner';
@@ -566,7 +569,7 @@ export default function Layout({ children, currentPageName }) {
       <VisitorTracker pageName={currentPageName} />
 
       {/* Chat Widget */}
-      <ChatWidget />
+      {CHAT_ENABLED && <ChatWidget />}
 
       {/* Onboarding */}
       <WelcomeOnboarding />
