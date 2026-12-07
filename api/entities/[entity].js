@@ -16,6 +16,10 @@ import { alertFromError } from '../lib/support.js';
 // Tables reserved to admins for every method (customer data / back-office)
 const ADMIN_ONLY_ENTITIES = new Set(['users', 'production_items', 'business_opportunities']);
 
+// Anonymous visitors may only CREATE rows here (analytics); reading stays admin-only
+const PUBLIC_CREATE_ENTITIES = new Set(['page_views']);
+const PAGE_VIEW_FIELDS = new Set(['page_name', 'url', 'referrer', 'user_agent', 'country', 'city', 'user_id', 'session_id']);
+
 // Owner column per table: non-admins only see / change their own rows
 const OWNER_COLUMN = {
   orders: 'customer_id',
@@ -95,6 +99,11 @@ export default async function handler(req, res) {
     const ownerCol = OWNER_COLUMN[tableName];
 
     // Back-office tables: admin only, whatever the method
+    if (PUBLIC_CREATE_ENTITIES.has(tableName) && req.method !== 'POST') {
+      const user = requireAdmin(req, res);
+      if (!user) return;
+    }
+
     if (ADMIN_ONLY_ENTITIES.has(tableName)) {
       const user = requireAdmin(req, res);
       if (!user) return;
@@ -135,6 +144,25 @@ export default async function handler(req, res) {
     // -----------------------------------------------------------------------
     // POST - create
     // -----------------------------------------------------------------------
+    if (req.method === 'POST' && PUBLIC_CREATE_ENTITIES.has(tableName)) {
+      // Visitor analytics: whitelisted short fields, location from Vercel edge headers (no third party, no IP stored)
+      const src = req.body || {};
+      const row = {};
+      for (const k of PAGE_VIEW_FIELDS) {
+        if (src[k] != null && columns.has(k)) row[k] = String(src[k]).slice(0, 500);
+      }
+      const decode = (v) => { try { return v ? decodeURIComponent(String(v)) : null; } catch { return null; } };
+      if (columns.has('country')) row.country = req.headers['x-vercel-ip-country'] || null;
+      if (columns.has('city')) row.city = decode(req.headers['x-vercel-ip-city']);
+      if (columns.has('user_id')) row.user_id = authUser?.id || null;
+      const cols = Object.keys(row);
+      if (cols.length === 0) return res.status(400).json({ error: 'Request body is empty' });
+      await query(
+        `INSERT INTO "${tableName}" (${cols.map((c) => `"${c}"`).join(', ')}) VALUES (${cols.map((_, i) => `$${i + 1}`).join(', ')})`,
+        Object.values(row)
+      );
+      return res.status(204).end();
+    }
     if (req.method === 'POST') {
       if (isAdminWrite) {
         if (!requireAdmin(req, res)) return;

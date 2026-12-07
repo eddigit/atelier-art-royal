@@ -173,9 +173,9 @@ export default function ProductCard({ product }) {
           </div>
         </Link>
 
-      <CardContent className="p-4">
+      <CardContent className="p-3 sm:p-4">
         <Link to={createPageUrl('ProductDetail') + `?id=${product.id}`}>
-          <h3 className="font-semibold text-lg mb-2 line-clamp-2 group-hover:text-primary transition-colors">
+          <h3 className="font-semibold text-sm sm:text-lg mb-1 sm:mb-2 line-clamp-2 group-hover:text-primary transition-colors">
             {product.name}
           </h3>
         </Link>
@@ -205,7 +205,7 @@ export default function ProductCard({ product }) {
                 {product.compare_at_price.toFixed(2)}€
               </span>
             )}
-            <span className="text-xl font-bold text-primary">
+            <span className="text-base sm:text-xl font-bold text-primary">
               {product.price.toFixed(2)}€
             </span>
           </div>
@@ -238,7 +238,7 @@ export default function ProductCard({ product }) {
         )}
 
         {(() => { const s = stockInfo(product); return s.tone !== 'ok' && (
-          <p className={`text-xs mt-2 ${STOCK_TONE_CLASS[s.tone]}`}>{s.label}</p>
+          <p className={`text-[11px] sm:text-xs mt-2 leading-snug ${STOCK_TONE_CLASS[s.tone]}`}>{s.label}</p>
         ); })()}
       </CardContent>
     </Card>

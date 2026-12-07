@@ -26,7 +26,26 @@ async function handleResponse(response, context) {
     error.data = errorData;
     throw error;
   }
+  if (response.status === 204) return null;
   return await response.json();
+}
+
+// Short-lived cache for identical read requests: several components (menu, filters,
+// search bar, catalogue) ask for the same product list on one page. One request serves them all.
+const READ_CACHE_TTL_MS = 30000;
+const readCache = new Map();
+function cachedGet(url, context) {
+  const key = `${url}|${localStorage.getItem('auth_token') || ''}`;
+  const hit = readCache.get(key);
+  if (hit && Date.now() - hit.t < READ_CACHE_TTL_MS) return hit.p;
+  const p = fetch(url, { headers: { ...getAuthHeaders() } })
+    .then((r) => handleResponse(r, context))
+    .catch((e) => { readCache.delete(key); throw e; });
+  readCache.set(key, { p, t: Date.now() });
+  return p;
+}
+function clearReadCache() {
+  readCache.clear();
 }
 
 function createEntityProxy(entityName) {
@@ -38,10 +57,7 @@ function createEntityProxy(entityName) {
       if (sortBy) params.set('sort', sortBy);
       if (limit) params.set('limit', String(limit));
       const qs = params.toString();
-      const response = await fetch(`${base}${qs ? '?' + qs : ''}`, {
-        headers: { ...getAuthHeaders() }
-      });
-      return handleResponse(response, `${entityName}.list`);
+      return cachedGet(`${base}${qs ? '?' + qs : ''}`, `${entityName}.list`);
     },
 
     async filter(filterObj, sortBy, limit) {
@@ -50,10 +66,7 @@ function createEntityProxy(entityName) {
       if (sortBy) params.set('sort', sortBy);
       if (limit) params.set('limit', String(limit));
       const qs = params.toString();
-      const response = await fetch(`${base}${qs ? '?' + qs : ''}`, {
-        headers: { ...getAuthHeaders() }
-      });
-      return handleResponse(response, `${entityName}.filter`);
+      return cachedGet(`${base}${qs ? '?' + qs : ''}`, `${entityName}.filter`);
     },
 
     async get(id) {
@@ -66,6 +79,7 @@ function createEntityProxy(entityName) {
     },
 
     async create(data) {
+      clearReadCache();
       const response = await fetch(base, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json', ...getAuthHeaders() },
@@ -75,6 +89,7 @@ function createEntityProxy(entityName) {
     },
 
     async update(id, data) {
+      clearReadCache();
       const response = await fetch(base, {
         method: 'PUT',
         headers: { 'Content-Type': 'application/json', ...getAuthHeaders() },
@@ -84,6 +99,7 @@ function createEntityProxy(entityName) {
     },
 
     async delete(id) {
+      clearReadCache();
       const response = await fetch(base, {
         method: 'DELETE',
         headers: { 'Content-Type': 'application/json', ...getAuthHeaders() },

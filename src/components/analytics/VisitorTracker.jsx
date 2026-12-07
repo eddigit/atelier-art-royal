@@ -2,7 +2,7 @@ import { useEffect } from 'react';
 import { base44 } from '@/api/base44Client';
 
 // Lightweight tracker: writes one row to page_views per navigation.
-// Schema (existing): page_name, url, referrer, user_agent, ip_address, country, city, user_id, session_id
+// Server fills country/city (Vercel headers) and user_id (session token)
 
 export default function VisitorTracker({ pageName }) {
   useEffect(() => {
@@ -14,27 +14,12 @@ export default function VisitorTracker({ pageName }) {
           sessionStorage.setItem('artroyal_session_id', sessionId);
         }
 
-        let userId = null;
-        try {
-          const u = await base44.auth.me();
-          userId = u?.id || null;
-        } catch {}
-
-        let geo = {};
-        try {
-          const r = await fetch('https://ipapi.co/json/', { cache: 'no-store' });
-          if (r.ok) geo = await r.json();
-        } catch {}
-
+        // Location comes from Vercel edge headers on the server: no third-party call, no IP stored
         await base44.entities.PageView.create({
           page_name: pageName || document.title || 'unknown',
           url: window.location.pathname + window.location.search,
           referrer: document.referrer || null,
           user_agent: navigator.userAgent,
-          ip_address: geo.ip || null,
-          country: geo.country_name || null,
-          city: geo.city || null,
-          user_id: userId,
           session_id: sessionId,
         });
       } catch (e) {

@@ -407,8 +407,8 @@ export default function ProductDetail() {
           )}
 
           {/* Add to Cart */}
-          <div className="flex gap-3">
-            <div className="flex items-center border border-border rounded-lg">
+          <div className="flex flex-col sm:flex-row gap-3">
+            <div className="flex items-center justify-between sm:justify-start border border-border rounded-lg shrink-0">
               <Button
                 variant="ghost"
                 size="icon"
@@ -429,12 +429,12 @@ export default function ProductDetail() {
             </div>
             <Button
               size="lg"
-              className="flex-1 bg-primary hover:bg-primary/90"
+              className="w-full sm:flex-1 min-w-0 bg-primary hover:bg-primary/90"
               onClick={() => addToCartMutation.mutate()}
               disabled={(product.stock_quantity <= 0 && !product.allow_backorders) || addToCartMutation.isPending}
             >
               <ShoppingCart className="w-5 h-5 mr-2" />
-              {product.stock_quantity <= 0 && product.allow_backorders ? 'Commander (en précommande)' : 'Ajouter au panier'}
+              <span className="truncate">{product.stock_quantity <= 0 && product.allow_backorders ? 'Commander' : 'Ajouter au panier'}</span>
             </Button>
           </div>
 
@@ -466,13 +466,13 @@ export default function ProductDetail() {
                   L'Atelier Art Royal réalise toutes vos pièces sur-mesure avec le plus grand soin. 
                   Contactez-nous directement pour discuter de votre projet et obtenir un devis personnalisé.
                 </p>
-                <a href="tel:+33646683610" className="inline-flex items-center gap-2 text-primary font-semibold hover:underline">
+                <a href="tel:+33646683610" className="inline-flex items-center gap-2 text-primary font-semibold hover:underline whitespace-nowrap">
                   <Phone className="w-4 h-4" />
                   +33 6 46 68 36 10
-                  <span className="text-xs text-muted-foreground font-normal ml-2">
-                    Une personne dédiée prend en charge votre demande
-                  </span>
                 </a>
+                <p className="text-xs text-muted-foreground mt-1">
+                  Une personne dédiée prend en charge votre demande
+                </p>
               </div>
             </div>
           </Card>

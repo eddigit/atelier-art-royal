@@ -32,6 +32,7 @@ const ENTITY_TABLE_MAP = {
   SavedCustomization: 'saved_customizations',
   BusinessOpportunity: 'business_opportunities',
   LeadRequest: 'lead_requests',
+  PageView: 'page_views',
   ProductionItem: 'production_items',
   LoyaltyPoints: 'loyalty_points',
   AppSettings: 'app_settings',

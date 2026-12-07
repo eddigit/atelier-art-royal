@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from 'react';
+import { Button } from '@/components/ui/button';
 import { useSearchParams } from 'react-router-dom';
 import { useQuery } from '@tanstack/react-query';
 import { base44 } from '@/api/base44Client';
@@ -28,6 +29,10 @@ export default function Catalog() {
     inStockOnly: false
   });
   const [sortBy, setSortBy] = useState('-created_date');
+  const PAGE_SIZE = 24;
+  const [visibleCount, setVisibleCount] = useState(PAGE_SIZE);
+  // Back to the first page whenever filters or sort change
+  useEffect(() => { setVisibleCount(PAGE_SIZE); }, [filters, sortBy]);
   const [searchParams, setSearchParams] = useSearchParams();
 
   // SEO Meta Tags — dynamic based on active filter
@@ -308,7 +313,7 @@ export default function Catalog() {
             </p>
           </div>
           
-          <div className="bg-primary/5 border border-primary/20 rounded-lg p-4 lg:max-w-md">
+          <div className="hidden md:block bg-primary/5 border border-primary/20 rounded-lg p-4 lg:max-w-md">
             <div className="flex items-center gap-3 mb-2">
               <Wrench className="w-5 h-5 text-primary" />
               <h3 className="font-bold text-primary">Création Sur-Mesure</h3>
@@ -331,8 +336,8 @@ export default function Catalog() {
       />
 
       <div className="grid grid-cols-1 lg:grid-cols-4 gap-8">
-        {/* Filters Sidebar */}
-        <div className="lg:col-span-1">
+        {/* Filters Sidebar (desktop). On mobile the "Filtres" button of the search bar opens the same filters */}
+        <div className="hidden lg:block lg:col-span-1">
           <Filters 
             filters={filters} 
             onFilterChange={handleFilterChange}
@@ -344,11 +349,11 @@ export default function Catalog() {
         <div className="lg:col-span-3">
           {/* Sort and Count */}
           <div className="flex items-center justify-between mb-6">
-            <p className="text-muted-foreground">
+            <p className="text-sm sm:text-base text-muted-foreground">
               {isLoading ? '...' : `${products.length} produit${products.length > 1 ? 's' : ''}`}
             </p>
             <Select value={sortBy} onValueChange={setSortBy}>
-              <SelectTrigger className="w-48">
+              <SelectTrigger className="w-40 sm:w-48">
                 <SelectValue />
               </SelectTrigger>
               <SelectContent>
@@ -365,8 +370,8 @@ export default function Catalog() {
 
           {/* Products */}
           {isLoading ? (
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-              {Array(9).fill(0).map((_, i) => (
+            <div className="grid grid-cols-2 lg:grid-cols-3 gap-3 sm:gap-6">
+              {Array(6).fill(0).map((_, i) => (
                 <div key={i} className="space-y-4">
                   <Skeleton className="h-80 w-full rounded-lg" />
                   <Skeleton className="h-4 w-3/4" />
@@ -383,11 +388,23 @@ export default function Catalog() {
               </p>
             </div>
           ) : (
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-              {products.map((product) => (
-                <ProductCard key={product.id} product={product} />
-              ))}
-            </div>
+            <>
+              <div className="grid grid-cols-2 lg:grid-cols-3 gap-3 sm:gap-6">
+                {products.slice(0, visibleCount).map((product) => (
+                  <ProductCard key={product.id} product={product} />
+                ))}
+              </div>
+              {products.length > visibleCount && (
+                <div className="flex flex-col items-center gap-2 mt-10">
+                  <p className="text-sm text-muted-foreground">
+                    {visibleCount} sur {products.length} produits
+                  </p>
+                  <Button variant="outline" size="lg" onClick={() => setVisibleCount((n) => n + PAGE_SIZE)}>
+                    Voir plus de produits
+                  </Button>
+                </div>
+              )}
+            </>
           )}
         </div>
       </div>

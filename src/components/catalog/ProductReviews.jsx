@@ -97,6 +97,7 @@ export default function ProductReviews({ productId }) {
   return (
     <div className="space-y-8">
       {/* Rating Summary */}
+      {reviews.length > 0 && (
       <Card>
         <CardHeader>
           <CardTitle>Avis clients</CardTitle>
@@ -162,6 +163,7 @@ export default function ProductReviews({ productId }) {
           )}
         </CardContent>
       </Card>
+      )}
 
       {/* Review Form */}
       {showForm && (
