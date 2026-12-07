@@ -185,7 +185,7 @@ export default function AdvancedSearchBar({ filters, onFilterChange, onReset }) 
               )}
             </Button>
           </PopoverTrigger>
-          <PopoverContent className="w-[min(24rem,calc(100vw-2rem))] max-h-[75vh] overflow-y-auto p-4" align="end">
+          <PopoverContent className="w-[min(24rem,calc(100vw-2rem))] max-h-[min(75vh,var(--radix-popover-content-available-height))] overflow-y-auto p-4" align="end">
             <div className="space-y-4">
               <div className="flex items-center justify-between">
                 <h4 className="font-semibold">Filtres Avancés</h4>
