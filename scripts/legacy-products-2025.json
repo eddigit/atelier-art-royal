@@ -1,0 +1,5054 @@
+[
+{
+"name": "Tablier Apprenti Série ECO Simili Recto Verso",
+"sku": "TA-12-ECO",
+"description": "Dimensions : 27 x 33 cm\nDegré : 1er degré",
+"short_description": null,
+"price": 15.0,
+"compare_at_price": null,
+"is_active": true,
+"allow_backorders": true,
+"stock_quantity": 0,
+"low_stock_threshold": 5,
+"category_ids": [
+"ce64bebd-9e2f-4983-b62f-ca3854829e66"
+],
+"images": [],
+"degree_order_ids": [
+"950858bb-d29f-4308-95d9-4bc85a304c4f"
+]
+},
+{
+"name": "Tablier Apprenti Peau",
+"sku": "TA-14-PE",
+"description": "Dimensions : 32 x 38 cm\nDegré : 1er degré",
+"short_description": null,
+"price": 35.0,
+"compare_at_price": null,
+"is_active": true,
+"allow_backorders": true,
+"stock_quantity": 0,
+"low_stock_threshold": 5,
+"category_ids": [
+"ce64bebd-9e2f-4983-b62f-ca3854829e66"
+],
+"images": [],
+"degree_order_ids": [
+"950858bb-d29f-4308-95d9-4bc85a304c4f"
+]
+},
+{
+"name": "Tablier Apprenti Simili Avec Cordelières",
+"sku": "TA-15-SI",
+"description": "Dimensions : 32 x 38 cm\nDegré : 1er degré",
+"short_description": null,
+"price": 34.0,
+"compare_at_price": null,
+"is_active": true,
+"allow_backorders": true,
+"stock_quantity": 0,
+"low_stock_threshold": 5,
+"category_ids": [
+"ce64bebd-9e2f-4983-b62f-ca3854829e66"
+],
+"images": [],
+"degree_order_ids": [
+"950858bb-d29f-4308-95d9-4bc85a304c4f"
+]
+},
+{
+"name": "Tablier Apprenti Peau Avec Cordelières",
+"sku": "TA-15-PE",
+"description": "Dimensions : 32 x 38 cm\nDegré : 1er degré",
+"short_description": null,
+"price": 39.0,
+"compare_at_price": null,
+"is_active": true,
+"allow_backorders": true,
+"stock_quantity": 0,
+"low_stock_threshold": 5,
+"category_ids": [
+"ce64bebd-9e2f-4983-b62f-ca3854829e66"
+],
+"images": [],
+"degree_order_ids": [
+"950858bb-d29f-4308-95d9-4bc85a304c4f"
+]
+},
+{
+"name": "Tablier Compagnon Simili Rouge",
+"sku": "TC-R-12-SI",
+"description": "Dimensions : 27 x 33 cm\nRite : Rite Ecossais Ancien et Accepté\nDegré : 2ème degré",
+"short_description": null,
+"price": 29.0,
+"compare_at_price": null,
+"is_active": true,
+"allow_backorders": true,
+"stock_quantity": 0,
+"low_stock_threshold": 5,
+"category_ids": [
+"ce64bebd-9e2f-4983-b62f-ca3854829e66"
+],
+"images": [],
+"rite_ids": [
+"88a015af-3031-4c79-99ca-0f06df76aae0"
+],
+"degree_order_ids": [
+"039d09c2-1e04-4e60-8c5c-3f92b492750c"
+]
+},
+{
+"name": "Tablier Compagnon Peau Rouge",
+"sku": "TC-R-12-PE",
+"description": "Dimensions : 27 x 33 cm\nRite : Rite Ecossais Ancien et Accepté\nDegré : 2ème degré",
+"short_description": null,
+"price": 35.0,
+"compare_at_price": null,
+"is_active": true,
+"allow_backorders": true,
+"stock_quantity": 0,
+"low_stock_threshold": 5,
+"category_ids": [
+"ce64bebd-9e2f-4983-b62f-ca3854829e66"
+],
+"images": [],
+"rite_ids": [
+"88a015af-3031-4c79-99ca-0f06df76aae0"
+],
+"degree_order_ids": [
+"039d09c2-1e04-4e60-8c5c-3f92b492750c"
+]
+},
+{
+"name": "Tablier Compagnon Simili Rouge",
+"sku": "TC-R-14-SI",
+"description": "Dimensions : 32 x 38 cm\nRite : Rite Ecossais Ancien et Accepté\nDegré : 2ème degré",
+"short_description": null,
+"price": 35.0,
+"compare_at_price": null,
+"is_active": true,
+"allow_backorders": true,
+"stock_quantity": 0,
+"low_stock_threshold": 5,
+"category_ids": [
+"ce64bebd-9e2f-4983-b62f-ca3854829e66"
+],
+"images": [],
+"rite_ids": [
+"88a015af-3031-4c79-99ca-0f06df76aae0"
+],
+"degree_order_ids": [
+"039d09c2-1e04-4e60-8c5c-3f92b492750c"
+]
+},
+{
+"name": "Tablier Compagnon Peau Rouge",
+"sku": "TC-R-14-PE",
+"description": "Dimensions : 32 x 38 cm\nRite : Rite Ecossais Ancien et Accepté\nDegré : 2ème degré",
+"short_description": null,
+"price": 40.0,
+"compare_at_price": null,
+"is_active": true,
+"allow_backorders": true,
+"stock_quantity": 0,
+"low_stock_threshold": 5,
+"category_ids": [
+"ce64bebd-9e2f-4983-b62f-ca3854829e66"
+],
+"images": [],
+"rite_ids": [
+"88a015af-3031-4c79-99ca-0f06df76aae0"
+],
+"degree_order_ids": [
+"039d09c2-1e04-4e60-8c5c-3f92b492750c"
+]
+},
+{
+"name": "Tablier Compagnon Simili Turquoise",
+"sku": "TC-T-12-SI",
+"description": "Dimensions : 27 x 33 cm\nRite : Rite Français\nDegré : 2ème degré",
+"short_description": null,
+"price": 29.0,
+"compare_at_price": null,
+"is_active": true,
+"allow_backorders": true,
+"stock_quantity": 0,
+"low_stock_threshold": 5,
+"category_ids": [
+"ce64bebd-9e2f-4983-b62f-ca3854829e66"
+],
+"images": [],
+"degree_order_ids": [
+"039d09c2-1e04-4e60-8c5c-3f92b492750c"
+]
+},
+{
+"name": "Tablier Compagnon Peau Turquoise",
+"sku": "TC-T-12-PE",
+"description": "Dimensions : 27 x 33 cm\nRite : Rite Français\nDegré : 2ème degré",
+"short_description": null,
+"price": 35.0,
+"compare_at_price": null,
+"is_active": true,
+"allow_backorders": true,
+"stock_quantity": 0,
+"low_stock_threshold": 5,
+"category_ids": [
+"ce64bebd-9e2f-4983-b62f-ca3854829e66"
+],
+"images": [],
+"degree_order_ids": [
+"039d09c2-1e04-4e60-8c5c-3f92b492750c"
+]
+},
+{
+"name": "Tablier Compagnon Simili Turquoise",
+"sku": "TC-T-14-SI",
+"description": "Dimensions : 32 x 38 cm\nRite : Rite Français\nDegré : 2ème degré",
+"short_description": null,
+"price": 35.0,
+"compare_at_price": null,
+"is_active": true,
+"allow_backorders": true,
+"stock_quantity": 0,
+"low_stock_threshold": 5,
+"category_ids": [
+"ce64bebd-9e2f-4983-b62f-ca3854829e66"
+],
+"images": [],
+"degree_order_ids": [
+"039d09c2-1e04-4e60-8c5c-3f92b492750c"
+]
+},
+{
+"name": "Tablier Compagnon Peau Turquoise",
+"sku": "TC-T-14-PE",
+"description": "Dimensions : 32 x 38 cm\nRite : Rite Français\nDegré : 2ème degré",
+"short_description": null,
+"price": 40.0,
+"compare_at_price": null,
+"is_active": true,
+"allow_backorders": true,
+"stock_quantity": 0,
+"low_stock_threshold": 5,
+"category_ids": [
+"ce64bebd-9e2f-4983-b62f-ca3854829e66"
+],
+"images": [],
+"degree_order_ids": [
+"039d09c2-1e04-4e60-8c5c-3f92b492750c"
+]
+},
+{
+"name": "Tablier Compagnon Simili Violet",
+"sku": "TC-V-12-SI",
+"description": "Dimensions : 27 x 33 cm\nRite : Memphis Misraïm\nDegré : 2ème degré",
+"short_description": null,
+"price": 29.0,
+"compare_at_price": null,
+"is_active": true,
+"allow_backorders": true,
+"stock_quantity": 0,
+"low_stock_threshold": 5,
+"category_ids": [
+"ce64bebd-9e2f-4983-b62f-ca3854829e66"
+],
+"images": [],
+"rite_ids": [
+"bd3bb9f2-f63f-459f-8a6f-6c8c156258c5"
+],
+"degree_order_ids": [
+"039d09c2-1e04-4e60-8c5c-3f92b492750c"
+]
+},
+{
+"name": "Tablier Compagnon Peau Violet",
+"sku": "TC-V-12-PE",
+"description": "Dimensions : 27 x 33 cm\nRite : Memphis Misraïm\nDegré : 2ème degré",
+"short_description": null,
+"price": 35.0,
+"compare_at_price": null,
+"is_active": true,
+"allow_backorders": true,
+"stock_quantity": 0,
+"low_stock_threshold": 5,
+"category_ids": [
+"ce64bebd-9e2f-4983-b62f-ca3854829e66"
+],
+"images": [],
+"rite_ids": [
+"bd3bb9f2-f63f-459f-8a6f-6c8c156258c5"
+],
+"degree_order_ids": [
+"039d09c2-1e04-4e60-8c5c-3f92b492750c"
+]
+},
+{
+"name": "Tablier Compagnon Simili Violet",
+"sku": "TC-V-14-SI",
+"description": "Dimensions : 32 x 38 cm\nRite : Memphis Misraïm\nDegré : 2ème degré",
+"short_description": null,
+"price": 35.0,
+"compare_at_price": null,
+"is_active": true,
+"allow_backorders": true,
+"stock_quantity": 0,
+"low_stock_threshold": 5,
+"category_ids": [
+"ce64bebd-9e2f-4983-b62f-ca3854829e66"
+],
+"images": [],
+"rite_ids": [
+"bd3bb9f2-f63f-459f-8a6f-6c8c156258c5"
+],
+"degree_order_ids": [
+"039d09c2-1e04-4e60-8c5c-3f92b492750c"
+]
+},
+{
+"name": "Tablier Compagnon Peau Violet",
+"sku": "TC-V-14-PE",
+"description": "Dimensions : 32 x 38 cm\nRite : Memphis Misraïm\nDegré : 2ème degré",
+"short_description": null,
+"price": 40.0,
+"compare_at_price": null,
+"is_active": true,
+"allow_backorders": true,
+"stock_quantity": 0,
+"low_stock_threshold": 5,
+"category_ids": [
+"ce64bebd-9e2f-4983-b62f-ca3854829e66"
+],
+"images": [],
+"rite_ids": [
+"bd3bb9f2-f63f-459f-8a6f-6c8c156258c5"
+],
+"degree_order_ids": [
+"039d09c2-1e04-4e60-8c5c-3f92b492750c"
+]
+},
+{
+"name": "Tablier Compagnon Simili",
+"sku": "TC-REAA-AV-33-SI",
+"description": "Dimensions : 27 x 33 cm\nRite : Rite Ecossais Ancien et Accepté\nDegré : 2ème degré",
+"short_description": null,
+"price": 35.0,
+"compare_at_price": null,
+"is_active": true,
+"allow_backorders": true,
+"stock_quantity": 0,
+"low_stock_threshold": 5,
+"category_ids": [
+"ce64bebd-9e2f-4983-b62f-ca3854829e66"
+],
+"images": [],
+"rite_ids": [
+"88a015af-3031-4c79-99ca-0f06df76aae0"
+],
+"degree_order_ids": [
+"039d09c2-1e04-4e60-8c5c-3f92b492750c"
+]
+},
+{
+"name": "Tablier Compagnon Peau",
+"sku": "TC-REAA-AV-33-PE",
+"description": "Dimensions : 27 x 33 cm\nRite : Rite Ecossais Ancien et Accepté\nDegré : 2ème degré",
+"short_description": null,
+"price": 40.0,
+"compare_at_price": null,
+"is_active": true,
+"allow_backorders": true,
+"stock_quantity": 0,
+"low_stock_threshold": 5,
+"category_ids": [
+"ce64bebd-9e2f-4983-b62f-ca3854829e66"
+],
+"images": [],
+"rite_ids": [
+"88a015af-3031-4c79-99ca-0f06df76aae0"
+],
+"degree_order_ids": [
+"039d09c2-1e04-4e60-8c5c-3f92b492750c"
+]
+},
+{
+"name": "Tablier Compagnon Simili",
+"sku": "TC-REAA-AV-38-SI",
+"description": "Dimensions : 32 x 38 cm\nRite : Rite Ecossais Ancien et Accepté\nDegré : 2ème degré",
+"short_description": null,
+"price": 38.0,
+"compare_at_price": null,
+"is_active": true,
+"allow_backorders": true,
+"stock_quantity": 0,
+"low_stock_threshold": 5,
+"category_ids": [
+"ce64bebd-9e2f-4983-b62f-ca3854829e66"
+],
+"images": [],
+"rite_ids": [
+"88a015af-3031-4c79-99ca-0f06df76aae0"
+],
+"degree_order_ids": [
+"039d09c2-1e04-4e60-8c5c-3f92b492750c"
+]
+},
+{
+"name": "Tablier Compagnon Peau",
+"sku": "TC-REAA-AV-38-PE",
+"description": "Dimensions : 32 x 38 cm\nRite : Rite Ecossais Ancien et Accepté\nDegré : 2ème degré",
+"short_description": null,
+"price": 45.0,
+"compare_at_price": null,
+"is_active": true,
+"allow_backorders": true,
+"stock_quantity": 0,
+"low_stock_threshold": 5,
+"category_ids": [
+"ce64bebd-9e2f-4983-b62f-ca3854829e66"
+],
+"images": [],
+"rite_ids": [
+"88a015af-3031-4c79-99ca-0f06df76aae0"
+],
+"degree_order_ids": [
+"039d09c2-1e04-4e60-8c5c-3f92b492750c"
+]
+},
+{
+"name": "Tablier Compagnon Simili",
+"sku": "TC-RF-AV-33-SI",
+"description": "Dimensions : 27 x 33 cm\nRite : Rite Français\nDegré : 2ème degré",
+"short_description": null,
+"price": 35.0,
+"compare_at_price": null,
+"is_active": true,
+"allow_backorders": true,
+"stock_quantity": 0,
+"low_stock_threshold": 5,
+"category_ids": [
+"ce64bebd-9e2f-4983-b62f-ca3854829e66"
+],
+"images": [],
+"degree_order_ids": [
+"039d09c2-1e04-4e60-8c5c-3f92b492750c"
+]
+},
+{
+"name": "Tablier Compagnon Peau",
+"sku": "TC-RF-AV-33-PE",
+"description": "Dimensions : 27 x 33 cm\nRite : Rite Français\nDegré : 2ème degré",
+"short_description": null,
+"price": 40.0,
+"compare_at_price": null,
+"is_active": true,
+"allow_backorders": true,
+"stock_quantity": 0,
+"low_stock_threshold": 5,
+"category_ids": [
+"ce64bebd-9e2f-4983-b62f-ca3854829e66"
+],
+"images": [],
+"degree_order_ids": [
+"039d09c2-1e04-4e60-8c5c-3f92b492750c"
+]
+},
+{
+"name": "Tablier Compagnon Simili",
+"sku": "TC-RF-AV-38-SI",
+"description": "Dimensions : 32 x 38 cm\nRite : Rite Français\nDegré : 2ème degré",
+"short_description": null,
+"price": 38.0,
+"compare_at_price": null,
+"is_active": true,
+"allow_backorders": true,
+"stock_quantity": 0,
+"low_stock_threshold": 5,
+"category_ids": [
+"ce64bebd-9e2f-4983-b62f-ca3854829e66"
+],
+"images": [],
+"degree_order_ids": [
+"039d09c2-1e04-4e60-8c5c-3f92b492750c"
+]
+},
+{
+"name": "Tablier Compagnon Peau",
+"sku": "TC-RF-AV-38-PE",
+"description": "Dimensions : 32 x 38 cm\nRite : Rite Français\nDegré : 2ème degré",
+"short_description": null,
+"price": 45.0,
+"compare_at_price": null,
+"is_active": true,
+"allow_backorders": true,
+"stock_quantity": 0,
+"low_stock_threshold": 5,
+"category_ids": [
+"ce64bebd-9e2f-4983-b62f-ca3854829e66"
+],
+"images": [],
+"degree_order_ids": [
+"039d09c2-1e04-4e60-8c5c-3f92b492750c"
+]
+},
+{
+"name": "Tablier Compagnon Simili",
+"sku": "TC-MM-AV-33-SI",
+"description": "Dimensions : 27 x 33 cm\nRite : Memphis Misraïm\nDegré : 2ème degré",
+"short_description": null,
+"price": 35.0,
+"compare_at_price": null,
+"is_active": true,
+"allow_backorders": true,
+"stock_quantity": 0,
+"low_stock_threshold": 5,
+"category_ids": [
+"ce64bebd-9e2f-4983-b62f-ca3854829e66"
+],
+"images": [],
+"rite_ids": [
+"bd3bb9f2-f63f-459f-8a6f-6c8c156258c5"
+],
+"degree_order_ids": [
+"039d09c2-1e04-4e60-8c5c-3f92b492750c"
+]
+},
+{
+"name": "Tablier Compagnon Peau",
+"sku": "TC-MM-AV-33-PE",
+"description": "Dimensions : 27 x 33 cm\nRite : Memphis Misraïm\nDegré : 2ème degré",
+"short_description": null,
+"price": 40.0,
+"compare_at_price": null,
+"is_active": true,
+"allow_backorders": true,
+"stock_quantity": 0,
+"low_stock_threshold": 5,
+"category_ids": [
+"ce64bebd-9e2f-4983-b62f-ca3854829e66"
+],
+"images": [],
+"rite_ids": [
+"bd3bb9f2-f63f-459f-8a6f-6c8c156258c5"
+],
+"degree_order_ids": [
+"039d09c2-1e04-4e60-8c5c-3f92b492750c"
+]
+},
+{
+"name": "Tablier Compagnon Simili",
+"sku": "TC-MM-AV-38-SI",
+"description": "Dimensions : 32 x 38 cm\nRite : Memphis Misraïm\nDegré : 2ème degré",
+"short_description": null,
+"price": 38.0,
+"compare_at_price": null,
+"is_active": true,
+"allow_backorders": true,
+"stock_quantity": 0,
+"low_stock_threshold": 5,
+"category_ids": [
+"ce64bebd-9e2f-4983-b62f-ca3854829e66"
+],
+"images": [],
+"rite_ids": [
+"bd3bb9f2-f63f-459f-8a6f-6c8c156258c5"
+],
+"degree_order_ids": [
+"039d09c2-1e04-4e60-8c5c-3f92b492750c"
+]
+},
+{
+"name": "Tablier Compagnon Peau",
+"sku": "TC-MM-AV-38-PE",
+"description": "Dimensions : 32 x 38 cm\nRite : Memphis Misraïm\nDegré : 2ème degré",
+"short_description": null,
+"price": 45.0,
+"compare_at_price": null,
+"is_active": true,
+"allow_backorders": true,
+"stock_quantity": 0,
+"low_stock_threshold": 5,
+"category_ids": [
+"ce64bebd-9e2f-4983-b62f-ca3854829e66"
+],
+"images": [],
+"rite_ids": [
+"bd3bb9f2-f63f-459f-8a6f-6c8c156258c5"
+],
+"degree_order_ids": [
+"039d09c2-1e04-4e60-8c5c-3f92b492750c"
+]
+},
+{
+"name": "Gants Brodés Lacs Blanc",
+"sku": "G-11-B-LACS-BL",
+"description": "Gants Brodés Lacs Blanc",
+"short_description": null,
+"price": 20.0,
+"compare_at_price": null,
+"is_active": true,
+"allow_backorders": true,
+"stock_quantity": 0,
+"low_stock_threshold": 5,
+"category_ids": [
+"afe72e02-2f5b-4da7-b7e6-da7ffd177ab9"
+],
+"images": []
+},
+{
+"name": "Gants Brodés Lacs Or",
+"sku": "G-12-B-LACS-OR",
+"description": "Gants Brodés Lacs Or",
+"short_description": null,
+"price": 25.0,
+"compare_at_price": null,
+"is_active": true,
+"allow_backorders": true,
+"stock_quantity": 0,
+"low_stock_threshold": 5,
+"category_ids": [
+"afe72e02-2f5b-4da7-b7e6-da7ffd177ab9"
+],
+"images": []
+},
+{
+"name": "Gants Brodés Acacia Blanc Equerre-Compas Doré",
+"sku": "G-14-B-OR-BL",
+"description": "Gants Brodés Acacia Blanc Equerre-Compas Doré",
+"short_description": null,
+"price": 25.0,
+"compare_at_price": null,
+"is_active": true,
+"allow_backorders": true,
+"stock_quantity": 0,
+"low_stock_threshold": 5,
+"category_ids": [
+"afe72e02-2f5b-4da7-b7e6-da7ffd177ab9"
+],
+"images": []
+},
+{
+"name": "Gants Brodés Acacia Rouge et Equerre-Compas Doré",
+"sku": "G-16-B-ROUGE",
+"description": "Gants Brodés Acacia Rouge et Equerre-Compas Doré",
+"short_description": null,
+"price": 25.0,
+"compare_at_price": null,
+"is_active": true,
+"allow_backorders": true,
+"stock_quantity": 0,
+"low_stock_threshold": 5,
+"category_ids": [
+"afe72e02-2f5b-4da7-b7e6-da7ffd177ab9"
+],
+"images": []
+},
+{
+"name": "Gants Brodés Acacia Blanc et Equerre-Compas Doré",
+"sku": "G-17-B-CIEL",
+"description": "Gants Brodés Acacia Blanc et Equerre-Compas Doré",
+"short_description": null,
+"price": 25.0,
+"compare_at_price": null,
+"is_active": true,
+"allow_backorders": true,
+"stock_quantity": 0,
+"low_stock_threshold": 5,
+"category_ids": [
+"afe72e02-2f5b-4da7-b7e6-da7ffd177ab9"
+],
+"images": []
+},
+{
+"name": "Gants Brodés Acacia Violet et Equerre-Compas Turquoise",
+"sku": "G-18-B-TU-VT",
+"description": "Gants Brodés Acacia Violet et Equerre-Compas Turquoise",
+"short_description": null,
+"price": 25.0,
+"compare_at_price": null,
+"is_active": true,
+"allow_backorders": true,
+"stock_quantity": 0,
+"low_stock_threshold": 5,
+"category_ids": [
+"afe72e02-2f5b-4da7-b7e6-da7ffd177ab9"
+],
+"images": []
+},
+{
+"name": "Gants Noir",
+"sku": "G-NOIR",
+"description": "Gants Noir",
+"short_description": null,
+"price": 20.0,
+"compare_at_price": null,
+"is_active": true,
+"allow_backorders": true,
+"stock_quantity": 0,
+"low_stock_threshold": 5,
+"category_ids": [
+"afe72e02-2f5b-4da7-b7e6-da7ffd177ab9"
+],
+"images": []
+},
+{
+"name": "Collier Non Doublé",
+"sku": "COL-NO-30",
+"description": "Dimensions : 30 mm",
+"short_description": null,
+"price": 10.0,
+"compare_at_price": null,
+"is_active": true,
+"allow_backorders": true,
+"stock_quantity": 0,
+"low_stock_threshold": 5,
+"category_ids": [
+"714bf1dd-75b2-48a3-8cba-09956c10796a"
+],
+"images": []
+},
+{
+"name": "Collier Blanc Doublé",
+"sku": "COL-BL-50",
+"description": "Dimensions : 50 mm",
+"short_description": null,
+"price": 25.0,
+"compare_at_price": null,
+"is_active": true,
+"allow_backorders": true,
+"stock_quantity": 0,
+"low_stock_threshold": 5,
+"category_ids": [
+"714bf1dd-75b2-48a3-8cba-09956c10796a"
+],
+"images": []
+},
+{
+"name": "Collier Blanc Doublé + Galon Or",
+"sku": "COL-BL-OR-50",
+"description": "Dimensions : 50 mm",
+"short_description": null,
+"price": 35.0,
+"compare_at_price": null,
+"is_active": true,
+"allow_backorders": true,
+"stock_quantity": 0,
+"low_stock_threshold": 5,
+"category_ids": [
+"714bf1dd-75b2-48a3-8cba-09956c10796a"
+],
+"images": []
+},
+{
+"name": "Tour De Col Galon Blanc + Galon Or",
+"sku": "COL-TC-BL-OR-23",
+"description": "Dimensions : 23 mm",
+"short_description": null,
+"price": 28.0,
+"compare_at_price": null,
+"is_active": true,
+"allow_backorders": true,
+"stock_quantity": 0,
+"low_stock_threshold": 5,
+"category_ids": [
+"714bf1dd-75b2-48a3-8cba-09956c10796a"
+],
+"images": []
+},
+{
+"name": "Médaille Adoption",
+"sku": "MEDAILLE",
+"description": "Dimensions : 50 mm",
+"short_description": null,
+"price": 37.0,
+"compare_at_price": null,
+"is_active": true,
+"allow_backorders": true,
+"stock_quantity": 0,
+"low_stock_threshold": 5,
+"category_ids": [
+"714bf1dd-75b2-48a3-8cba-09956c10796a"
+],
+"images": []
+},
+{
+"name": "Couvre Chef Alcantara Sans Broderie",
+"sku": "CC-ALC-5",
+"description": "Dimensions : 5 cm",
+"short_description": null,
+"price": 16.0,
+"compare_at_price": null,
+"is_active": true,
+"allow_backorders": true,
+"stock_quantity": 0,
+"low_stock_threshold": 5,
+"category_ids": [
+"afe72e02-2f5b-4da7-b7e6-da7ffd177ab9"
+],
+"images": []
+},
+{
+"name": "Couvre Chef Alcantara Brodé",
+"sku": "CC-ALC-BR-5",
+"description": "Dimensions : 5 cm",
+"short_description": null,
+"price": 20.0,
+"compare_at_price": null,
+"is_active": true,
+"allow_backorders": true,
+"stock_quantity": 0,
+"low_stock_threshold": 5,
+"category_ids": [
+"afe72e02-2f5b-4da7-b7e6-da7ffd177ab9"
+],
+"images": []
+},
+{
+"name": "Couvre Chef Alcantara Brodé",
+"sku": "CC-ALC-BR-7",
+"description": "Dimensions : 7 cm",
+"short_description": null,
+"price": 25.0,
+"compare_at_price": null,
+"is_active": true,
+"allow_backorders": true,
+"stock_quantity": 0,
+"low_stock_threshold": 5,
+"category_ids": [
+"afe72e02-2f5b-4da7-b7e6-da7ffd177ab9"
+],
+"images": []
+},
+{
+"name": "Couvre Chef Alcantara Sans Broderie",
+"sku": "CC-ALC-7",
+"description": "Dimensions : 7 cm",
+"short_description": null,
+"price": 20.0,
+"compare_at_price": null,
+"is_active": true,
+"allow_backorders": true,
+"stock_quantity": 0,
+"low_stock_threshold": 5,
+"category_ids": [
+"afe72e02-2f5b-4da7-b7e6-da7ffd177ab9"
+],
+"images": []
+},
+{
+"name": "Calot Alcantara Brodé avec 3 Triangles",
+"sku": "CAL-ALC-TRI",
+"description": "Calot Alcantara Brodé avec 3 Triangles",
+"short_description": null,
+"price": 20.0,
+"compare_at_price": null,
+"is_active": true,
+"allow_backorders": true,
+"stock_quantity": 0,
+"low_stock_threshold": 5,
+"category_ids": [
+"afe72e02-2f5b-4da7-b7e6-da7ffd177ab9"
+],
+"images": []
+},
+{
+"name": "Kippa Alcantara Sans Broderie",
+"sku": "KIP-ALC",
+"description": "Kippa Alcantara Sans Broderie",
+"short_description": null,
+"price": 13.0,
+"compare_at_price": null,
+"is_active": true,
+"allow_backorders": true,
+"stock_quantity": 0,
+"low_stock_threshold": 5,
+"category_ids": [
+"afe72e02-2f5b-4da7-b7e6-da7ffd177ab9"
+],
+"images": []
+},
+{
+"name": "Kippa Alcantara Brodé",
+"sku": "KIP-ALC-BR",
+"description": "Kippa Alcantara Brodé",
+"short_description": null,
+"price": 18.0,
+"compare_at_price": null,
+"is_active": true,
+"allow_backorders": true,
+"stock_quantity": 0,
+"low_stock_threshold": 5,
+"category_ids": [
+"afe72e02-2f5b-4da7-b7e6-da7ffd177ab9"
+],
+"images": []
+},
+{
+"name": "Borsalino Noir Feutre Pure Laine",
+"sku": "CHA-BOR-10",
+"description": "Borsalino Noir Feutre Pure Laine",
+"short_description": null,
+"price": 40.0,
+"compare_at_price": null,
+"is_active": true,
+"allow_backorders": true,
+"stock_quantity": 0,
+"low_stock_threshold": 5,
+"category_ids": [
+"afe72e02-2f5b-4da7-b7e6-da7ffd177ab9"
+],
+"images": []
+},
+{
+"name": "Galon Scratch Pour Chapeau Lacs d'Amour",
+"sku": "CHA-LAC",
+"description": "Galon Scratch Pour Chapeau Lacs d'Amour",
+"short_description": null,
+"price": 19.0,
+"compare_at_price": null,
+"is_active": true,
+"allow_backorders": true,
+"stock_quantity": 0,
+"low_stock_threshold": 5,
+"category_ids": [
+"afe72e02-2f5b-4da7-b7e6-da7ffd177ab9"
+],
+"images": []
+},
+{
+"name": "Tricorne Lux Galon Doré et Rosette Ciel",
+"sku": "TRI-LUX-100",
+"description": "Tricorne Lux Galon Doré et Rosette Ciel",
+"short_description": null,
+"price": 80.0,
+"compare_at_price": null,
+"is_active": true,
+"allow_backorders": true,
+"stock_quantity": 0,
+"low_stock_threshold": 5,
+"category_ids": [
+"afe72e02-2f5b-4da7-b7e6-da7ffd177ab9"
+],
+"images": []
+},
+{
+"name": "Robe Fermeture glissière de 60 cm, Hauteur 180 cm; Couleurs: Blanc, Ecru, Marine, Bordeaux, Noir. Avec Poches",
+"sku": "ROB-GLF",
+"description": "Robe Fermeture glissière de 60 cm, Hauteur 180 cm; Couleurs: Blanc, Ecru, Marine, Bordeaux, Noir. Avec Poches",
+"short_description": null,
+"price": 79.0,
+"compare_at_price": null,
+"is_active": true,
+"allow_backorders": true,
+"stock_quantity": 0,
+"low_stock_threshold": 5,
+"category_ids": [
+"afe72e02-2f5b-4da7-b7e6-da7ffd177ab9"
+],
+"images": []
+},
+{
+"name": "Fermeture à Glissière de 60 cm",
+"sku": "VEST-RAGL",
+"description": "Fermeture à Glissière de 60 cm",
+"short_description": null,
+"price": 79.0,
+"compare_at_price": null,
+"is_active": true,
+"allow_backorders": true,
+"stock_quantity": 0,
+"low_stock_threshold": 5,
+"category_ids": [
+"afe72e02-2f5b-4da7-b7e6-da7ffd177ab9"
+],
+"images": []
+},
+{
+"name": "Robe Plis à Emmanchure Carré",
+"sku": "ROB-CAR-PLIS",
+"description": "Robe Plis à Emmanchure Carré",
+"short_description": null,
+"price": 90.0,
+"compare_at_price": null,
+"is_active": true,
+"allow_backorders": true,
+"stock_quantity": 0,
+"low_stock_threshold": 5,
+"category_ids": [
+"afe72e02-2f5b-4da7-b7e6-da7ffd177ab9"
+],
+"images": []
+},
+{
+"name": "Robe Sans Plis à Emmanchure Carré",
+"sku": "ROB-CAR-SANS",
+"description": "Robe Sans Plis à Emmanchure Carré",
+"short_description": null,
+"price": 85.0,
+"compare_at_price": null,
+"is_active": true,
+"allow_backorders": true,
+"stock_quantity": 0,
+"low_stock_threshold": 5,
+"category_ids": [
+"afe72e02-2f5b-4da7-b7e6-da7ffd177ab9"
+],
+"images": []
+},
+{
+"name": "Sac Brodé Avec Le nom de la loge et/ou office. Rouge",
+"sku": "SAC-B-RG",
+"description": "Sac Brodé Avec Le nom de la loge et/ou office. Rouge",
+"short_description": null,
+"price": 55.0,
+"compare_at_price": null,
+"is_active": true,
+"allow_backorders": true,
+"stock_quantity": 0,
+"low_stock_threshold": 5,
+"category_ids": [
+"afe72e02-2f5b-4da7-b7e6-da7ffd177ab9"
+],
+"images": []
+},
+{
+"name": "Sac Brodé avec le nom de la loge et/ou office. Noir",
+"sku": "SAC-B-N",
+"description": "Sac Brodé avec le nom de la loge et/ou office. Noir",
+"short_description": null,
+"price": 55.0,
+"compare_at_price": null,
+"is_active": true,
+"allow_backorders": true,
+"stock_quantity": 0,
+"low_stock_threshold": 5,
+"category_ids": [
+"afe72e02-2f5b-4da7-b7e6-da7ffd177ab9"
+],
+"images": []
+},
+{
+"name": "Sac Brodé avec le nom de la loge et/ou office. Ciel",
+"sku": "SAC-B-CIEL",
+"description": "Sac Brodé avec le nom de la loge et/ou office. Ciel",
+"short_description": null,
+"price": 55.0,
+"compare_at_price": null,
+"is_active": true,
+"allow_backorders": true,
+"stock_quantity": 0,
+"low_stock_threshold": 5,
+"category_ids": [
+"afe72e02-2f5b-4da7-b7e6-da7ffd177ab9"
+],
+"images": []
+},
+{
+"name": "Sac Brodé avec le nom de la loge et/ou office. Turquoise",
+"sku": "SAC-B-TQ",
+"description": "Sac Brodé avec le nom de la loge et/ou office. Turquoise",
+"short_description": null,
+"price": 55.0,
+"compare_at_price": null,
+"is_active": true,
+"allow_backorders": true,
+"stock_quantity": 0,
+"low_stock_threshold": 5,
+"category_ids": [
+"afe72e02-2f5b-4da7-b7e6-da7ffd177ab9"
+],
+"images": []
+},
+{
+"name": "Sac sans broderie. Ciel",
+"sku": "SAC-S-CIEL",
+"description": "Sac sans broderie. Ciel",
+"short_description": null,
+"price": 46.0,
+"compare_at_price": null,
+"is_active": true,
+"allow_backorders": true,
+"stock_quantity": 0,
+"low_stock_threshold": 5,
+"category_ids": [
+"afe72e02-2f5b-4da7-b7e6-da7ffd177ab9"
+],
+"images": []
+},
+{
+"name": "Sac sans broderie. Rouge",
+"sku": "SAC-S-RG",
+"description": "Sac sans broderie. Rouge",
+"short_description": null,
+"price": 46.0,
+"compare_at_price": null,
+"is_active": true,
+"allow_backorders": true,
+"stock_quantity": 0,
+"low_stock_threshold": 5,
+"category_ids": [
+"afe72e02-2f5b-4da7-b7e6-da7ffd177ab9"
+],
+"images": []
+},
+{
+"name": "Sac sans broderie. Turquoise",
+"sku": "SAC-S-TQ",
+"description": "Sac sans broderie. Turquoise",
+"short_description": null,
+"price": 46.0,
+"compare_at_price": null,
+"is_active": true,
+"allow_backorders": true,
+"stock_quantity": 0,
+"low_stock_threshold": 5,
+"category_ids": [
+"afe72e02-2f5b-4da7-b7e6-da7ffd177ab9"
+],
+"images": []
+},
+{
+"name": "Sac sans broderie. Noir",
+"sku": "SAC-S-N",
+"description": "Sac sans broderie. Noir",
+"short_description": null,
+"price": 46.0,
+"compare_at_price": null,
+"is_active": true,
+"allow_backorders": true,
+"stock_quantity": 0,
+"low_stock_threshold": 5,
+"category_ids": [
+"afe72e02-2f5b-4da7-b7e6-da7ffd177ab9"
+],
+"images": []
+},
+{
+"name": "Sac propositions + trons de bienfaisance brodés + Nom de la loge",
+"sku": "SAC-B-LOT",
+"description": "Sac propositions + trons de bienfaisance brodés + Nom de la loge",
+"short_description": null,
+"price": 100.0,
+"compare_at_price": null,
+"is_active": true,
+"allow_backorders": true,
+"stock_quantity": 0,
+"low_stock_threshold": 5,
+"category_ids": [
+"afe72e02-2f5b-4da7-b7e6-da7ffd177ab9"
+],
+"images": []
+},
+{
+"name": "Maillet standard marron foncé",
+"sku": "MAIL-ST",
+"description": "Maillet standard marron foncé",
+"short_description": null,
+"price": 20.0,
+"compare_at_price": null,
+"is_active": true,
+"allow_backorders": true,
+"stock_quantity": 0,
+"low_stock_threshold": 5,
+"category_ids": [
+"afe72e02-2f5b-4da7-b7e6-da7ffd177ab9"
+],
+"images": []
+},
+{
+"name": "Maillet manche long",
+"sku": "MAIL-MI-LONG",
+"description": "Maillet manche long",
+"short_description": null,
+"price": 30.0,
+"compare_at_price": null,
+"is_active": true,
+"allow_backorders": true,
+"stock_quantity": 0,
+"low_stock_threshold": 5,
+"category_ids": [
+"afe72e02-2f5b-4da7-b7e6-da7ffd177ab9"
+],
+"images": []
+},
+{
+"name": "Maillet manche court",
+"sku": "MAIL-MI-COU",
+"description": "Maillet manche court",
+"short_description": null,
+"price": 30.0,
+"compare_at_price": null,
+"is_active": true,
+"allow_backorders": true,
+"stock_quantity": 0,
+"low_stock_threshold": 5,
+"category_ids": [
+"afe72e02-2f5b-4da7-b7e6-da7ffd177ab9"
+],
+"images": []
+},
+{
+"name": "Pipe à Lycopode",
+"sku": "P-LYC-03",
+"description": "Pipe à Lycopode",
+"short_description": null,
+"price": 210.0,
+"compare_at_price": null,
+"is_active": true,
+"allow_backorders": true,
+"stock_quantity": 0,
+"low_stock_threshold": 5,
+"category_ids": [
+"afe72e02-2f5b-4da7-b7e6-da7ffd177ab9"
+],
+"images": []
+},
+{
+"name": "Maillet Ivoirien, manche clair",
+"sku": "MAIL-IVO-CL",
+"description": "Maillet Ivoirien, manche clair",
+"short_description": null,
+"price": 50.0,
+"compare_at_price": null,
+"is_active": true,
+"allow_backorders": true,
+"stock_quantity": 0,
+"low_stock_threshold": 5,
+"category_ids": [
+"afe72e02-2f5b-4da7-b7e6-da7ffd177ab9"
+],
+"images": []
+},
+{
+"name": "Maillet Ivoirien, manche noir",
+"sku": "MAIL-IVO-NOI",
+"description": "Maillet Ivoirien, manche noir",
+"short_description": null,
+"price": 50.0,
+"compare_at_price": null,
+"is_active": true,
+"allow_backorders": true,
+"stock_quantity": 0,
+"low_stock_threshold": 5,
+"category_ids": [
+"afe72e02-2f5b-4da7-b7e6-da7ffd177ab9"
+],
+"images": []
+},
+{
+"name": "Maillet artisanal 3 bois, Niveau",
+"sku": "MAIL-ART-NI",
+"description": "Maillet artisanal 3 bois, Niveau",
+"short_description": null,
+"price": 50.0,
+"compare_at_price": null,
+"is_active": true,
+"allow_backorders": true,
+"stock_quantity": 0,
+"low_stock_threshold": 5,
+"category_ids": [
+"afe72e02-2f5b-4da7-b7e6-da7ffd177ab9"
+],
+"images": []
+},
+{
+"name": "Maillet artisanal 3 bois, Equerre",
+"sku": "MAIL-ART-EQ",
+"description": "Maillet artisanal 3 bois, Equerre",
+"short_description": null,
+"price": 50.0,
+"compare_at_price": null,
+"is_active": true,
+"allow_backorders": true,
+"stock_quantity": 0,
+"low_stock_threshold": 5,
+"category_ids": [
+"afe72e02-2f5b-4da7-b7e6-da7ffd177ab9"
+],
+"images": []
+},
+{
+"name": "Maillet artisanal 3 bois, Perpendiculaire",
+"sku": "MAIL-ART-PER",
+"description": "Maillet artisanal 3 bois, Perpendiculaire",
+"short_description": null,
+"price": 50.0,
+"compare_at_price": null,
+"is_active": true,
+"allow_backorders": true,
+"stock_quantity": 0,
+"low_stock_threshold": 5,
+"category_ids": [
+"afe72e02-2f5b-4da7-b7e6-da7ffd177ab9"
+],
+"images": []
+},
+{
+"name": "Poudre de Lycopode 100 g",
+"sku": "P-LYC-02",
+"description": "Poudre de Lycopode 100 g",
+"short_description": null,
+"price": 30.0,
+"compare_at_price": null,
+"is_active": true,
+"allow_backorders": true,
+"stock_quantity": 0,
+"low_stock_threshold": 5,
+"category_ids": [
+"afe72e02-2f5b-4da7-b7e6-da7ffd177ab9"
+],
+"images": []
+},
+{
+"name": "Equerre standard bois marron foncé",
+"sku": "EQ-ST",
+"description": "Equerre standard bois marron foncé",
+"short_description": null,
+"price": 15.0,
+"compare_at_price": null,
+"is_active": true,
+"allow_backorders": true,
+"stock_quantity": 0,
+"low_stock_threshold": 5,
+"category_ids": [
+"afe72e02-2f5b-4da7-b7e6-da7ffd177ab9"
+],
+"images": []
+},
+{
+"name": "Compas standard bois marron foncé",
+"sku": "COMP-ST",
+"description": "Compas standard bois marron foncé",
+"short_description": null,
+"price": 15.0,
+"compare_at_price": null,
+"is_active": true,
+"allow_backorders": true,
+"stock_quantity": 0,
+"low_stock_threshold": 5,
+"category_ids": [
+"afe72e02-2f5b-4da7-b7e6-da7ffd177ab9"
+],
+"images": []
+},
+{
+"name": "Ensemble Maillet, Equerre, Compas",
+"sku": "MAIL-EQ-COMP",
+"description": "Ensemble Maillet, Equerre, Compas",
+"short_description": null,
+"price": 45.0,
+"compare_at_price": null,
+"is_active": true,
+"allow_backorders": true,
+"stock_quantity": 0,
+"low_stock_threshold": 5,
+"category_ids": [
+"afe72e02-2f5b-4da7-b7e6-da7ffd177ab9"
+],
+"images": []
+},
+{
+"name": "Poudre de Lycopode 50 g",
+"sku": "P-LYC-01",
+"description": "Poudre de Lycopode 50 g",
+"short_description": null,
+"price": 18.0,
+"compare_at_price": null,
+"is_active": true,
+"allow_backorders": true,
+"stock_quantity": 0,
+"low_stock_threshold": 5,
+"category_ids": [
+"afe72e02-2f5b-4da7-b7e6-da7ffd177ab9"
+],
+"images": []
+},
+{
+"name": "Porte-épée en cuir",
+"sku": "PASS-SEIN",
+"description": "Porte-épée en cuir",
+"short_description": null,
+"price": 15.0,
+"compare_at_price": null,
+"is_active": true,
+"allow_backorders": true,
+"stock_quantity": 0,
+"low_stock_threshold": 5,
+"category_ids": [
+"afe72e02-2f5b-4da7-b7e6-da7ffd177ab9"
+],
+"images": []
+},
+{
+"name": "Maillet peint à la main",
+"sku": "MAIL-ART-EC",
+"description": "Maillet peint à la main",
+"short_description": null,
+"price": 85.0,
+"compare_at_price": null,
+"is_active": true,
+"allow_backorders": true,
+"stock_quantity": 0,
+"low_stock_threshold": 5,
+"category_ids": [
+"afe72e02-2f5b-4da7-b7e6-da7ffd177ab9"
+],
+"images": []
+},
+{
+"name": "Maillet peint à la main, 18/4eme",
+"sku": "MAIL-ART-18",
+"description": "Degré : 4ème ordre",
+"short_description": null,
+"price": 85.0,
+"compare_at_price": null,
+"is_active": true,
+"allow_backorders": true,
+"stock_quantity": 0,
+"low_stock_threshold": 5,
+"category_ids": [
+"afe72e02-2f5b-4da7-b7e6-da7ffd177ab9"
+],
+"images": [],
+"degree_order_ids": [
+"951d6083-ec79-4f8a-bc28-4390d49e3fbb"
+]
+},
+{
+"name": "Tablier M.B. série ECO. Simili recto-verso",
+"sku": "RF-TM-05-ECO",
+"description": "Dimensions : 30 x 35 cm\nRite : Rite Français\nDegré : 3ème degré",
+"short_description": null,
+"price": 25.0,
+"compare_at_price": null,
+"is_active": true,
+"allow_backorders": true,
+"stock_quantity": 0,
+"low_stock_threshold": 5,
+"category_ids": [
+"ce64bebd-9e2f-4983-b62f-ca3854829e66"
+],
+"images": [],
+"degree_order_ids": [
+"05676317-2153-4709-9a96-7f54e8da793d"
+]
+},
+{
+"name": "Tablier M.B. simili",
+"sku": "RF-TM-05-SI",
+"description": "Dimensions : 30 x 35 cm\nRite : Rite Français\nDegré : 3ème degré",
+"short_description": null,
+"price": 37.0,
+"compare_at_price": null,
+"is_active": true,
+"allow_backorders": true,
+"stock_quantity": 0,
+"low_stock_threshold": 5,
+"category_ids": [
+"ce64bebd-9e2f-4983-b62f-ca3854829e66"
+],
+"images": [],
+"degree_order_ids": [
+"05676317-2153-4709-9a96-7f54e8da793d"
+]
+},
+{
+"name": "Tablier M.B. + E-C. Série ECO. Simili recto-verso",
+"sku": "RF-TM-10-ECO",
+"description": "Dimensions : 30 x 35 cm\nRite : Rite Français\nDegré : 3ème degré",
+"short_description": null,
+"price": 28.0,
+"compare_at_price": null,
+"is_active": true,
+"allow_backorders": true,
+"stock_quantity": 0,
+"low_stock_threshold": 5,
+"category_ids": [
+"ce64bebd-9e2f-4983-b62f-ca3854829e66"
+],
+"images": [],
+"degree_order_ids": [
+"05676317-2153-4709-9a96-7f54e8da793d"
+]
+},
+{
+"name": "Tablier M.B. + E-C. Simili",
+"sku": "RF-TM-10-SI",
+"description": "Dimensions : 30 x 35 cm\nRite : Rite Français\nDegré : 3ème degré",
+"short_description": null,
+"price": 43.0,
+"compare_at_price": null,
+"is_active": true,
+"allow_backorders": true,
+"stock_quantity": 0,
+"low_stock_threshold": 5,
+"category_ids": [
+"ce64bebd-9e2f-4983-b62f-ca3854829e66"
+],
+"images": [],
+"degree_order_ids": [
+"05676317-2153-4709-9a96-7f54e8da793d"
+]
+},
+{
+"name": "Tablier M.B. + E-C. Simili",
+"sku": "RF-TM-11-SI",
+"description": "Dimensions : 31 x 37 cm\nRite : Rite Français\nDegré : 3ème degré",
+"short_description": null,
+"price": 46.0,
+"compare_at_price": null,
+"is_active": true,
+"allow_backorders": true,
+"stock_quantity": 0,
+"low_stock_threshold": 5,
+"category_ids": [
+"ce64bebd-9e2f-4983-b62f-ca3854829e66"
+],
+"images": [],
+"degree_order_ids": [
+"05676317-2153-4709-9a96-7f54e8da793d"
+]
+},
+{
+"name": "Tablier M.B. + E-C + Etoile. Simili",
+"sku": "RF-TM-15-SI",
+"description": "Dimensions : 31 x 37 cm\nRite : Rite Français\nDegré : 3ème degré",
+"short_description": null,
+"price": 57.0,
+"compare_at_price": null,
+"is_active": true,
+"allow_backorders": true,
+"stock_quantity": 0,
+"low_stock_threshold": 5,
+"category_ids": [
+"ce64bebd-9e2f-4983-b62f-ca3854829e66"
+],
+"images": [],
+"degree_order_ids": [
+"05676317-2153-4709-9a96-7f54e8da793d"
+]
+},
+{
+"name": "Tablier M.B. + E-C + Etoile. Peau",
+"sku": "RF-TM-15-PE",
+"description": "Dimensions : 31 x 37 cm\nRite : Rite Français\nDegré : 3ème degré",
+"short_description": null,
+"price": 67.0,
+"compare_at_price": null,
+"is_active": true,
+"allow_backorders": true,
+"stock_quantity": 0,
+"low_stock_threshold": 5,
+"category_ids": [
+"ce64bebd-9e2f-4983-b62f-ca3854829e66"
+],
+"images": [],
+"degree_order_ids": [
+"05676317-2153-4709-9a96-7f54e8da793d"
+]
+},
+{
+"name": "Tablier M.B. + E-C + Etoile. Simili",
+"sku": "RF-TM-16-SI",
+"description": "Dimensions : 32 x 39 cm\nRite : Rite Français\nDegré : 3ème degré",
+"short_description": null,
+"price": 60.0,
+"compare_at_price": null,
+"is_active": true,
+"allow_backorders": true,
+"stock_quantity": 0,
+"low_stock_threshold": 5,
+"category_ids": [
+"ce64bebd-9e2f-4983-b62f-ca3854829e66"
+],
+"images": [],
+"degree_order_ids": [
+"05676317-2153-4709-9a96-7f54e8da793d"
+]
+},
+{
+"name": "Tablier M.B. + E-C + Etoile. Peau",
+"sku": "RF-TM-16-PE",
+"description": "Dimensions : 32 x 39 cm\nRite : Rite Français\nDegré : 3ème degré",
+"short_description": null,
+"price": 70.0,
+"compare_at_price": null,
+"is_active": true,
+"allow_backorders": true,
+"stock_quantity": 0,
+"low_stock_threshold": 5,
+"category_ids": [
+"ce64bebd-9e2f-4983-b62f-ca3854829e66"
+],
+"images": [],
+"degree_order_ids": [
+"05676317-2153-4709-9a96-7f54e8da793d"
+]
+},
+{
+"name": "Tablier M.B. + E-C + Etoile. Simili. Avec poche",
+"sku": "RF-TM-17-SI",
+"description": "Dimensions : 32 x 39 cm\nRite : Rite Français\nDegré : 3ème degré",
+"short_description": null,
+"price": 62.0,
+"compare_at_price": null,
+"is_active": true,
+"allow_backorders": true,
+"stock_quantity": 0,
+"low_stock_threshold": 5,
+"category_ids": [
+"ce64bebd-9e2f-4983-b62f-ca3854829e66"
+],
+"images": [],
+"degree_order_ids": [
+"05676317-2153-4709-9a96-7f54e8da793d"
+]
+},
+{
+"name": "Tablier satin M.B. + E-C + Etoile + Lacs d'Amour et acacia. Avec poche",
+"sku": "RF-TM-20-ST",
+"description": "Dimensions : 32 x 38 cm\nRite : Rite Français\nDegré : 3ème degré",
+"short_description": null,
+"price": 77.0,
+"compare_at_price": null,
+"is_active": true,
+"allow_backorders": true,
+"stock_quantity": 0,
+"low_stock_threshold": 5,
+"category_ids": [
+"ce64bebd-9e2f-4983-b62f-ca3854829e66"
+],
+"images": [],
+"degree_order_ids": [
+"05676317-2153-4709-9a96-7f54e8da793d"
+]
+},
+{
+"name": "Tablier peau M.B. + E-C + Etoile + Lacs d'Amour et acacia. Avec poche",
+"sku": "RF-TM-20-PE",
+"description": "Dimensions : 32 x 38 cm\nRite : Rite Français\nDegré : 3ème degré",
+"short_description": null,
+"price": 87.0,
+"compare_at_price": null,
+"is_active": true,
+"allow_backorders": true,
+"stock_quantity": 0,
+"low_stock_threshold": 5,
+"category_ids": [
+"ce64bebd-9e2f-4983-b62f-ca3854829e66"
+],
+"images": [],
+"degree_order_ids": [
+"05676317-2153-4709-9a96-7f54e8da793d"
+]
+},
+{
+"name": "Tablier diffusion M.B. + E-C + Etoile + Lacs d'Amour et acacia",
+"sku": "RF-TM-20-DIF",
+"description": "Dimensions : 32 x 38 cm\nRite : Rite Français\nDegré : 3ème degré",
+"short_description": null,
+"price": 67.0,
+"compare_at_price": null,
+"is_active": true,
+"allow_backorders": true,
+"stock_quantity": 0,
+"low_stock_threshold": 5,
+"category_ids": [
+"ce64bebd-9e2f-4983-b62f-ca3854829e66"
+],
+"images": [],
+"degree_order_ids": [
+"05676317-2153-4709-9a96-7f54e8da793d"
+]
+},
+{
+"name": "Tablier arrondi peau M.B. + E-C + Etoile + Lacs d'Amour et acacia. Avec poche",
+"sku": "RF-TM-21-PE",
+"description": "Dimensions : 32 x 37 cm\nRite : Rite Français\nDegré : 3ème degré",
+"short_description": null,
+"price": 95.0,
+"compare_at_price": null,
+"is_active": true,
+"allow_backorders": true,
+"stock_quantity": 0,
+"low_stock_threshold": 5,
+"category_ids": [
+"ce64bebd-9e2f-4983-b62f-ca3854829e66"
+],
+"images": [],
+"degree_order_ids": [
+"05676317-2153-4709-9a96-7f54e8da793d"
+]
+},
+{
+"name": "Tablier arrondi diffusion M.B. + E-C + Etoile + Lacs d'Amour et acacia",
+"sku": "RF-TM-21-DIF",
+"description": "Dimensions : 32 x 37 cm\nRite : Rite Français\nDegré : 3ème degré",
+"short_description": null,
+"price": 75.0,
+"compare_at_price": null,
+"is_active": true,
+"allow_backorders": true,
+"stock_quantity": 0,
+"low_stock_threshold": 5,
+"category_ids": [
+"ce64bebd-9e2f-4983-b62f-ca3854829e66"
+],
+"images": [],
+"degree_order_ids": [
+"05676317-2153-4709-9a96-7f54e8da793d"
+]
+},
+{
+"name": "Tablier satin Roussillon + lacs d'amour et acacia. Avec poche",
+"sku": "RF-TM-25-ST",
+"description": "Dimensions : 32 x 37 cm\nRite : Rite Français\nDegré : 3ème degré",
+"short_description": null,
+"price": 78.0,
+"compare_at_price": null,
+"is_active": true,
+"allow_backorders": true,
+"stock_quantity": 0,
+"low_stock_threshold": 5,
+"category_ids": [
+"ce64bebd-9e2f-4983-b62f-ca3854829e66"
+],
+"images": [],
+"degree_order_ids": [
+"05676317-2153-4709-9a96-7f54e8da793d"
+]
+},
+{
+"name": "Tablier peau Roussillon + lacs d'amour et acacia. Avec poche",
+"sku": "RF-TM-25-PE",
+"description": "Dimensions : 32 x 37 cm\nRite : Rite Français\nDegré : 3ème degré",
+"short_description": null,
+"price": 88.0,
+"compare_at_price": null,
+"is_active": true,
+"allow_backorders": true,
+"stock_quantity": 0,
+"low_stock_threshold": 5,
+"category_ids": [
+"ce64bebd-9e2f-4983-b62f-ca3854829e66"
+],
+"images": [],
+"degree_order_ids": [
+"05676317-2153-4709-9a96-7f54e8da793d"
+]
+},
+{
+"name": "Tablier diffusion Roussillon + lacs d'amour et acacia",
+"sku": "RF-TM-25-DIF",
+"description": "Dimensions : 32 x 37 cm\nRite : Rite Français\nDegré : 3ème degré",
+"short_description": null,
+"price": 68.0,
+"compare_at_price": null,
+"is_active": true,
+"allow_backorders": true,
+"stock_quantity": 0,
+"low_stock_threshold": 5,
+"category_ids": [
+"ce64bebd-9e2f-4983-b62f-ca3854829e66"
+],
+"images": [],
+"degree_order_ids": [
+"05676317-2153-4709-9a96-7f54e8da793d"
+]
+},
+{
+"name": "Tablier rosettes brodées série ECO",
+"sku": "RF-TM-30-ECO",
+"description": "Dimensions : 31 x 37 cm\nRite : Rite Français\nDegré : 3ème degré",
+"short_description": null,
+"price": 30.0,
+"compare_at_price": null,
+"is_active": true,
+"allow_backorders": true,
+"stock_quantity": 0,
+"low_stock_threshold": 5,
+"category_ids": [
+"ce64bebd-9e2f-4983-b62f-ca3854829e66"
+],
+"images": [],
+"degree_order_ids": [
+"05676317-2153-4709-9a96-7f54e8da793d"
+]
+},
+{
+"name": "Tablier rosettes brodées simili",
+"sku": "RF-TM-30-SI",
+"description": "Dimensions : 31 x 37 cm\nRite : Rite Français\nDegré : 3ème degré",
+"short_description": null,
+"price": 45.0,
+"compare_at_price": null,
+"is_active": true,
+"allow_backorders": true,
+"stock_quantity": 0,
+"low_stock_threshold": 5,
+"category_ids": [
+"ce64bebd-9e2f-4983-b62f-ca3854829e66"
+],
+"images": [],
+"degree_order_ids": [
+"05676317-2153-4709-9a96-7f54e8da793d"
+]
+},
+{
+"name": "Tablier rosettes brodées peau",
+"sku": "RF-TM-30-PE",
+"description": "Dimensions : 31 x 37 cm\nRite : Rite Français\nDegré : 3ème degré",
+"short_description": null,
+"price": 55.0,
+"compare_at_price": null,
+"is_active": true,
+"allow_backorders": true,
+"stock_quantity": 0,
+"low_stock_threshold": 5,
+"category_ids": [
+"ce64bebd-9e2f-4983-b62f-ca3854829e66"
+],
+"images": [],
+"degree_order_ids": [
+"05676317-2153-4709-9a96-7f54e8da793d"
+]
+},
+{
+"name": "Tablier rosettes brodées cousues à la main, peau",
+"sku": "RF-TM-30-PE-2",
+"description": "Dimensions : 31 x 37 cm\nRite : Rite Français\nDegré : 3ème degré",
+"short_description": null,
+"price": 65.0,
+"compare_at_price": null,
+"is_active": true,
+"allow_backorders": true,
+"stock_quantity": 0,
+"low_stock_threshold": 5,
+"category_ids": [
+"ce64bebd-9e2f-4983-b62f-ca3854829e66"
+],
+"images": [],
+"degree_order_ids": [
+"05676317-2153-4709-9a96-7f54e8da793d"
+]
+},
+{
+"name": "Tablier rosettes brodées série ECO",
+"sku": "RF-TM-31-ECO",
+"description": "Dimensions : 33 x 40 cm\nRite : Rite Français\nDegré : 3ème degré",
+"short_description": null,
+"price": 30.0,
+"compare_at_price": null,
+"is_active": true,
+"allow_backorders": true,
+"stock_quantity": 0,
+"low_stock_threshold": 5,
+"category_ids": [
+"ce64bebd-9e2f-4983-b62f-ca3854829e66"
+],
+"images": [],
+"degree_order_ids": [
+"05676317-2153-4709-9a96-7f54e8da793d"
+]
+},
+{
+"name": "Tablier rosettes brodées simili",
+"sku": "RF-TM-31-SI",
+"description": "Dimensions : 33 x 40 cm\nRite : Rite Français\nDegré : 3ème degré",
+"short_description": null,
+"price": 55.0,
+"compare_at_price": null,
+"is_active": true,
+"allow_backorders": true,
+"stock_quantity": 0,
+"low_stock_threshold": 5,
+"category_ids": [
+"ce64bebd-9e2f-4983-b62f-ca3854829e66"
+],
+"images": [],
+"degree_order_ids": [
+"05676317-2153-4709-9a96-7f54e8da793d"
+]
+},
+{
+"name": "Tablier rosettes brodées peau",
+"sku": "RF-TM-31-PE",
+"description": "Dimensions : 33 x 40 cm\nRite : Rite Français\nDegré : 3ème degré",
+"short_description": null,
+"price": 65.0,
+"compare_at_price": null,
+"is_active": true,
+"allow_backorders": true,
+"stock_quantity": 0,
+"low_stock_threshold": 5,
+"category_ids": [
+"ce64bebd-9e2f-4983-b62f-ca3854829e66"
+],
+"images": [],
+"degree_order_ids": [
+"05676317-2153-4709-9a96-7f54e8da793d"
+]
+},
+{
+"name": "Tablier rosettes brodées cousues à la main, peau",
+"sku": "RF-TM-31-PE-2",
+"description": "Dimensions : 33 x 40 cm\nRite : Rite Français\nDegré : 3ème degré",
+"short_description": null,
+"price": 75.0,
+"compare_at_price": null,
+"is_active": true,
+"allow_backorders": true,
+"stock_quantity": 0,
+"low_stock_threshold": 5,
+"category_ids": [
+"ce64bebd-9e2f-4983-b62f-ca3854829e66"
+],
+"images": [],
+"degree_order_ids": [
+"05676317-2153-4709-9a96-7f54e8da793d"
+]
+},
+{
+"name": "Tablier rosettes brodées + breloques, simili",
+"sku": "RF-TM-32-SI",
+"description": "Dimensions : 33 x 40 cm\nRite : Rite Français\nDegré : 3ème degré",
+"short_description": null,
+"price": 75.0,
+"compare_at_price": null,
+"is_active": true,
+"allow_backorders": true,
+"stock_quantity": 0,
+"low_stock_threshold": 5,
+"category_ids": [
+"ce64bebd-9e2f-4983-b62f-ca3854829e66"
+],
+"images": [],
+"degree_order_ids": [
+"05676317-2153-4709-9a96-7f54e8da793d"
+]
+},
+{
+"name": "Tablier rosettes brodées + breloques, peau",
+"sku": "RF-TM-32-PE",
+"description": "Dimensions : 33 x 40 cm\nRite : Rite Français\nDegré : 3ème degré",
+"short_description": null,
+"price": 85.0,
+"compare_at_price": null,
+"is_active": true,
+"allow_backorders": true,
+"stock_quantity": 0,
+"low_stock_threshold": 5,
+"category_ids": [
+"ce64bebd-9e2f-4983-b62f-ca3854829e66"
+],
+"images": [],
+"degree_order_ids": [
+"05676317-2153-4709-9a96-7f54e8da793d"
+]
+},
+{
+"name": "Tablier rosettes brodées cousues à la main + breloques, peau",
+"sku": "RF-TM-32-PE-2",
+"description": "Dimensions : 33 x 40 cm\nRite : Rite Français\nDegré : 3ème degré",
+"short_description": null,
+"price": 95.0,
+"compare_at_price": null,
+"is_active": true,
+"allow_backorders": true,
+"stock_quantity": 0,
+"low_stock_threshold": 5,
+"category_ids": [
+"ce64bebd-9e2f-4983-b62f-ca3854829e66"
+],
+"images": [],
+"degree_order_ids": [
+"05676317-2153-4709-9a96-7f54e8da793d"
+]
+},
+{
+"name": "Tablier olivier satin. Avec poche",
+"sku": "RF-TM-40-ST",
+"description": "Dimensions : 32 x 38 cm\nRite : Rite Français\nDegré : 3ème degré",
+"short_description": null,
+"price": 77.0,
+"compare_at_price": null,
+"is_active": true,
+"allow_backorders": true,
+"stock_quantity": 0,
+"low_stock_threshold": 5,
+"category_ids": [
+"ce64bebd-9e2f-4983-b62f-ca3854829e66"
+],
+"images": [],
+"degree_order_ids": [
+"05676317-2153-4709-9a96-7f54e8da793d"
+]
+},
+{
+"name": "Tablier olivier peau. Avec poche",
+"sku": "RF-TM-40-PE",
+"description": "Dimensions : 32 x 38 cm\nRite : Rite Français\nDegré : 3ème degré",
+"short_description": null,
+"price": 87.0,
+"compare_at_price": null,
+"is_active": true,
+"allow_backorders": true,
+"stock_quantity": 0,
+"low_stock_threshold": 5,
+"category_ids": [
+"ce64bebd-9e2f-4983-b62f-ca3854829e66"
+],
+"images": [],
+"degree_order_ids": [
+"05676317-2153-4709-9a96-7f54e8da793d"
+]
+},
+{
+"name": "Tablier ruche satin. Avec poche",
+"sku": "RF-TM-45-ST",
+"description": "Dimensions : 32 x 38 cm\nRite : Rite Français\nDegré : 3ème degré",
+"short_description": null,
+"price": 85.0,
+"compare_at_price": null,
+"is_active": true,
+"allow_backorders": true,
+"stock_quantity": 0,
+"low_stock_threshold": 5,
+"category_ids": [
+"ce64bebd-9e2f-4983-b62f-ca3854829e66"
+],
+"images": [],
+"degree_order_ids": [
+"05676317-2153-4709-9a96-7f54e8da793d"
+]
+},
+{
+"name": "Tablier Truelle satin. Avec poche",
+"sku": "RF-TM-48-ST",
+"description": "Dimensions : 32 x 38 cm\nRite : Rite Français\nDegré : 3ème degré",
+"short_description": null,
+"price": 87.0,
+"compare_at_price": null,
+"is_active": true,
+"allow_backorders": true,
+"stock_quantity": 0,
+"low_stock_threshold": 5,
+"category_ids": [
+"ce64bebd-9e2f-4983-b62f-ca3854829e66"
+],
+"images": [],
+"degree_order_ids": [
+"05676317-2153-4709-9a96-7f54e8da793d"
+]
+},
+{
+"name": "Tablier Truelle satin, galon plat, arrondi avec poche",
+"sku": "RF-TM-49-ST",
+"description": "Dimensions : 32 x 37 cm\nRite : Rite Français\nDegré : 3ème degré",
+"short_description": null,
+"price": 87.0,
+"compare_at_price": null,
+"is_active": true,
+"allow_backorders": true,
+"stock_quantity": 0,
+"low_stock_threshold": 5,
+"category_ids": [
+"ce64bebd-9e2f-4983-b62f-ca3854829e66"
+],
+"images": [],
+"degree_order_ids": [
+"05676317-2153-4709-9a96-7f54e8da793d"
+]
+},
+{
+"name": "Tablier Truelle peau, galon plat, arrondi avec poche",
+"sku": "RF-TM-49-PE",
+"description": "Dimensions : 32 x 37 cm\nRite : Rite Français\nDegré : 3ème degré",
+"short_description": null,
+"price": 97.0,
+"compare_at_price": null,
+"is_active": true,
+"allow_backorders": true,
+"stock_quantity": 0,
+"low_stock_threshold": 5,
+"category_ids": [
+"ce64bebd-9e2f-4983-b62f-ca3854829e66"
+],
+"images": [],
+"degree_order_ids": [
+"05676317-2153-4709-9a96-7f54e8da793d"
+]
+},
+{
+"name": "Tablier satin lacs d'amour et acacias. Avec pocher",
+"sku": "RF-TM-54-ST",
+"description": "Dimensions : 33 x 40 cm\nRite : Rite Français\nDegré : 3ème degré",
+"short_description": null,
+"price": 90.0,
+"compare_at_price": null,
+"is_active": true,
+"allow_backorders": true,
+"stock_quantity": 0,
+"low_stock_threshold": 5,
+"category_ids": [
+"ce64bebd-9e2f-4983-b62f-ca3854829e66"
+],
+"images": [],
+"degree_order_ids": [
+"05676317-2153-4709-9a96-7f54e8da793d"
+]
+},
+{
+"name": "Tablier peau lacs d'amour et acacias. Avec pocher",
+"sku": "RF-TM-54-PE",
+"description": "Dimensions : 33 x 40 cm\nRite : Rite Français\nDegré : 3ème degré",
+"short_description": null,
+"price": 99.0,
+"compare_at_price": null,
+"is_active": true,
+"allow_backorders": true,
+"stock_quantity": 0,
+"low_stock_threshold": 5,
+"category_ids": [
+"ce64bebd-9e2f-4983-b62f-ca3854829e66"
+],
+"images": [],
+"degree_order_ids": [
+"05676317-2153-4709-9a96-7f54e8da793d"
+]
+},
+{
+"name": "Cordon E-C rosette rouge série ECO",
+"sku": "RF-CM-01-ECO",
+"description": "Rite : Rite Français\nDegré : 3ème degré",
+"short_description": null,
+"price": 32.0,
+"compare_at_price": null,
+"is_active": true,
+"allow_backorders": true,
+"stock_quantity": 0,
+"low_stock_threshold": 5,
+"category_ids": [
+"f1b11d78-e0ba-4b0e-a00e-b9091f3deda1"
+],
+"images": [],
+"degree_order_ids": [
+"05676317-2153-4709-9a96-7f54e8da793d"
+]
+},
+{
+"name": "Cordon E-C rosette rouge",
+"sku": "RF-CM-01",
+"description": "Rite : Rite Français\nDegré : 3ème degré",
+"short_description": null,
+"price": 45.0,
+"compare_at_price": null,
+"is_active": true,
+"allow_backorders": true,
+"stock_quantity": 0,
+"low_stock_threshold": 5,
+"category_ids": [
+"f1b11d78-e0ba-4b0e-a00e-b9091f3deda1"
+],
+"images": [],
+"degree_order_ids": [
+"05676317-2153-4709-9a96-7f54e8da793d"
+]
+},
+{
+"name": "Cordon E-C, lettre G stylisée, rosette rouge",
+"sku": "RF-CM-02",
+"description": "Rite : Rite Français\nDegré : 3ème degré",
+"short_description": null,
+"price": 48.0,
+"compare_at_price": null,
+"is_active": true,
+"allow_backorders": true,
+"stock_quantity": 0,
+"low_stock_threshold": 5,
+"category_ids": [
+"f1b11d78-e0ba-4b0e-a00e-b9091f3deda1"
+],
+"images": [],
+"degree_order_ids": [
+"05676317-2153-4709-9a96-7f54e8da793d"
+]
+},
+{
+"name": "Cordon E-C, acacia, lettre G stylisée, rosette rouge série ECO",
+"sku": "RF-CM-03-ECO",
+"description": "Rite : Rite Français\nDegré : 3ème degré",
+"short_description": null,
+"price": 37.0,
+"compare_at_price": null,
+"is_active": true,
+"allow_backorders": true,
+"stock_quantity": 0,
+"low_stock_threshold": 5,
+"category_ids": [
+"f1b11d78-e0ba-4b0e-a00e-b9091f3deda1"
+],
+"images": [],
+"degree_order_ids": [
+"05676317-2153-4709-9a96-7f54e8da793d"
+]
+},
+{
+"name": "Cordon E-C, lacs d'amour, acacia, lettre G stylisée,  3 étoiles, rosette rouge",
+"sku": "RF-CM-07",
+"description": "Rite : Rite Français\nDegré : 3ème degré",
+"short_description": null,
+"price": 68.0,
+"compare_at_price": null,
+"is_active": true,
+"allow_backorders": true,
+"stock_quantity": 0,
+"low_stock_threshold": 5,
+"category_ids": [
+"f1b11d78-e0ba-4b0e-a00e-b9091f3deda1"
+],
+"images": [],
+"degree_order_ids": [
+"05676317-2153-4709-9a96-7f54e8da793d"
+]
+},
+{
+"name": "Cordon E-C, maillet, lacs d'amour, acacia, lettre G stylisée,  1 étoile avec G, rosette rouge",
+"sku": "RF-CM-11",
+"description": "Rite : Rite Français\nDegré : 3ème degré",
+"short_description": null,
+"price": 75.0,
+"compare_at_price": null,
+"is_active": true,
+"allow_backorders": true,
+"stock_quantity": 0,
+"low_stock_threshold": 5,
+"category_ids": [
+"f1b11d78-e0ba-4b0e-a00e-b9091f3deda1"
+],
+"images": [],
+"degree_order_ids": [
+"05676317-2153-4709-9a96-7f54e8da793d"
+]
+},
+{
+"name": "Cordon E-C, lacs d'amour, acacia, temple, lettre G stylisée,  3 étoiles, rosette rouge",
+"sku": "RF-CM-13",
+"description": "Rite : Rite Français\nDegré : 3ème degré",
+"short_description": null,
+"price": 95.0,
+"compare_at_price": null,
+"is_active": true,
+"allow_backorders": true,
+"stock_quantity": 0,
+"low_stock_threshold": 5,
+"category_ids": [
+"f1b11d78-e0ba-4b0e-a00e-b9091f3deda1"
+],
+"images": [],
+"degree_order_ids": [
+"05676317-2153-4709-9a96-7f54e8da793d"
+]
+},
+{
+"name": "Cordon E-C rosette rouge série ECO",
+"sku": "RF-CM-01-ECO-GM",
+"description": "Rite : Rite Français\nDegré : 3ème degré",
+"short_description": null,
+"price": 36.0,
+"compare_at_price": null,
+"is_active": true,
+"allow_backorders": true,
+"stock_quantity": 0,
+"low_stock_threshold": 5,
+"category_ids": [
+"f1b11d78-e0ba-4b0e-a00e-b9091f3deda1"
+],
+"images": [],
+"degree_order_ids": [
+"05676317-2153-4709-9a96-7f54e8da793d"
+]
+},
+{
+"name": "Cordon E-C rosette rouge",
+"sku": "RF-CM-01-GM",
+"description": "Rite : Rite Français\nDegré : 3ème degré",
+"short_description": null,
+"price": 49.0,
+"compare_at_price": null,
+"is_active": true,
+"allow_backorders": true,
+"stock_quantity": 0,
+"low_stock_threshold": 5,
+"category_ids": [
+"f1b11d78-e0ba-4b0e-a00e-b9091f3deda1"
+],
+"images": [],
+"degree_order_ids": [
+"05676317-2153-4709-9a96-7f54e8da793d"
+]
+},
+{
+"name": "Cordon E-C, lettre G stylisée, rosette rouge",
+"sku": "RF-CM-02-GM",
+"description": "Rite : Rite Français\nDegré : 3ème degré",
+"short_description": null,
+"price": 52.0,
+"compare_at_price": null,
+"is_active": true,
+"allow_backorders": true,
+"stock_quantity": 0,
+"low_stock_threshold": 5,
+"category_ids": [
+"f1b11d78-e0ba-4b0e-a00e-b9091f3deda1"
+],
+"images": [],
+"degree_order_ids": [
+"05676317-2153-4709-9a96-7f54e8da793d"
+]
+},
+{
+"name": "Cordon E-C, acacia, lettre G stylisée, rosette rouge série ECO",
+"sku": "RF-CM-03-ECO-GM",
+"description": "Rite : Rite Français\nDegré : 3ème degré",
+"short_description": null,
+"price": 41.0,
+"compare_at_price": null,
+"is_active": true,
+"allow_backorders": true,
+"stock_quantity": 0,
+"low_stock_threshold": 5,
+"category_ids": [
+"f1b11d78-e0ba-4b0e-a00e-b9091f3deda1"
+],
+"images": [],
+"degree_order_ids": [
+"05676317-2153-4709-9a96-7f54e8da793d"
+]
+},
+{
+"name": "Cordon E-C rosette rouge",
+"sku": "RF-CM-03-GM",
+"description": "Rite : Rite Français\nDegré : 3ème degré",
+"short_description": null,
+"price": 57.0,
+"compare_at_price": null,
+"is_active": true,
+"allow_backorders": true,
+"stock_quantity": 0,
+"low_stock_threshold": 5,
+"category_ids": [
+"f1b11d78-e0ba-4b0e-a00e-b9091f3deda1"
+],
+"images": [],
+"degree_order_ids": [
+"05676317-2153-4709-9a96-7f54e8da793d"
+]
+},
+{
+"name": "Cordon E-C, acacia, lettre G stylisée,  3 étoiles, rosette rouge",
+"sku": "RF-CM-05-GM",
+"description": "Rite : Rite Français\nDegré : 3ème degré",
+"short_description": null,
+"price": 69.0,
+"compare_at_price": null,
+"is_active": true,
+"allow_backorders": true,
+"stock_quantity": 0,
+"low_stock_threshold": 5,
+"category_ids": [
+"f1b11d78-e0ba-4b0e-a00e-b9091f3deda1"
+],
+"images": [],
+"degree_order_ids": [
+"05676317-2153-4709-9a96-7f54e8da793d"
+]
+},
+{
+"name": "Cordon E-C, lacs d'amour, acacia, lettre G stylisée,  3 étoiles, rosette rouge",
+"sku": "RF-CM-07-GM",
+"description": "Rite : Rite Français\nDegré : 3ème degré",
+"short_description": null,
+"price": 72.0,
+"compare_at_price": null,
+"is_active": true,
+"allow_backorders": true,
+"stock_quantity": 0,
+"low_stock_threshold": 5,
+"category_ids": [
+"f1b11d78-e0ba-4b0e-a00e-b9091f3deda1"
+],
+"images": [],
+"degree_order_ids": [
+"05676317-2153-4709-9a96-7f54e8da793d"
+]
+},
+{
+"name": "Cordon E-C, acacia, lettre G stylisée,  1 étoile avec G, rosette rouge",
+"sku": "RF-CM-09-GM",
+"description": "Rite : Rite Français\nDegré : 3ème degré",
+"short_description": null,
+"price": 69.0,
+"compare_at_price": null,
+"is_active": true,
+"allow_backorders": true,
+"stock_quantity": 0,
+"low_stock_threshold": 5,
+"category_ids": [
+"f1b11d78-e0ba-4b0e-a00e-b9091f3deda1"
+],
+"images": [],
+"degree_order_ids": [
+"05676317-2153-4709-9a96-7f54e8da793d"
+]
+},
+{
+"name": "Cordon E-C, lacs d'amour, acacia, lettre G stylisée,  1 étoile avec G, rosette rouge",
+"sku": "RF-CM-10-GM",
+"description": "Rite : Rite Français\nDegré : 3ème degré",
+"short_description": null,
+"price": 76.0,
+"compare_at_price": null,
+"is_active": true,
+"allow_backorders": true,
+"stock_quantity": 0,
+"low_stock_threshold": 5,
+"category_ids": [
+"f1b11d78-e0ba-4b0e-a00e-b9091f3deda1"
+],
+"images": [],
+"degree_order_ids": [
+"05676317-2153-4709-9a96-7f54e8da793d"
+]
+},
+{
+"name": "Cordon E-C, maillet, lacs d'amour, acacia, lettre G stylisée,  1 étoile avec G, rosette rouge",
+"sku": "RF-CM-11-GM",
+"description": "Rite : Rite Français\nDegré : 3ème degré",
+"short_description": null,
+"price": 79.0,
+"compare_at_price": null,
+"is_active": true,
+"allow_backorders": true,
+"stock_quantity": 0,
+"low_stock_threshold": 5,
+"category_ids": [
+"f1b11d78-e0ba-4b0e-a00e-b9091f3deda1"
+],
+"images": [],
+"degree_order_ids": [
+"05676317-2153-4709-9a96-7f54e8da793d"
+]
+},
+{
+"name": "Cordon E-C, lacs d'amour, acacia, temple, lettre G stylisée,  3 étoiles, rosette rouge",
+"sku": "RF-CM-13-GM",
+"description": "Rite : Rite Français\nDegré : 3ème degré",
+"short_description": null,
+"price": 99.0,
+"compare_at_price": null,
+"is_active": true,
+"allow_backorders": true,
+"stock_quantity": 0,
+"low_stock_threshold": 5,
+"category_ids": [
+"f1b11d78-e0ba-4b0e-a00e-b9091f3deda1"
+],
+"images": [],
+"degree_order_ids": [
+"05676317-2153-4709-9a96-7f54e8da793d"
+]
+},
+{
+"name": "Cordon reconnaissance conjugale. Brodé texte en or, rosette rouge",
+"sku": "RF-RE-CONJ-BRO",
+"description": "Rite : Rite Français\nDegré : 3ème degré",
+"short_description": null,
+"price": 80.0,
+"compare_at_price": null,
+"is_active": true,
+"allow_backorders": true,
+"stock_quantity": 0,
+"low_stock_threshold": 5,
+"category_ids": [
+"f1b11d78-e0ba-4b0e-a00e-b9091f3deda1"
+],
+"images": [],
+"degree_order_ids": [
+"05676317-2153-4709-9a96-7f54e8da793d"
+]
+},
+{
+"name": "Cordon reconnaissance conjugale. Rosette rouge. Galon de 1.30 m",
+"sku": "RF-RE-CONJ",
+"description": "Rite : Rite Français\nDegré : 3ème degré",
+"short_description": null,
+"price": 55.0,
+"compare_at_price": null,
+"is_active": true,
+"allow_backorders": true,
+"stock_quantity": 0,
+"low_stock_threshold": 5,
+"category_ids": [
+"f1b11d78-e0ba-4b0e-a00e-b9091f3deda1"
+],
+"images": [],
+"degree_order_ids": [
+"05676317-2153-4709-9a96-7f54e8da793d"
+]
+},
+{
+"name": "Bijou Maître",
+"sku": "BIJ-M-EQ-122",
+"description": "Degré : 3ème degré",
+"short_description": null,
+"price": 25.0,
+"compare_at_price": null,
+"is_active": true,
+"allow_backorders": true,
+"stock_quantity": 0,
+"low_stock_threshold": 5,
+"category_ids": [
+"714bf1dd-75b2-48a3-8cba-09956c10796a"
+],
+"images": [],
+"degree_order_ids": [
+"05676317-2153-4709-9a96-7f54e8da793d"
+]
+},
+{
+"name": "Bijou Maître",
+"sku": "BIJ-M-BRE-123",
+"description": "Degré : 3ème degré",
+"short_description": null,
+"price": 35.0,
+"compare_at_price": null,
+"is_active": true,
+"allow_backorders": true,
+"stock_quantity": 0,
+"low_stock_threshold": 5,
+"category_ids": [
+"714bf1dd-75b2-48a3-8cba-09956c10796a"
+],
+"images": [],
+"degree_order_ids": [
+"05676317-2153-4709-9a96-7f54e8da793d"
+]
+},
+{
+"name": "Bijou Maître E-C en delta acacia et étoile",
+"sku": "BIJ-DELTA",
+"description": "Degré : 3ème degré",
+"short_description": null,
+"price": 25.0,
+"compare_at_price": null,
+"is_active": true,
+"allow_backorders": true,
+"stock_quantity": 0,
+"low_stock_threshold": 5,
+"category_ids": [
+"714bf1dd-75b2-48a3-8cba-09956c10796a"
+],
+"images": [],
+"degree_order_ids": [
+"05676317-2153-4709-9a96-7f54e8da793d"
+]
+},
+{
+"name": "Bijou Maître",
+"sku": "BIJ-M-02",
+"description": "Degré : 3ème degré",
+"short_description": null,
+"price": 28.0,
+"compare_at_price": null,
+"is_active": true,
+"allow_backorders": true,
+"stock_quantity": 0,
+"low_stock_threshold": 5,
+"category_ids": [
+"714bf1dd-75b2-48a3-8cba-09956c10796a"
+],
+"images": [],
+"degree_order_ids": [
+"05676317-2153-4709-9a96-7f54e8da793d"
+]
+},
+{
+"name": "Bijou Maître",
+"sku": "BIJ-M-AC-121",
+"description": "Degré : 3ème degré",
+"short_description": null,
+"price": 35.0,
+"compare_at_price": null,
+"is_active": true,
+"allow_backorders": true,
+"stock_quantity": 0,
+"low_stock_threshold": 5,
+"category_ids": [
+"714bf1dd-75b2-48a3-8cba-09956c10796a"
+],
+"images": [],
+"degree_order_ids": [
+"05676317-2153-4709-9a96-7f54e8da793d"
+]
+},
+{
+"name": "Tablier VM simili",
+"sku": "RF-TVM-50-SI",
+"description": "Dimensions : 31 x 37 cm\nRite : Rite Français\nDegré : 3ème degré",
+"short_description": null,
+"price": 77.0,
+"compare_at_price": null,
+"is_active": true,
+"allow_backorders": true,
+"stock_quantity": 0,
+"low_stock_threshold": 5,
+"category_ids": [
+"ce64bebd-9e2f-4983-b62f-ca3854829e66"
+],
+"images": [],
+"degree_order_ids": [
+"05676317-2153-4709-9a96-7f54e8da793d"
+]
+},
+{
+"name": "Tablier VM peau",
+"sku": "RF-TVM-50-PE",
+"description": "Dimensions : 31 x 37 cm\nRite : Rite Français\nDegré : 3ème degré",
+"short_description": null,
+"price": 88.0,
+"compare_at_price": null,
+"is_active": true,
+"allow_backorders": true,
+"stock_quantity": 0,
+"low_stock_threshold": 5,
+"category_ids": [
+"ce64bebd-9e2f-4983-b62f-ca3854829e66"
+],
+"images": [],
+"degree_order_ids": [
+"05676317-2153-4709-9a96-7f54e8da793d"
+]
+},
+{
+"name": "Tablier VM satin",
+"sku": "RF-TVM-49-ST",
+"description": "Dimensions : 32 x 39 cm\nRite : Rite Français\nDegré : 3ème degré",
+"short_description": null,
+"price": 78.0,
+"compare_at_price": null,
+"is_active": true,
+"allow_backorders": true,
+"stock_quantity": 0,
+"low_stock_threshold": 5,
+"category_ids": [
+"ce64bebd-9e2f-4983-b62f-ca3854829e66"
+],
+"images": [],
+"degree_order_ids": [
+"05676317-2153-4709-9a96-7f54e8da793d"
+]
+},
+{
+"name": "Tablier VM peau",
+"sku": "RF-TVM-49-PE",
+"description": "Dimensions : 32 x 39 cm\nRite : Rite Français\nDegré : 3ème degré",
+"short_description": null,
+"price": 89.0,
+"compare_at_price": null,
+"is_active": true,
+"allow_backorders": true,
+"stock_quantity": 0,
+"low_stock_threshold": 5,
+"category_ids": [
+"ce64bebd-9e2f-4983-b62f-ca3854829e66"
+],
+"images": [],
+"degree_order_ids": [
+"05676317-2153-4709-9a96-7f54e8da793d"
+]
+},
+{
+"name": "Tablier VM satin, lacs d'amour et acacias. Galon plissé",
+"sku": "RF-TVM-52-ST",
+"description": "Dimensions : 32 x 38 cm\nRite : Rite Français\nDegré : 3ème degré",
+"short_description": null,
+"price": 96.0,
+"compare_at_price": null,
+"is_active": true,
+"allow_backorders": true,
+"stock_quantity": 0,
+"low_stock_threshold": 5,
+"category_ids": [
+"ce64bebd-9e2f-4983-b62f-ca3854829e66"
+],
+"images": [],
+"degree_order_ids": [
+"05676317-2153-4709-9a96-7f54e8da793d"
+]
+},
+{
+"name": "Tablier VM peau, lacs d'amour et acacias. Galon plissé",
+"sku": "RF-TVM-52-PE",
+"description": "Dimensions : 32 x 38 cm\nRite : Rite Français\nDegré : 3ème degré",
+"short_description": null,
+"price": 106.0,
+"compare_at_price": null,
+"is_active": true,
+"allow_backorders": true,
+"stock_quantity": 0,
+"low_stock_threshold": 5,
+"category_ids": [
+"ce64bebd-9e2f-4983-b62f-ca3854829e66"
+],
+"images": [],
+"degree_order_ids": [
+"05676317-2153-4709-9a96-7f54e8da793d"
+]
+},
+{
+"name": "Tablier VM satin, MB + E-C + lacs d'amour et acacias. Avec poche",
+"sku": "RF-TVM-51-ST",
+"description": "Dimensions : 32 x 38 cm\nRite : Rite Français\nDegré : 3ème degré",
+"short_description": null,
+"price": 87.0,
+"compare_at_price": null,
+"is_active": true,
+"allow_backorders": true,
+"stock_quantity": 0,
+"low_stock_threshold": 5,
+"category_ids": [
+"ce64bebd-9e2f-4983-b62f-ca3854829e66"
+],
+"images": [],
+"degree_order_ids": [
+"05676317-2153-4709-9a96-7f54e8da793d"
+]
+},
+{
+"name": "Tablier VM Roussillon satin, lacs acacias, MB stylisés",
+"sku": "RF-TVM-54-ST",
+"description": "Dimensions : 32 x 38 cm\nRite : Rite Français\nDegré : 3ème degré",
+"short_description": null,
+"price": 85.0,
+"compare_at_price": null,
+"is_active": true,
+"allow_backorders": true,
+"stock_quantity": 0,
+"low_stock_threshold": 5,
+"category_ids": [
+"ce64bebd-9e2f-4983-b62f-ca3854829e66"
+],
+"images": [],
+"degree_order_ids": [
+"05676317-2153-4709-9a96-7f54e8da793d"
+]
+},
+{
+"name": "Tablier VM Roussillon peau, lacs acacias, MB stylisés",
+"sku": "RF-TVM-54-PE",
+"description": "Dimensions : 32 x 38 cm\nRite : Rite Français\nDegré : 3ème degré",
+"short_description": null,
+"price": 95.0,
+"compare_at_price": null,
+"is_active": true,
+"allow_backorders": true,
+"stock_quantity": 0,
+"low_stock_threshold": 5,
+"category_ids": [
+"ce64bebd-9e2f-4983-b62f-ca3854829e66"
+],
+"images": [],
+"degree_order_ids": [
+"05676317-2153-4709-9a96-7f54e8da793d"
+]
+},
+{
+"name": "Tablier VMI simili, 3 taux avec poche",
+"sku": "RF-TVMI-35-SI",
+"description": "Dimensions : 33 x 40 cm\nRite : Rite Français\nDegré : 3ème degré",
+"short_description": null,
+"price": 65.0,
+"compare_at_price": null,
+"is_active": true,
+"allow_backorders": true,
+"stock_quantity": 0,
+"low_stock_threshold": 5,
+"category_ids": [
+"ce64bebd-9e2f-4983-b62f-ca3854829e66"
+],
+"images": [],
+"degree_order_ids": [
+"05676317-2153-4709-9a96-7f54e8da793d"
+]
+},
+{
+"name": "Tablier VMI peau, 3 taux avec poche",
+"sku": "RF-TVMI-35-PE",
+"description": "Dimensions : 33 x 40 cm\nRite : Rite Français\nDegré : 3ème degré",
+"short_description": null,
+"price": 75.0,
+"compare_at_price": null,
+"is_active": true,
+"allow_backorders": true,
+"stock_quantity": 0,
+"low_stock_threshold": 5,
+"category_ids": [
+"ce64bebd-9e2f-4983-b62f-ca3854829e66"
+],
+"images": [],
+"degree_order_ids": [
+"05676317-2153-4709-9a96-7f54e8da793d"
+]
+},
+{
+"name": "Tablier VMI ECO, 3 taux",
+"sku": "RF-TVMI-35-ECO",
+"description": "Dimensions : 33 x 40 cm\nRite : Rite Français\nDegré : 3ème degré",
+"short_description": null,
+"price": 40.0,
+"compare_at_price": null,
+"is_active": true,
+"allow_backorders": true,
+"stock_quantity": 0,
+"low_stock_threshold": 5,
+"category_ids": [
+"ce64bebd-9e2f-4983-b62f-ca3854829e66"
+],
+"images": [],
+"degree_order_ids": [
+"05676317-2153-4709-9a96-7f54e8da793d"
+]
+},
+{
+"name": "Tablier VMI simili, 3 taux métalliques et breloques, avec poche",
+"sku": "RF-TVMI-36-SI",
+"description": "Dimensions : 33 x 40 cm\nRite : Rite Français\nDegré : 3ème degré",
+"short_description": null,
+"price": 89.0,
+"compare_at_price": null,
+"is_active": true,
+"allow_backorders": true,
+"stock_quantity": 0,
+"low_stock_threshold": 5,
+"category_ids": [
+"ce64bebd-9e2f-4983-b62f-ca3854829e66"
+],
+"images": [],
+"degree_order_ids": [
+"05676317-2153-4709-9a96-7f54e8da793d"
+]
+},
+{
+"name": "Tablier VMI peau, 3 taux métalliques et breloques, avec poche",
+"sku": "RF-TVMI-36-PE",
+"description": "Dimensions : 33 x 40 cm\nRite : Rite Français\nDegré : 3ème degré",
+"short_description": null,
+"price": 99.0,
+"compare_at_price": null,
+"is_active": true,
+"allow_backorders": true,
+"stock_quantity": 0,
+"low_stock_threshold": 5,
+"category_ids": [
+"ce64bebd-9e2f-4983-b62f-ca3854829e66"
+],
+"images": [],
+"degree_order_ids": [
+"05676317-2153-4709-9a96-7f54e8da793d"
+]
+},
+{
+"name": "Tablier VMI satin, olivier",
+"sku": "RF-TVMI-70-ST",
+"description": "Dimensions : 32 x 38 cm\nRite : Rite Français\nDegré : 3ème degré",
+"short_description": null,
+"price": 83.0,
+"compare_at_price": null,
+"is_active": true,
+"allow_backorders": true,
+"stock_quantity": 0,
+"low_stock_threshold": 5,
+"category_ids": [
+"ce64bebd-9e2f-4983-b62f-ca3854829e66"
+],
+"images": [],
+"degree_order_ids": [
+"05676317-2153-4709-9a96-7f54e8da793d"
+]
+},
+{
+"name": "Tablier VMI peau, olivier",
+"sku": "RF-TVMI-70-PE",
+"description": "Dimensions : 32 x 38 cm\nRite : Rite Français\nDegré : 3ème degré",
+"short_description": null,
+"price": 93.0,
+"compare_at_price": null,
+"is_active": true,
+"allow_backorders": true,
+"stock_quantity": 0,
+"low_stock_threshold": 5,
+"category_ids": [
+"ce64bebd-9e2f-4983-b62f-ca3854829e66"
+],
+"images": [],
+"degree_order_ids": [
+"05676317-2153-4709-9a96-7f54e8da793d"
+]
+},
+{
+"name": "Tablier VMI satin, olivier, arrondi galon plat",
+"sku": "RF-TVMI-71-ST",
+"description": "Dimensions : 32 x 38 cm\nRite : Rite Français\nDegré : 3ème degré",
+"short_description": null,
+"price": 83.0,
+"compare_at_price": null,
+"is_active": true,
+"allow_backorders": true,
+"stock_quantity": 0,
+"low_stock_threshold": 5,
+"category_ids": [
+"ce64bebd-9e2f-4983-b62f-ca3854829e66"
+],
+"images": [],
+"degree_order_ids": [
+"05676317-2153-4709-9a96-7f54e8da793d"
+]
+},
+{
+"name": "Tablier VMI peau, olivier, arrondi galon plat",
+"sku": "RF-TVMI-71-PE",
+"description": "Dimensions : 32 x 38 cm\nRite : Rite Français\nDegré : 3ème degré",
+"short_description": null,
+"price": 93.0,
+"compare_at_price": null,
+"is_active": true,
+"allow_backorders": true,
+"stock_quantity": 0,
+"low_stock_threshold": 5,
+"category_ids": [
+"ce64bebd-9e2f-4983-b62f-ca3854829e66"
+],
+"images": [],
+"degree_order_ids": [
+"05676317-2153-4709-9a96-7f54e8da793d"
+]
+},
+{
+"name": "Tablier VMI satin, ruche",
+"sku": "RF-TVMI-72-ST",
+"description": "Dimensions : 32 x 38 cm\nRite : Rite Français\nDegré : 3ème degré",
+"short_description": null,
+"price": 89.0,
+"compare_at_price": null,
+"is_active": true,
+"allow_backorders": true,
+"stock_quantity": 0,
+"low_stock_threshold": 5,
+"category_ids": [
+"ce64bebd-9e2f-4983-b62f-ca3854829e66"
+],
+"images": [],
+"degree_order_ids": [
+"05676317-2153-4709-9a96-7f54e8da793d"
+]
+},
+{
+"name": "Tablier VMI peau, ruche",
+"sku": "RF-TVMI-72-PE",
+"description": "Dimensions : 32 x 38 cm\nRite : Rite Français\nDegré : 3ème degré",
+"short_description": null,
+"price": 99.0,
+"compare_at_price": null,
+"is_active": true,
+"allow_backorders": true,
+"stock_quantity": 0,
+"low_stock_threshold": 5,
+"category_ids": [
+"ce64bebd-9e2f-4983-b62f-ca3854829e66"
+],
+"images": [],
+"degree_order_ids": [
+"05676317-2153-4709-9a96-7f54e8da793d"
+]
+},
+{
+"name": "Tablier VMI satin, ruche, arrondi galon plat",
+"sku": "RF-TVMI-73-ST",
+"description": "Dimensions : 32 x 38 cm\nRite : Rite Français\nDegré : 3ème degré",
+"short_description": null,
+"price": 89.0,
+"compare_at_price": null,
+"is_active": true,
+"allow_backorders": true,
+"stock_quantity": 0,
+"low_stock_threshold": 5,
+"category_ids": [
+"ce64bebd-9e2f-4983-b62f-ca3854829e66"
+],
+"images": [],
+"degree_order_ids": [
+"05676317-2153-4709-9a96-7f54e8da793d"
+]
+},
+{
+"name": "Tablier VMI peau, ruche, arrondi galon plat",
+"sku": "RF-TVMI-73-PE",
+"description": "Dimensions : 32 x 38 cm\nRite : Rite Français\nDegré : 3ème degré",
+"short_description": null,
+"price": 99.0,
+"compare_at_price": null,
+"is_active": true,
+"allow_backorders": true,
+"stock_quantity": 0,
+"low_stock_threshold": 5,
+"category_ids": [
+"ce64bebd-9e2f-4983-b62f-ca3854829e66"
+],
+"images": [],
+"degree_order_ids": [
+"05676317-2153-4709-9a96-7f54e8da793d"
+]
+},
+{
+"name": "Tablier VMI satin, canal du midi, arrondi galon plat",
+"sku": "RF-TVMI-74-ST",
+"description": "Dimensions : 32 x 38 cm\nRite : Rite Français\nDegré : 3ème degré",
+"short_description": null,
+"price": 88.0,
+"compare_at_price": null,
+"is_active": true,
+"allow_backorders": true,
+"stock_quantity": 0,
+"low_stock_threshold": 5,
+"category_ids": [
+"ce64bebd-9e2f-4983-b62f-ca3854829e66"
+],
+"images": [],
+"degree_order_ids": [
+"05676317-2153-4709-9a96-7f54e8da793d"
+]
+},
+{
+"name": "Tablier VMI peau, canal du midi, arrondi galon plat",
+"sku": "RF-TVMI-74-PE",
+"description": "Dimensions : 32 x 38 cm\nRite : Rite Français\nDegré : 3ème degré",
+"short_description": null,
+"price": 98.0,
+"compare_at_price": null,
+"is_active": true,
+"allow_backorders": true,
+"stock_quantity": 0,
+"low_stock_threshold": 5,
+"category_ids": [
+"ce64bebd-9e2f-4983-b62f-ca3854829e66"
+],
+"images": [],
+"degree_order_ids": [
+"05676317-2153-4709-9a96-7f54e8da793d"
+]
+},
+{
+"name": "Tablier VMI satin, lacs d'amour et acacias, lettres turquoises ou dorées",
+"sku": "RF-TVMI-100-ST",
+"description": "Dimensions : 32 x 38 cm\nRite : Rite Français\nDegré : 3ème degré",
+"short_description": null,
+"price": 90.0,
+"compare_at_price": null,
+"is_active": true,
+"allow_backorders": true,
+"stock_quantity": 0,
+"low_stock_threshold": 5,
+"category_ids": [
+"ce64bebd-9e2f-4983-b62f-ca3854829e66"
+],
+"images": [],
+"degree_order_ids": [
+"05676317-2153-4709-9a96-7f54e8da793d"
+]
+},
+{
+"name": "Tablier VMI peau, lacs d'amour et acacias, lettres turquoises ou dorées",
+"sku": "RF-TVMI-100-PE",
+"description": "Dimensions : 32 x 38 cm\nRite : Rite Français\nDegré : 3ème degré",
+"short_description": null,
+"price": 99.0,
+"compare_at_price": null,
+"is_active": true,
+"allow_backorders": true,
+"stock_quantity": 0,
+"low_stock_threshold": 5,
+"category_ids": [
+"ce64bebd-9e2f-4983-b62f-ca3854829e66"
+],
+"images": [],
+"degree_order_ids": [
+"05676317-2153-4709-9a96-7f54e8da793d"
+]
+},
+{
+"name": "Sautoir VM, Grande Gloire ECO",
+"sku": "RF-SVM-60-ECO",
+"description": "Rite : Rite Français\nDegré : 3ème degré",
+"short_description": null,
+"price": 52.0,
+"compare_at_price": null,
+"is_active": true,
+"allow_backorders": true,
+"stock_quantity": 0,
+"low_stock_threshold": 5,
+"category_ids": [
+"dd525a45-680b-467f-8d4c-bf09373396b4"
+],
+"images": [],
+"degree_order_ids": [
+"05676317-2153-4709-9a96-7f54e8da793d"
+]
+},
+{
+"name": "Sautoir VM, Grande Gloire",
+"sku": "RF-SVM-60",
+"description": "Rite : Rite Français\nDegré : 3ème degré",
+"short_description": null,
+"price": 90.0,
+"compare_at_price": null,
+"is_active": true,
+"allow_backorders": true,
+"stock_quantity": 0,
+"low_stock_threshold": 5,
+"category_ids": [
+"dd525a45-680b-467f-8d4c-bf09373396b4"
+],
+"images": [],
+"degree_order_ids": [
+"05676317-2153-4709-9a96-7f54e8da793d"
+]
+},
+{
+"name": "Banderolle alcantara + texte pour sautoir ou tablier",
+"sku": "RF-SM-BAND",
+"description": "Rite : Rite Français\nDegré : 3ème degré",
+"short_description": null,
+"price": 40.0,
+"compare_at_price": null,
+"is_active": true,
+"allow_backorders": true,
+"stock_quantity": 0,
+"low_stock_threshold": 5,
+"category_ids": [
+"afe72e02-2f5b-4da7-b7e6-da7ffd177ab9"
+],
+"images": [],
+"degree_order_ids": [
+"05676317-2153-4709-9a96-7f54e8da793d"
+]
+},
+{
+"name": "Bijou VMI",
+"sku": "BIJ-VM-INST",
+"description": "Degré : 3ème degré",
+"short_description": null,
+"price": 38.0,
+"compare_at_price": null,
+"is_active": true,
+"allow_backorders": true,
+"stock_quantity": 0,
+"low_stock_threshold": 5,
+"category_ids": [
+"714bf1dd-75b2-48a3-8cba-09956c10796a"
+],
+"images": [],
+"degree_order_ids": [
+"05676317-2153-4709-9a96-7f54e8da793d"
+]
+},
+{
+"name": "Bijou VM ciel",
+"sku": "BIJ-VM-CIEL",
+"description": "Rite : Rite Français Moderne\nDegré : 3ème degré",
+"short_description": null,
+"price": 36.0,
+"compare_at_price": null,
+"is_active": true,
+"allow_backorders": true,
+"stock_quantity": 0,
+"low_stock_threshold": 5,
+"category_ids": [
+"714bf1dd-75b2-48a3-8cba-09956c10796a"
+],
+"images": [],
+"rite_ids": [
+"f231a486-0ede-4d4a-82c1-beabef423e7f"
+],
+"degree_order_ids": [
+"05676317-2153-4709-9a96-7f54e8da793d"
+]
+},
+{
+"name": "Bijou VM turquoise",
+"sku": "BIJ-VM-TRQ",
+"description": "Rite : Rite Français\nDegré : 3ème degré",
+"short_description": null,
+"price": 36.0,
+"compare_at_price": null,
+"is_active": true,
+"allow_backorders": true,
+"stock_quantity": 0,
+"low_stock_threshold": 5,
+"category_ids": [
+"714bf1dd-75b2-48a3-8cba-09956c10796a"
+],
+"images": [],
+"degree_order_ids": [
+"05676317-2153-4709-9a96-7f54e8da793d"
+]
+},
+{
+"name": "Sautoir officier sans attributs",
+"sku": "RF-SOFF-70",
+"description": "Rite : Rite Français\nDegré : 3ème degré",
+"short_description": null,
+"price": 35.0,
+"compare_at_price": null,
+"is_active": true,
+"allow_backorders": true,
+"stock_quantity": 0,
+"low_stock_threshold": 5,
+"category_ids": [
+"dd525a45-680b-467f-8d4c-bf09373396b4"
+],
+"images": [],
+"degree_order_ids": [
+"05676317-2153-4709-9a96-7f54e8da793d"
+]
+},
+{
+"name": "Sautoir officier sans attributs. Série de 9",
+"sku": "RF-SOFF-70-9",
+"description": "Rite : Rite Français\nDegré : 3ème degré",
+"short_description": null,
+"price": 310.0,
+"compare_at_price": null,
+"is_active": true,
+"allow_backorders": true,
+"stock_quantity": 0,
+"low_stock_threshold": 5,
+"category_ids": [
+"dd525a45-680b-467f-8d4c-bf09373396b4"
+],
+"images": [],
+"degree_order_ids": [
+"05676317-2153-4709-9a96-7f54e8da793d"
+]
+},
+{
+"name": "Sautoir officier sans attributs. Série de 10",
+"sku": "RF-SOFF-70-10",
+"description": "Rite : Rite Français\nDegré : 3ème degré",
+"short_description": null,
+"price": 342.0,
+"compare_at_price": null,
+"is_active": true,
+"allow_backorders": true,
+"stock_quantity": 0,
+"low_stock_threshold": 5,
+"category_ids": [
+"dd525a45-680b-467f-8d4c-bf09373396b4"
+],
+"images": [],
+"degree_order_ids": [
+"05676317-2153-4709-9a96-7f54e8da793d"
+]
+},
+{
+"name": "Sautoir officier sans attributs. Série de 11",
+"sku": "RF-SOFF-70-11",
+"description": "Rite : Rite Français\nDegré : 3ème degré",
+"short_description": null,
+"price": 385.0,
+"compare_at_price": null,
+"is_active": true,
+"allow_backorders": true,
+"stock_quantity": 0,
+"low_stock_threshold": 5,
+"category_ids": [
+"dd525a45-680b-467f-8d4c-bf09373396b4"
+],
+"images": [],
+"degree_order_ids": [
+"05676317-2153-4709-9a96-7f54e8da793d"
+]
+},
+{
+"name": "Sautoir officier avec attributs, ECO",
+"sku": "RF-SOFF-71-ECO",
+"description": "Rite : Rite Français\nDegré : 3ème degré",
+"short_description": null,
+"price": 38.0,
+"compare_at_price": null,
+"is_active": true,
+"allow_backorders": true,
+"stock_quantity": 0,
+"low_stock_threshold": 5,
+"category_ids": [
+"dd525a45-680b-467f-8d4c-bf09373396b4"
+],
+"images": [],
+"degree_order_ids": [
+"05676317-2153-4709-9a96-7f54e8da793d"
+]
+},
+{
+"name": "Sautoir officier avec attributs, ECO. Série de 9",
+"sku": "RF-SOFF-71-9-ECO",
+"description": "Rite : Rite Français\nDegré : 3ème degré",
+"short_description": null,
+"price": 340.0,
+"compare_at_price": null,
+"is_active": true,
+"allow_backorders": true,
+"stock_quantity": 0,
+"low_stock_threshold": 5,
+"category_ids": [
+"dd525a45-680b-467f-8d4c-bf09373396b4"
+],
+"images": [],
+"degree_order_ids": [
+"05676317-2153-4709-9a96-7f54e8da793d"
+]
+},
+{
+"name": "Sautoir officier avec attributs, ECO. Série de 10",
+"sku": "RF-SOFF-71-10-ECO",
+"description": "Rite : Rite Français\nDegré : 3ème degré",
+"short_description": null,
+"price": 375.0,
+"compare_at_price": null,
+"is_active": true,
+"allow_backorders": true,
+"stock_quantity": 0,
+"low_stock_threshold": 5,
+"category_ids": [
+"dd525a45-680b-467f-8d4c-bf09373396b4"
+],
+"images": [],
+"degree_order_ids": [
+"05676317-2153-4709-9a96-7f54e8da793d"
+]
+},
+{
+"name": "Sautoir officier avec attributs, ECO. Série de 11",
+"sku": "RF-SOFF-71-11-ECO",
+"description": "Rite : Rite Français\nDegré : 3ème degré",
+"short_description": null,
+"price": 410.0,
+"compare_at_price": null,
+"is_active": true,
+"allow_backorders": true,
+"stock_quantity": 0,
+"low_stock_threshold": 5,
+"category_ids": [
+"dd525a45-680b-467f-8d4c-bf09373396b4"
+],
+"images": [],
+"degree_order_ids": [
+"05676317-2153-4709-9a96-7f54e8da793d"
+]
+},
+{
+"name": "Sautoir officier avec attributs",
+"sku": "RF-SOFF-71",
+"description": "Rite : Rite Français\nDegré : 3ème degré",
+"short_description": null,
+"price": 48.0,
+"compare_at_price": null,
+"is_active": true,
+"allow_backorders": true,
+"stock_quantity": 0,
+"low_stock_threshold": 5,
+"category_ids": [
+"dd525a45-680b-467f-8d4c-bf09373396b4"
+],
+"images": [],
+"degree_order_ids": [
+"05676317-2153-4709-9a96-7f54e8da793d"
+]
+},
+{
+"name": "Sautoir officier avec attributs. Série de 9",
+"sku": "RF-SOFF-71-9",
+"description": "Rite : Rite Français\nDegré : 3ème degré",
+"short_description": null,
+"price": 418.0,
+"compare_at_price": null,
+"is_active": true,
+"allow_backorders": true,
+"stock_quantity": 0,
+"low_stock_threshold": 5,
+"category_ids": [
+"dd525a45-680b-467f-8d4c-bf09373396b4"
+],
+"images": [],
+"degree_order_ids": [
+"05676317-2153-4709-9a96-7f54e8da793d"
+]
+},
+{
+"name": "Sautoir officier avec attributs. Série de 10",
+"sku": "RF-SOFF-71-10",
+"description": "Rite : Rite Français\nDegré : 3ème degré",
+"short_description": null,
+"price": 460.0,
+"compare_at_price": null,
+"is_active": true,
+"allow_backorders": true,
+"stock_quantity": 0,
+"low_stock_threshold": 5,
+"category_ids": [
+"dd525a45-680b-467f-8d4c-bf09373396b4"
+],
+"images": [],
+"degree_order_ids": [
+"05676317-2153-4709-9a96-7f54e8da793d"
+]
+},
+{
+"name": "Sautoir officier avec attributs. Série de 11",
+"sku": "RF-SOFF-71-11",
+"description": "Rite : Rite Français\nDegré : 3ème degré",
+"short_description": null,
+"price": 503.0,
+"compare_at_price": null,
+"is_active": true,
+"allow_backorders": true,
+"stock_quantity": 0,
+"low_stock_threshold": 5,
+"category_ids": [
+"dd525a45-680b-467f-8d4c-bf09373396b4"
+],
+"images": [],
+"degree_order_ids": [
+"05676317-2153-4709-9a96-7f54e8da793d"
+]
+},
+{
+"name": "Sautoir officier avec attributs et acacia",
+"sku": "RF-SOFF-72",
+"description": "Rite : Rite Français\nDegré : 3ème degré",
+"short_description": null,
+"price": 57.0,
+"compare_at_price": null,
+"is_active": true,
+"allow_backorders": true,
+"stock_quantity": 0,
+"low_stock_threshold": 5,
+"category_ids": [
+"dd525a45-680b-467f-8d4c-bf09373396b4"
+],
+"images": [],
+"degree_order_ids": [
+"05676317-2153-4709-9a96-7f54e8da793d"
+]
+},
+{
+"name": "Sautoir officier avec attributs et acacia. Série de 9",
+"sku": "RF-SOFF-72-9",
+"description": "Rite : Rite Français\nDegré : 3ème degré",
+"short_description": null,
+"price": 493.0,
+"compare_at_price": null,
+"is_active": true,
+"allow_backorders": true,
+"stock_quantity": 0,
+"low_stock_threshold": 5,
+"category_ids": [
+"dd525a45-680b-467f-8d4c-bf09373396b4"
+],
+"images": [],
+"degree_order_ids": [
+"05676317-2153-4709-9a96-7f54e8da793d"
+]
+},
+{
+"name": "Sautoir officier avec attributs et acacia. Série de 10",
+"sku": "RF-SOFF-72-10",
+"description": "Rite : Rite Français\nDegré : 3ème degré",
+"short_description": null,
+"price": 545.0,
+"compare_at_price": null,
+"is_active": true,
+"allow_backorders": true,
+"stock_quantity": 0,
+"low_stock_threshold": 5,
+"category_ids": [
+"dd525a45-680b-467f-8d4c-bf09373396b4"
+],
+"images": [],
+"degree_order_ids": [
+"05676317-2153-4709-9a96-7f54e8da793d"
+]
+},
+{
+"name": "Sautoir officier avec attributs et acacia en couronne",
+"sku": "RF-SOFF-73",
+"description": "Rite : Rite Français\nDegré : 3ème degré",
+"short_description": null,
+"price": 68.0,
+"compare_at_price": null,
+"is_active": true,
+"allow_backorders": true,
+"stock_quantity": 0,
+"low_stock_threshold": 5,
+"category_ids": [
+"dd525a45-680b-467f-8d4c-bf09373396b4"
+],
+"images": [],
+"degree_order_ids": [
+"05676317-2153-4709-9a96-7f54e8da793d"
+]
+},
+{
+"name": "Sautoir officier avec attributs et acacia en couronne. Série de 9",
+"sku": "RF-SOFF-73-9",
+"description": "Rite : Rite Français\nDegré : 3ème degré",
+"short_description": null,
+"price": 587.0,
+"compare_at_price": null,
+"is_active": true,
+"allow_backorders": true,
+"stock_quantity": 0,
+"low_stock_threshold": 5,
+"category_ids": [
+"dd525a45-680b-467f-8d4c-bf09373396b4"
+],
+"images": [],
+"degree_order_ids": [
+"05676317-2153-4709-9a96-7f54e8da793d"
+]
+},
+{
+"name": "Sautoir officier avec attributs et acacia en couronne. Série de 10",
+"sku": "RF-SOFF-73-10",
+"description": "Rite : Rite Français\nDegré : 3ème degré",
+"short_description": null,
+"price": 648.0,
+"compare_at_price": null,
+"is_active": true,
+"allow_backorders": true,
+"stock_quantity": 0,
+"low_stock_threshold": 5,
+"category_ids": [
+"dd525a45-680b-467f-8d4c-bf09373396b4"
+],
+"images": [],
+"degree_order_ids": [
+"05676317-2153-4709-9a96-7f54e8da793d"
+]
+},
+{
+"name": "Bijou officier doré",
+"sku": "BIJ-SOFF-01",
+"description": "Rite : Rite Français\nDegré : 3ème degré",
+"short_description": null,
+"price": 33.0,
+"compare_at_price": null,
+"is_active": true,
+"allow_backorders": true,
+"stock_quantity": 0,
+"low_stock_threshold": 5,
+"category_ids": [
+"714bf1dd-75b2-48a3-8cba-09956c10796a"
+],
+"images": [],
+"degree_order_ids": [
+"05676317-2153-4709-9a96-7f54e8da793d"
+]
+},
+{
+"name": "Bijou officier argenté",
+"sku": "BIJ-SOFF-02",
+"description": "Rite : Rite Français\nDegré : 3ème degré",
+"short_description": null,
+"price": 33.0,
+"compare_at_price": null,
+"is_active": true,
+"allow_backorders": true,
+"stock_quantity": 0,
+"low_stock_threshold": 5,
+"category_ids": [
+"714bf1dd-75b2-48a3-8cba-09956c10796a"
+],
+"images": [],
+"degree_order_ids": [
+"05676317-2153-4709-9a96-7f54e8da793d"
+]
+},
+{
+"name": "Bijou officier, série de 9",
+"sku": "BIJ-SOFF-09",
+"description": "Rite : Rite Français\nDegré : 3ème degré",
+"short_description": null,
+"price": 297.0,
+"compare_at_price": null,
+"is_active": true,
+"allow_backorders": true,
+"stock_quantity": 0,
+"low_stock_threshold": 5,
+"category_ids": [
+"714bf1dd-75b2-48a3-8cba-09956c10796a"
+],
+"images": [],
+"degree_order_ids": [
+"05676317-2153-4709-9a96-7f54e8da793d"
+]
+},
+{
+"name": "Bijou officier, série de 10",
+"sku": "BIJ-SOFF-10",
+"description": "Rite : Rite Français\nDegré : 3ème degré",
+"short_description": null,
+"price": 330.0,
+"compare_at_price": null,
+"is_active": true,
+"allow_backorders": true,
+"stock_quantity": 0,
+"low_stock_threshold": 5,
+"category_ids": [
+"714bf1dd-75b2-48a3-8cba-09956c10796a"
+],
+"images": [],
+"degree_order_ids": [
+"05676317-2153-4709-9a96-7f54e8da793d"
+]
+},
+{
+"name": "Tablier Maître satin, MB bleu ciel. Avec poche",
+"sku": "RFM-TM-300-ST",
+"description": "Dimensions : 35 x 40 cm\nRite : Rite Français Moderne\nDegré : 3ème degré",
+"short_description": null,
+"price": 85.0,
+"compare_at_price": null,
+"is_active": true,
+"allow_backorders": true,
+"stock_quantity": 0,
+"low_stock_threshold": 5,
+"category_ids": [
+"ce64bebd-9e2f-4983-b62f-ca3854829e66"
+],
+"images": [],
+"rite_ids": [
+"f231a486-0ede-4d4a-82c1-beabef423e7f"
+],
+"degree_order_ids": [
+"05676317-2153-4709-9a96-7f54e8da793d"
+]
+},
+{
+"name": "Tablier Maître diffusion, MB bleu ciel. Galon 38 mm",
+"sku": "RFM-TM-300-DIF",
+"description": "Dimensions : 35 x 40 cm\nRite : Rite Français Moderne\nDegré : 3ème degré",
+"short_description": null,
+"price": 65.0,
+"compare_at_price": null,
+"is_active": true,
+"allow_backorders": true,
+"stock_quantity": 0,
+"low_stock_threshold": 5,
+"category_ids": [
+"ce64bebd-9e2f-4983-b62f-ca3854829e66"
+],
+"images": [],
+"rite_ids": [
+"f231a486-0ede-4d4a-82c1-beabef423e7f"
+],
+"degree_order_ids": [
+"05676317-2153-4709-9a96-7f54e8da793d"
+]
+},
+{
+"name": "Tablier Maître satin, galon plissé. Avec poche",
+"sku": "RFM-TM-301-ST",
+"description": "Dimensions : 33 x 38 cm\nRite : Rite Français Moderne\nDegré : 3ème degré",
+"short_description": null,
+"price": 95.0,
+"compare_at_price": null,
+"is_active": true,
+"allow_backorders": true,
+"stock_quantity": 0,
+"low_stock_threshold": 5,
+"category_ids": [
+"ce64bebd-9e2f-4983-b62f-ca3854829e66"
+],
+"images": [],
+"rite_ids": [
+"f231a486-0ede-4d4a-82c1-beabef423e7f"
+],
+"degree_order_ids": [
+"05676317-2153-4709-9a96-7f54e8da793d"
+]
+},
+{
+"name": "Tablier Maître diffusion peau, galon plat",
+"sku": "RFM-TM-301-DIF-PE",
+"description": "Dimensions : 33 x 38 cm\nRite : Rite Français Moderne\nDegré : 3ème degré",
+"short_description": null,
+"price": 75.0,
+"compare_at_price": null,
+"is_active": true,
+"allow_backorders": true,
+"stock_quantity": 0,
+"low_stock_threshold": 5,
+"category_ids": [
+"ce64bebd-9e2f-4983-b62f-ca3854829e66"
+],
+"images": [],
+"rite_ids": [
+"f231a486-0ede-4d4a-82c1-beabef423e7f"
+],
+"degree_order_ids": [
+"05676317-2153-4709-9a96-7f54e8da793d"
+]
+},
+{
+"name": "Tablier Maître diffusion satin, galon plat",
+"sku": "RFM-TM-301-DIF-ST",
+"description": "Dimensions : 33 x 38 cm\nRite : Rite Français Moderne\nDegré : 3ème degré",
+"short_description": null,
+"price": 65.0,
+"compare_at_price": null,
+"is_active": true,
+"allow_backorders": true,
+"stock_quantity": 0,
+"low_stock_threshold": 5,
+"category_ids": [
+"ce64bebd-9e2f-4983-b62f-ca3854829e66"
+],
+"images": [],
+"rite_ids": [
+"f231a486-0ede-4d4a-82c1-beabef423e7f"
+],
+"degree_order_ids": [
+"05676317-2153-4709-9a96-7f54e8da793d"
+]
+},
+{
+"name": "Cordon Maître ECO, broderie couleur or",
+"sku": "RFM-CM-350-ECO",
+"description": "Rite : Rite Français Moderne\nDegré : 3ème degré",
+"short_description": null,
+"price": 32.0,
+"compare_at_price": null,
+"is_active": true,
+"allow_backorders": true,
+"stock_quantity": 0,
+"low_stock_threshold": 5,
+"category_ids": [
+"f1b11d78-e0ba-4b0e-a00e-b9091f3deda1"
+],
+"images": [],
+"rite_ids": [
+"f231a486-0ede-4d4a-82c1-beabef423e7f"
+],
+"degree_order_ids": [
+"05676317-2153-4709-9a96-7f54e8da793d"
+]
+},
+{
+"name": "Cordon Maître ECO, broderie or",
+"sku": "RFM-CM-350",
+"description": "Rite : Rite Français Moderne\nDegré : 3ème degré",
+"short_description": null,
+"price": 45.0,
+"compare_at_price": null,
+"is_active": true,
+"allow_backorders": true,
+"stock_quantity": 0,
+"low_stock_threshold": 5,
+"category_ids": [
+"f1b11d78-e0ba-4b0e-a00e-b9091f3deda1"
+],
+"images": [],
+"rite_ids": [
+"f231a486-0ede-4d4a-82c1-beabef423e7f"
+],
+"degree_order_ids": [
+"05676317-2153-4709-9a96-7f54e8da793d"
+]
+},
+{
+"name": "Cordon Maître diffusion E-C stylisés, acacia, lettre G, rosette rouge",
+"sku": "RFM-CM-349-DIF",
+"description": "Rite : Rite Français Moderne\nDegré : 3ème degré",
+"short_description": null,
+"price": 53.0,
+"compare_at_price": null,
+"is_active": true,
+"allow_backorders": true,
+"stock_quantity": 0,
+"low_stock_threshold": 5,
+"category_ids": [
+"f1b11d78-e0ba-4b0e-a00e-b9091f3deda1"
+],
+"images": [],
+"rite_ids": [
+"f231a486-0ede-4d4a-82c1-beabef423e7f"
+],
+"degree_order_ids": [
+"05676317-2153-4709-9a96-7f54e8da793d"
+]
+},
+{
+"name": "Cordon Maître E-C stylisés, acacia, lettre G, rosette rouge",
+"sku": "RFM-CM-351",
+"description": "Rite : Rite Français Moderne\nDegré : 3ème degré",
+"short_description": null,
+"price": 65.0,
+"compare_at_price": null,
+"is_active": true,
+"allow_backorders": true,
+"stock_quantity": 0,
+"low_stock_threshold": 5,
+"category_ids": [
+"f1b11d78-e0ba-4b0e-a00e-b9091f3deda1"
+],
+"images": [],
+"rite_ids": [
+"f231a486-0ede-4d4a-82c1-beabef423e7f"
+],
+"degree_order_ids": [
+"05676317-2153-4709-9a96-7f54e8da793d"
+]
+},
+{
+"name": "Tablier VM satin, galon plissé. Avec poche",
+"sku": "RFM-VM-302-ST",
+"description": "Dimensions : 33 x 38 cm\nRite : Rite Français Moderne\nDegré : 3ème degré",
+"short_description": null,
+"price": 105.0,
+"compare_at_price": null,
+"is_active": true,
+"allow_backorders": true,
+"stock_quantity": 0,
+"low_stock_threshold": 5,
+"category_ids": [
+"ce64bebd-9e2f-4983-b62f-ca3854829e66"
+],
+"images": [],
+"rite_ids": [
+"f231a486-0ede-4d4a-82c1-beabef423e7f"
+],
+"degree_order_ids": [
+"05676317-2153-4709-9a96-7f54e8da793d"
+]
+},
+{
+"name": "Tablier VM peau, galon plissé. Avec poche",
+"sku": "RFM-VM-302-PE",
+"description": "Dimensions : 33 x 38 cm\nRite : Rite Français Moderne\nDegré : 3ème degré",
+"short_description": null,
+"price": 115.0,
+"compare_at_price": null,
+"is_active": true,
+"allow_backorders": true,
+"stock_quantity": 0,
+"low_stock_threshold": 5,
+"category_ids": [
+"ce64bebd-9e2f-4983-b62f-ca3854829e66"
+],
+"images": [],
+"rite_ids": [
+"f231a486-0ede-4d4a-82c1-beabef423e7f"
+],
+"degree_order_ids": [
+"05676317-2153-4709-9a96-7f54e8da793d"
+]
+},
+{
+"name": "Tablier VM diffusion satin, galon plat",
+"sku": "RFM-VM-302-DIF",
+"description": "Dimensions : 33 x 38 cm\nRite : Rite Français Moderne\nDegré : 3ème degré",
+"short_description": null,
+"price": 85.0,
+"compare_at_price": null,
+"is_active": true,
+"allow_backorders": true,
+"stock_quantity": 0,
+"low_stock_threshold": 5,
+"category_ids": [
+"ce64bebd-9e2f-4983-b62f-ca3854829e66"
+],
+"images": [],
+"rite_ids": [
+"f231a486-0ede-4d4a-82c1-beabef423e7f"
+],
+"degree_order_ids": [
+"05676317-2153-4709-9a96-7f54e8da793d"
+]
+},
+{
+"name": "Tablier VM diffusion peau, galon plat",
+"sku": "RFM-VM-302-DIF-PE",
+"description": "Dimensions : 33 x 38 cm\nRite : Rite Français Moderne\nDegré : 3ème degré",
+"short_description": null,
+"price": 95.0,
+"compare_at_price": null,
+"is_active": true,
+"allow_backorders": true,
+"stock_quantity": 0,
+"low_stock_threshold": 5,
+"category_ids": [
+"ce64bebd-9e2f-4983-b62f-ca3854829e66"
+],
+"images": [],
+"rite_ids": [
+"f231a486-0ede-4d4a-82c1-beabef423e7f"
+],
+"degree_order_ids": [
+"05676317-2153-4709-9a96-7f54e8da793d"
+]
+},
+{
+"name": "Tablier VMI satin, 3 taux, galon plissé. Avec poche",
+"sku": "RFM-VM-303-ST",
+"description": "Dimensions : 33 x 38 cm\nRite : Rite Français Moderne\nDegré : 3ème degré",
+"short_description": null,
+"price": 105.0,
+"compare_at_price": null,
+"is_active": true,
+"allow_backorders": true,
+"stock_quantity": 0,
+"low_stock_threshold": 5,
+"category_ids": [
+"ce64bebd-9e2f-4983-b62f-ca3854829e66"
+],
+"images": [],
+"rite_ids": [
+"f231a486-0ede-4d4a-82c1-beabef423e7f"
+],
+"degree_order_ids": [
+"05676317-2153-4709-9a96-7f54e8da793d"
+]
+},
+{
+"name": "Tablier VMI peau, 3 taux, galon plissé. Avec poche",
+"sku": "RFM-VM-303-PE",
+"description": "Dimensions : 33 x 38 cm\nRite : Rite Français Moderne\nDegré : 3ème degré",
+"short_description": null,
+"price": 115.0,
+"compare_at_price": null,
+"is_active": true,
+"allow_backorders": true,
+"stock_quantity": 0,
+"low_stock_threshold": 5,
+"category_ids": [
+"ce64bebd-9e2f-4983-b62f-ca3854829e66"
+],
+"images": [],
+"rite_ids": [
+"f231a486-0ede-4d4a-82c1-beabef423e7f"
+],
+"degree_order_ids": [
+"05676317-2153-4709-9a96-7f54e8da793d"
+]
+},
+{
+"name": "Tablier VMI diffusion satin, 3 taux, galon plat",
+"sku": "RFM-VM-303-DIF",
+"description": "Dimensions : 33 x 38 cm\nRite : Rite Français Moderne\nDegré : 3ème degré",
+"short_description": null,
+"price": 85.0,
+"compare_at_price": null,
+"is_active": true,
+"allow_backorders": true,
+"stock_quantity": 0,
+"low_stock_threshold": 5,
+"category_ids": [
+"ce64bebd-9e2f-4983-b62f-ca3854829e66"
+],
+"images": [],
+"rite_ids": [
+"f231a486-0ede-4d4a-82c1-beabef423e7f"
+],
+"degree_order_ids": [
+"05676317-2153-4709-9a96-7f54e8da793d"
+]
+},
+{
+"name": "Tablier VMI diffusion peau, 3 taux, galon plat",
+"sku": "RFM-VM-303-DIF-PE",
+"description": "Dimensions : 33 x 38 cm\nRite : Rite Français Moderne\nDegré : 3ème degré",
+"short_description": null,
+"price": 95.0,
+"compare_at_price": null,
+"is_active": true,
+"allow_backorders": true,
+"stock_quantity": 0,
+"low_stock_threshold": 5,
+"category_ids": [
+"ce64bebd-9e2f-4983-b62f-ca3854829e66"
+],
+"images": [],
+"rite_ids": [
+"f231a486-0ede-4d4a-82c1-beabef423e7f"
+],
+"degree_order_ids": [
+"05676317-2153-4709-9a96-7f54e8da793d"
+]
+},
+{
+"name": "Sautoir VM étoile",
+"sku": "RFM-SVM-355",
+"description": "Rite : Rite Français Moderne\nDegré : 3ème degré",
+"short_description": null,
+"price": 45.0,
+"compare_at_price": null,
+"is_active": true,
+"allow_backorders": true,
+"stock_quantity": 0,
+"low_stock_threshold": 5,
+"category_ids": [
+"dd525a45-680b-467f-8d4c-bf09373396b4"
+],
+"images": [],
+"rite_ids": [
+"f231a486-0ede-4d4a-82c1-beabef423e7f"
+],
+"degree_order_ids": [
+"05676317-2153-4709-9a96-7f54e8da793d"
+]
+},
+{
+"name": "Sautoir VM étoile et VM en chaire",
+"sku": "RFM-SVM-355-VMC",
+"description": "Rite : Rite Français Moderne\nDegré : 3ème degré",
+"short_description": null,
+"price": 58.0,
+"compare_at_price": null,
+"is_active": true,
+"allow_backorders": true,
+"stock_quantity": 0,
+"low_stock_threshold": 5,
+"category_ids": [
+"dd525a45-680b-467f-8d4c-bf09373396b4"
+],
+"images": [],
+"rite_ids": [
+"f231a486-0ede-4d4a-82c1-beabef423e7f"
+],
+"degree_order_ids": [
+"05676317-2153-4709-9a96-7f54e8da793d"
+]
+},
+{
+"name": "Sautoir VM étoile et  PVM",
+"sku": "RFM-SVM-355-PMC",
+"description": "Rite : Rite Français Moderne\nDegré : 3ème degré",
+"short_description": null,
+"price": 58.0,
+"compare_at_price": null,
+"is_active": true,
+"allow_backorders": true,
+"stock_quantity": 0,
+"low_stock_threshold": 5,
+"category_ids": [
+"dd525a45-680b-467f-8d4c-bf09373396b4"
+],
+"images": [],
+"rite_ids": [
+"f231a486-0ede-4d4a-82c1-beabef423e7f"
+],
+"degree_order_ids": [
+"05676317-2153-4709-9a96-7f54e8da793d"
+]
+},
+{
+"name": "Sautoir VM étoile et  AVM",
+"sku": "RFM-SVM-355-AMC",
+"description": "Rite : Rite Français Moderne\nDegré : 3ème degré",
+"short_description": null,
+"price": 58.0,
+"compare_at_price": null,
+"is_active": true,
+"allow_backorders": true,
+"stock_quantity": 0,
+"low_stock_threshold": 5,
+"category_ids": [
+"dd525a45-680b-467f-8d4c-bf09373396b4"
+],
+"images": [],
+"rite_ids": [
+"f231a486-0ede-4d4a-82c1-beabef423e7f"
+],
+"degree_order_ids": [
+"05676317-2153-4709-9a96-7f54e8da793d"
+]
+},
+{
+"name": "Banderolle pour sautoir",
+"sku": "RFM-SAU-BAND",
+"description": "Rite : Rite Français Moderne\nDegré : 3ème degré",
+"short_description": null,
+"price": 40.0,
+"compare_at_price": null,
+"is_active": true,
+"allow_backorders": true,
+"stock_quantity": 0,
+"low_stock_threshold": 5,
+"category_ids": [
+"afe72e02-2f5b-4da7-b7e6-da7ffd177ab9"
+],
+"images": [],
+"rite_ids": [
+"f231a486-0ede-4d4a-82c1-beabef423e7f"
+],
+"degree_order_ids": [
+"05676317-2153-4709-9a96-7f54e8da793d"
+]
+},
+{
+"name": "Bijou passé VM, petit modèle",
+"sku": "BIJ-VM-155-PM",
+"description": "Degré : 3ème degré",
+"short_description": null,
+"price": 43.0,
+"compare_at_price": null,
+"is_active": true,
+"allow_backorders": true,
+"stock_quantity": 0,
+"low_stock_threshold": 5,
+"category_ids": [
+"714bf1dd-75b2-48a3-8cba-09956c10796a"
+],
+"images": [],
+"degree_order_ids": [
+"05676317-2153-4709-9a96-7f54e8da793d"
+]
+},
+{
+"name": "Bijou passé VM Installé, doré",
+"sku": "BIJ-PVM-INST",
+"description": "Degré : 3ème degré",
+"short_description": null,
+"price": 45.0,
+"compare_at_price": null,
+"is_active": true,
+"allow_backorders": true,
+"stock_quantity": 0,
+"low_stock_threshold": 5,
+"category_ids": [
+"714bf1dd-75b2-48a3-8cba-09956c10796a"
+],
+"images": [],
+"degree_order_ids": [
+"05676317-2153-4709-9a96-7f54e8da793d"
+]
+},
+{
+"name": "Drap de mort, plateau TV, tête de mort et larmes, galon gris argent sur le tour. Peint à la main",
+"sku": "RFM-DRAP-MORT-TV-1",
+"description": "Dimensions : 1.50 x 2.50 m\nRite : Rite Français Moderne\nDegré : 3ème degré",
+"short_description": null,
+"price": 180.0,
+"compare_at_price": null,
+"is_active": true,
+"allow_backorders": true,
+"stock_quantity": 0,
+"low_stock_threshold": 5,
+"category_ids": [
+"afe72e02-2f5b-4da7-b7e6-da7ffd177ab9"
+],
+"images": [],
+"rite_ids": [
+"f231a486-0ede-4d4a-82c1-beabef423e7f"
+],
+"degree_order_ids": [
+"05676317-2153-4709-9a96-7f54e8da793d"
+]
+},
+{
+"name": "Drap mortuaire 4 têtes, delta doré et acacia, galon gris et argent autour. Peint à la main",
+"sku": "RFM-DRAP-MORT-EL-1",
+"description": "Dimensions : 1.50 x 2.50 m\nRite : Rite Français Moderne\nDegré : 3ème degré",
+"short_description": null,
+"price": 250.0,
+"compare_at_price": null,
+"is_active": true,
+"allow_backorders": true,
+"stock_quantity": 0,
+"low_stock_threshold": 5,
+"category_ids": [
+"afe72e02-2f5b-4da7-b7e6-da7ffd177ab9"
+],
+"images": [],
+"rite_ids": [
+"f231a486-0ede-4d4a-82c1-beabef423e7f"
+],
+"degree_order_ids": [
+"05676317-2153-4709-9a96-7f54e8da793d"
+]
+},
+{
+"name": "Tablier 1er Ordre ECO. Simili recto-verso",
+"sku": "RFM-1-ORD-401-ECO",
+"description": "Taille : 31 x 36 cm",
+"short_description": null,
+"price": 45.0,
+"compare_at_price": null,
+"is_active": true,
+"allow_backorders": true,
+"stock_quantity": 0,
+"low_stock_threshold": 5,
+"category_ids": [
+"ce64bebd-9e2f-4983-b62f-ca3854829e66"
+],
+"images": []
+},
+{
+"name": "Tablier 1er Ordre peau",
+"sku": "RFM-1-ORD-401-PE",
+"description": "Taille : 31 x 36 cm",
+"short_description": null,
+"price": 70.0,
+"compare_at_price": null,
+"is_active": true,
+"allow_backorders": true,
+"stock_quantity": 0,
+"low_stock_threshold": 5,
+"category_ids": [
+"ce64bebd-9e2f-4983-b62f-ca3854829e66"
+],
+"images": []
+},
+{
+"name": "Tablier 1er Ordre Satin arrondi, galon plissé à la main",
+"sku": "RFM-1-ORD-402-ST",
+"description": "Taille : 31 x 37 cm",
+"short_description": null,
+"price": 80.0,
+"compare_at_price": null,
+"is_active": true,
+"allow_backorders": true,
+"stock_quantity": 0,
+"low_stock_threshold": 5,
+"category_ids": [
+"ce64bebd-9e2f-4983-b62f-ca3854829e66"
+],
+"images": []
+},
+{
+"name": "Tablier 1 Ordre Diffusion",
+"sku": "RFM-1-ORD-401-DIFF",
+"description": "Taille : 31 x 36 cm",
+"short_description": null,
+"price": 55.0,
+"compare_at_price": null,
+"is_active": true,
+"allow_backorders": true,
+"stock_quantity": 0,
+"low_stock_threshold": 5,
+"category_ids": [
+"ce64bebd-9e2f-4983-b62f-ca3854829e66"
+],
+"images": []
+},
+{
+"name": "Tablier 1er Orde peau, arrondi; galon plissé à la main",
+"sku": "RFM-1-ORD-402-PE",
+"description": "Taille : 31 x 37 cm",
+"short_description": null,
+"price": 90.0,
+"compare_at_price": null,
+"is_active": true,
+"allow_backorders": true,
+"stock_quantity": 0,
+"low_stock_threshold": 5,
+"category_ids": [
+"ce64bebd-9e2f-4983-b62f-ca3854829e66"
+],
+"images": []
+},
+{
+"name": "Ensemble 1er Ordre ECO simili recto-verso",
+"sku": "RFM-1-ORD-ENS-ECO",
+"description": "Taille : 31 x 36 cm",
+"short_description": null,
+"price": 100.0,
+"compare_at_price": null,
+"is_active": true,
+"allow_backorders": true,
+"stock_quantity": 0,
+"low_stock_threshold": 5,
+"category_ids": [
+"afe72e02-2f5b-4da7-b7e6-da7ffd177ab9"
+],
+"images": []
+},
+{
+"name": "Tablier 1er Ordre Diffusion, arrondi galon plat. Possibilité de bavette blanche",
+"sku": "RFM-1-ORD-BR-DIF",
+"description": "Taille : 31 x 37 cm",
+"short_description": null,
+"price": 55.0,
+"compare_at_price": null,
+"is_active": true,
+"allow_backorders": true,
+"stock_quantity": 0,
+"low_stock_threshold": 5,
+"category_ids": [
+"ce64bebd-9e2f-4983-b62f-ca3854829e66"
+],
+"images": []
+},
+{
+"name": "Tablier 1er Ordre, satin, arrondi galon plissé à la main",
+"sku": "RFM-1-ORD-BR-ST",
+"description": "Taille : 31 x 37 cm",
+"short_description": null,
+"price": 80.0,
+"compare_at_price": null,
+"is_active": true,
+"allow_backorders": true,
+"stock_quantity": 0,
+"low_stock_threshold": 5,
+"category_ids": [
+"ce64bebd-9e2f-4983-b62f-ca3854829e66"
+],
+"images": []
+},
+{
+"name": "Tablier 1er Ordre peau, arrondi, galon plissé à la main",
+"sku": "RFM-1-ORD-BR-PE",
+"description": "Taille : 31 x 37 cm",
+"short_description": null,
+"price": 90.0,
+"compare_at_price": null,
+"is_active": true,
+"allow_backorders": true,
+"stock_quantity": 0,
+"low_stock_threshold": 5,
+"category_ids": [
+"ce64bebd-9e2f-4983-b62f-ca3854829e66"
+],
+"images": []
+},
+{
+"name": "Ensemble 1er Ordre. Tablier diffusion + Cordon réversible",
+"sku": "RFM-1-ORD-ENS-DIFF",
+"description": "Taille : 31 x 37 cm",
+"short_description": null,
+"price": 110.0,
+"compare_at_price": null,
+"is_active": true,
+"allow_backorders": true,
+"stock_quantity": 0,
+"low_stock_threshold": 5,
+"category_ids": [
+"afe72e02-2f5b-4da7-b7e6-da7ffd177ab9"
+],
+"images": []
+},
+{
+"name": "Cordon 1er Ordre V.A.M., rosette blanche sans poignard",
+"sku": "RFM-1-ORD-370-ECO",
+"description": "Cordon 1er Ordre V.A.M., rosette blanche sans poignard",
+"short_description": null,
+"price": 40.0,
+"compare_at_price": null,
+"is_active": true,
+"allow_backorders": true,
+"stock_quantity": 0,
+"low_stock_threshold": 5,
+"category_ids": [
+"f1b11d78-e0ba-4b0e-a00e-b9091f3deda1"
+],
+"images": []
+},
+{
+"name": "Cordon 1er Ordre V.A.M. Diffusion. Poignard brodé",
+"sku": "RFM-1-ORD-370-DIF",
+"description": "Cordon 1er Ordre V.A.M. Diffusion. Poignard brodé",
+"short_description": null,
+"price": 45.0,
+"compare_at_price": null,
+"is_active": true,
+"allow_backorders": true,
+"stock_quantity": 0,
+"low_stock_threshold": 5,
+"category_ids": [
+"f1b11d78-e0ba-4b0e-a00e-b9091f3deda1"
+],
+"images": []
+},
+{
+"name": "Cordon 1er Ordre V.A.M. avec poignard bijou métallique",
+"sku": "RFM-1-ORD-370",
+"description": "Cordon 1er Ordre V.A.M. avec poignard bijou métallique",
+"short_description": null,
+"price": 79.0,
+"compare_at_price": null,
+"is_active": true,
+"allow_backorders": true,
+"stock_quantity": 0,
+"low_stock_threshold": 5,
+"category_ids": [
+"f1b11d78-e0ba-4b0e-a00e-b9091f3deda1"
+],
+"images": []
+},
+{
+"name": "Cordon 1er Ordre V.A.M. brodé, réversible + rosettes verte et rouge épinglées + doublure rouge. Rosette brodé",
+"sku": "RFM-1-ORD-371-DIF",
+"description": "Cordon 1er Ordre V.A.M. brodé, réversible + rosettes verte et rouge épinglées + doublure rouge. Rosette brodé",
+"short_description": null,
+"price": 55.0,
+"compare_at_price": null,
+"is_active": true,
+"allow_backorders": true,
+"stock_quantity": 0,
+"low_stock_threshold": 5,
+"category_ids": [
+"f1b11d78-e0ba-4b0e-a00e-b9091f3deda1"
+],
+"images": []
+},
+{
+"name": "Tablier GLFF 1er Ordre ECO. Simili recto-verso",
+"sku": "RF-GLFF-1-ORD-401-ECO",
+"description": "Taille : 31 x 36 cm\nObédience : Grande Loge Féminine de France",
+"short_description": null,
+"price": 45.0,
+"compare_at_price": null,
+"is_active": true,
+"allow_backorders": true,
+"stock_quantity": 0,
+"low_stock_threshold": 5,
+"category_ids": [
+"ce64bebd-9e2f-4983-b62f-ca3854829e66"
+],
+"images": []
+},
+{
+"name": "Tablier GLFF 1er Ordre peau",
+"sku": "RF-GLFF-1-ORD-401-PE",
+"description": "Taille : 31 x 36 cm\nObédience : Grande Loge Féminine de France",
+"short_description": null,
+"price": 70.0,
+"compare_at_price": null,
+"is_active": true,
+"allow_backorders": true,
+"stock_quantity": 0,
+"low_stock_threshold": 5,
+"category_ids": [
+"ce64bebd-9e2f-4983-b62f-ca3854829e66"
+],
+"images": []
+},
+{
+"name": "Tablier  GLFF 1er Ordre Diffusion",
+"sku": "RF-GLFF-1-ORD-401-DIFF",
+"description": "Taille : 31 x 36 cm\nObédience : Grande Loge Féminine de France",
+"short_description": null,
+"price": 55.0,
+"compare_at_price": null,
+"is_active": true,
+"allow_backorders": true,
+"stock_quantity": 0,
+"low_stock_threshold": 5,
+"category_ids": [
+"ce64bebd-9e2f-4983-b62f-ca3854829e66"
+],
+"images": []
+},
+{
+"name": "Tablier 1er Ordre Diffusion satin arrondi galon plat",
+"sku": "RF-GLFF-1-ORD-402-DIF",
+"description": "Taille : 31 x 37 cm\nObédience : Grande Loge Féminine de France",
+"short_description": null,
+"price": 55.0,
+"compare_at_price": null,
+"is_active": true,
+"allow_backorders": true,
+"stock_quantity": 0,
+"low_stock_threshold": 5,
+"category_ids": [
+"ce64bebd-9e2f-4983-b62f-ca3854829e66"
+],
+"images": []
+},
+{
+"name": "Tablier 1er Ordre Satin arrondi, galon plissé à la main",
+"sku": "RF-GLFF-1-ORD-402-ST",
+"description": "Taille : 31 x 37 cm\nObédience : Grande Loge Féminine de France",
+"short_description": null,
+"price": 80.0,
+"compare_at_price": null,
+"is_active": true,
+"allow_backorders": true,
+"stock_quantity": 0,
+"low_stock_threshold": 5,
+"category_ids": [
+"ce64bebd-9e2f-4983-b62f-ca3854829e66"
+],
+"images": []
+},
+{
+"name": "Ensemble GLFF 1er Ordre ECO simili recto-verso",
+"sku": "RF-GLFF-1-ORD-ENS-ECO",
+"description": "Taille : 31 x 36 cm\nObédience : Grande Loge Féminine de France",
+"short_description": null,
+"price": 100.0,
+"compare_at_price": null,
+"is_active": true,
+"allow_backorders": true,
+"stock_quantity": 0,
+"low_stock_threshold": 5,
+"category_ids": [
+"afe72e02-2f5b-4da7-b7e6-da7ffd177ab9"
+],
+"images": []
+},
+{
+"name": "Cordon GLFF 1er Ordre V.A.M., rosette blanche sans poignard",
+"sku": "RF-GLFF-1-ORD-370-ECO",
+"description": "Obédience : Grande Loge Féminine de France",
+"short_description": null,
+"price": 40.0,
+"compare_at_price": null,
+"is_active": true,
+"allow_backorders": true,
+"stock_quantity": 0,
+"low_stock_threshold": 5,
+"category_ids": [
+"f1b11d78-e0ba-4b0e-a00e-b9091f3deda1"
+],
+"images": []
+},
+{
+"name": "Cordon GLFF 1er Ordre V.A.M. Diffusion. Poignard brodé",
+"sku": "RF-GLFF-1-ORD-370-DIF",
+"description": "Obédience : Grande Loge Féminine de France",
+"short_description": null,
+"price": 45.0,
+"compare_at_price": null,
+"is_active": true,
+"allow_backorders": true,
+"stock_quantity": 0,
+"low_stock_threshold": 5,
+"category_ids": [
+"f1b11d78-e0ba-4b0e-a00e-b9091f3deda1"
+],
+"images": []
+},
+{
+"name": "Cordon 1er Ordre V.A.M. avec poignard bijou métallique",
+"sku": "RF-GLFF-1-ORD-370",
+"description": "Obédience : Grande Loge Féminine de France",
+"short_description": null,
+"price": 79.0,
+"compare_at_price": null,
+"is_active": true,
+"allow_backorders": true,
+"stock_quantity": 0,
+"low_stock_threshold": 5,
+"category_ids": [
+"f1b11d78-e0ba-4b0e-a00e-b9091f3deda1"
+],
+"images": []
+},
+{
+"name": "Ensemble GLFF 1er Ordre. Tablier diffusion + Cordon réversible",
+"sku": "RF-GLFF-1-ORD-ENS-DIFF",
+"description": "Obédience : Grande Loge Féminine de France",
+"short_description": null,
+"price": 110.0,
+"compare_at_price": null,
+"is_active": true,
+"allow_backorders": true,
+"stock_quantity": 0,
+"low_stock_threshold": 5,
+"category_ids": [
+"afe72e02-2f5b-4da7-b7e6-da7ffd177ab9"
+],
+"images": []
+},
+{
+"name": "Cordon1er Ordre V.A.M. brodé, réversible + rosettes verte et rouge épinglées + doublure rouge. Rosette brodée",
+"sku": "RF-GLFF-1-ORD-371-DIF",
+"description": "Obédience : Grande Loge Féminine de France",
+"short_description": null,
+"price": 55.0,
+"compare_at_price": null,
+"is_active": true,
+"allow_backorders": true,
+"stock_quantity": 0,
+"low_stock_threshold": 5,
+"category_ids": [
+"f1b11d78-e0ba-4b0e-a00e-b9091f3deda1"
+],
+"images": []
+},
+{
+"name": "Porte-épée, noir",
+"sku": "RFM-PR-EP",
+"description": "Porte-épée, noir",
+"short_description": null,
+"price": 20.0,
+"compare_at_price": null,
+"is_active": true,
+"allow_backorders": true,
+"stock_quantity": 0,
+"low_stock_threshold": 5,
+"category_ids": [
+"afe72e02-2f5b-4da7-b7e6-da7ffd177ab9"
+],
+"images": []
+},
+{
+"name": "Bijou de 1er Ordre Rite Français et 9° REAA",
+"sku": "BIJ-1-ORD-RFM-9-REAA",
+"description": "Bijou de 1er Ordre Rite Français et 9° REAA",
+"short_description": null,
+"price": 25.0,
+"compare_at_price": null,
+"is_active": true,
+"allow_backorders": true,
+"stock_quantity": 0,
+"low_stock_threshold": 5,
+"category_ids": [
+"714bf1dd-75b2-48a3-8cba-09956c10796a"
+],
+"images": []
+},
+{
+"name": "Tablier 2eme Ordre peau",
+"sku": "RFM-2-ORD-403-PE",
+"description": "Taille : 32 x 36 cm",
+"short_description": null,
+"price": 70.0,
+"compare_at_price": null,
+"is_active": true,
+"allow_backorders": true,
+"stock_quantity": 0,
+"low_stock_threshold": 5,
+"category_ids": [
+"ce64bebd-9e2f-4983-b62f-ca3854829e66"
+],
+"images": []
+},
+{
+"name": "Tablier 2° Ordre ECO simili recto-verso",
+"sku": "RFM-2-ORD-403-ECO",
+"description": "Taille : 32 x 36 cm",
+"short_description": null,
+"price": 45.0,
+"compare_at_price": null,
+"is_active": true,
+"allow_backorders": true,
+"stock_quantity": 0,
+"low_stock_threshold": 5,
+"category_ids": [
+"ce64bebd-9e2f-4983-b62f-ca3854829e66"
+],
+"images": []
+},
+{
+"name": "Tablier satin 2ème Ordre arrondi galon plissé à la main",
+"sku": "RFM-2-ORD-404-ST",
+"description": "Taille : 31 x 37 cm",
+"short_description": null,
+"price": 80.0,
+"compare_at_price": null,
+"is_active": true,
+"allow_backorders": true,
+"stock_quantity": 0,
+"low_stock_threshold": 5,
+"category_ids": [
+"ce64bebd-9e2f-4983-b62f-ca3854829e66"
+],
+"images": []
+},
+{
+"name": "Tablier 2eme Ordre peau, arrondi, galon plissé à la main",
+"sku": "RFM-2-ORD-404-PE",
+"description": "Taille : 31 x 37 cm",
+"short_description": null,
+"price": 92.0,
+"compare_at_price": null,
+"is_active": true,
+"allow_backorders": true,
+"stock_quantity": 0,
+"low_stock_threshold": 5,
+"category_ids": [
+"ce64bebd-9e2f-4983-b62f-ca3854829e66"
+],
+"images": []
+},
+{
+"name": "Tablier 2eme Ordre Diffusion, arrondi, galon plat",
+"sku": "RFM-2-ORD-404-DIFF",
+"description": "Taille : 31 x 37 cm",
+"short_description": null,
+"price": 55.0,
+"compare_at_price": null,
+"is_active": true,
+"allow_backorders": true,
+"stock_quantity": 0,
+"low_stock_threshold": 5,
+"category_ids": [
+"ce64bebd-9e2f-4983-b62f-ca3854829e66"
+],
+"images": []
+},
+{
+"name": "Petit collier doublé avec mousqueton, 50mm de largeur",
+"sku": "COL-2-ORD-5",
+"description": "Petit collier doublé avec mousqueton, 50mm de largeur",
+"short_description": null,
+"price": 25.0,
+"compare_at_price": null,
+"is_active": true,
+"allow_backorders": true,
+"stock_quantity": 0,
+"low_stock_threshold": 5,
+"category_ids": [
+"714bf1dd-75b2-48a3-8cba-09956c10796a"
+],
+"images": []
+},
+{
+"name": "Petit collier non doublé avec mousqueton, 30mm de largeur",
+"sku": "COL-2-ORD-3",
+"description": "Petit collier non doublé avec mousqueton, 30mm de largeur",
+"short_description": null,
+"price": 10.0,
+"compare_at_price": null,
+"is_active": true,
+"allow_backorders": true,
+"stock_quantity": 0,
+"low_stock_threshold": 5,
+"category_ids": [
+"714bf1dd-75b2-48a3-8cba-09956c10796a"
+],
+"images": []
+},
+{
+"name": "Tablier satin 2ème Ordre GLTSO, galon plat",
+"sku": "RFM-2-ORD-GLTSO-DIF",
+"description": "Taille : 31 x 37 cm\nObédience : Grande Loge Traditionnelle et Symbolique Opéra",
+"short_description": null,
+"price": 55.0,
+"compare_at_price": null,
+"is_active": true,
+"allow_backorders": true,
+"stock_quantity": 0,
+"low_stock_threshold": 5,
+"category_ids": [
+"ce64bebd-9e2f-4983-b62f-ca3854829e66"
+],
+"images": []
+},
+{
+"name": "Tablier satin 2ème Ordre GLTSO. Galon plissé à la main",
+"sku": "RFM-2-ORD-GLTSO-ST",
+"description": "Taille : 31 x 37 cm\nObédience : Grande Loge Traditionnelle et Symbolique Opéra",
+"short_description": null,
+"price": 80.0,
+"compare_at_price": null,
+"is_active": true,
+"allow_backorders": true,
+"stock_quantity": 0,
+"low_stock_threshold": 5,
+"category_ids": [
+"ce64bebd-9e2f-4983-b62f-ca3854829e66"
+],
+"images": []
+},
+{
+"name": "Tablier peau 2ème Ordre GLTSO. Galon plissé à la main",
+"sku": "RFM-2-ORD-GLTSO-PE",
+"description": "Taille : 31 x 37 cm\nObédience : Grande Loge Traditionnelle et Symbolique Opéra",
+"short_description": null,
+"price": 91.0,
+"compare_at_price": null,
+"is_active": true,
+"allow_backorders": true,
+"stock_quantity": 0,
+"low_stock_threshold": 5,
+"category_ids": [
+"ce64bebd-9e2f-4983-b62f-ca3854829e66"
+],
+"images": []
+},
+{
+"name": "Manchon pour Maillet",
+"sku": "RFM-2-ORD-MANCH",
+"description": "Manchon pour Maillet",
+"short_description": null,
+"price": 20.0,
+"compare_at_price": null,
+"is_active": true,
+"allow_backorders": true,
+"stock_quantity": 0,
+"low_stock_threshold": 5,
+"category_ids": [
+"afe72e02-2f5b-4da7-b7e6-da7ffd177ab9"
+],
+"images": []
+},
+{
+"name": "Cordon 2eme Ordre  rosette brodée",
+"sku": "RFM-2-ORD-372",
+"description": "Cordon 2eme Ordre  rosette brodée",
+"short_description": null,
+"price": 42.0,
+"compare_at_price": null,
+"is_active": true,
+"allow_backorders": true,
+"stock_quantity": 0,
+"low_stock_threshold": 5,
+"category_ids": [
+"f1b11d78-e0ba-4b0e-a00e-b9091f3deda1"
+],
+"images": []
+},
+{
+"name": "Cordon nu sans rien",
+"sku": "RFM-2-ORD-372-ECO",
+"description": "Cordon nu sans rien",
+"short_description": null,
+"price": 37.0,
+"compare_at_price": null,
+"is_active": true,
+"allow_backorders": true,
+"stock_quantity": 0,
+"low_stock_threshold": 5,
+"category_ids": [
+"f1b11d78-e0ba-4b0e-a00e-b9091f3deda1"
+],
+"images": []
+},
+{
+"name": "Chlamyde echancrée, galon rouge avec cordelière",
+"sku": "RFM-2-ORD-CHLA",
+"description": "Chlamyde echancrée, galon rouge avec cordelière",
+"short_description": null,
+"price": 65.0,
+"compare_at_price": null,
+"is_active": true,
+"allow_backorders": true,
+"stock_quantity": 0,
+"low_stock_threshold": 5,
+"category_ids": [
+"afe72e02-2f5b-4da7-b7e6-da7ffd177ab9"
+],
+"images": []
+},
+{
+"name": "Truelle Non disponible",
+"sku": "RFM-2-ORD-TRUELLE",
+"description": "Truelle Non disponible",
+"short_description": null,
+"price": 35.0,
+"compare_at_price": null,
+"is_active": true,
+"allow_backorders": true,
+"stock_quantity": 0,
+"low_stock_threshold": 5,
+"category_ids": [
+"afe72e02-2f5b-4da7-b7e6-da7ffd177ab9"
+],
+"images": []
+},
+{
+"name": "Jauge",
+"sku": "RFM-2-ORD-JAUGE",
+"description": "Jauge",
+"short_description": null,
+"price": 20.0,
+"compare_at_price": null,
+"is_active": true,
+"allow_backorders": true,
+"stock_quantity": 0,
+"low_stock_threshold": 5,
+"category_ids": [
+"afe72e02-2f5b-4da7-b7e6-da7ffd177ab9"
+],
+"images": []
+},
+{
+"name": "Bijou  2ème Ordre",
+"sku": "RFM-BIJ-14",
+"description": "Bijou  2ème Ordre",
+"short_description": null,
+"price": 29.0,
+"compare_at_price": null,
+"is_active": true,
+"allow_backorders": true,
+"stock_quantity": 0,
+"low_stock_threshold": 5,
+"category_ids": [
+"714bf1dd-75b2-48a3-8cba-09956c10796a"
+],
+"images": []
+},
+{
+"name": "Tablier 3eme Ordre ECO,Epées, Simili recto-verso",
+"sku": "RFM-3-ORD-407-ECO",
+"description": "Taille : 31 x 36 cm",
+"short_description": null,
+"price": 45.0,
+"compare_at_price": null,
+"is_active": true,
+"allow_backorders": true,
+"stock_quantity": 0,
+"low_stock_threshold": 5,
+"category_ids": [
+"ce64bebd-9e2f-4983-b62f-ca3854829e66"
+],
+"images": []
+},
+{
+"name": "Tablier 3ème Ordre,Epées, satin galon plissé à la main",
+"sku": "RFM-3-ORD-405-ST",
+"description": "Taille : 31 x 37 cm",
+"short_description": null,
+"price": 80.0,
+"compare_at_price": null,
+"is_active": true,
+"allow_backorders": true,
+"stock_quantity": 0,
+"low_stock_threshold": 5,
+"category_ids": [
+"ce64bebd-9e2f-4983-b62f-ca3854829e66"
+],
+"images": []
+},
+{
+"name": "Tablier satin 3eme Ordre Diffusion galon plat\n\n 3eme Ordre, Epées, diffusion galon plat",
+"sku": "RFM-3-ORD-405-DIFF",
+"description": "Taille : 31 x 37 cm",
+"short_description": null,
+"price": 55.0,
+"compare_at_price": null,
+"is_active": true,
+"allow_backorders": true,
+"stock_quantity": 0,
+"low_stock_threshold": 5,
+"category_ids": [
+"ce64bebd-9e2f-4983-b62f-ca3854829e66"
+],
+"images": []
+},
+{
+"name": "Tablier 3ème Ordre satin galon plissé à la main",
+"sku": "RFM-3-ORD-406-ST",
+"description": "Taille : 31 x 37 cm",
+"short_description": null,
+"price": 88.0,
+"compare_at_price": null,
+"is_active": true,
+"allow_backorders": true,
+"stock_quantity": 0,
+"low_stock_threshold": 5,
+"category_ids": [
+"ce64bebd-9e2f-4983-b62f-ca3854829e66"
+],
+"images": []
+},
+{
+"name": "Tablier 3ème Ordre peau galon plissé à la main",
+"sku": "RFM-3-ORD-406-PE",
+"description": "Taille : 31 x 37 cm",
+"short_description": null,
+"price": 98.0,
+"compare_at_price": null,
+"is_active": true,
+"allow_backorders": true,
+"stock_quantity": 0,
+"low_stock_threshold": 5,
+"category_ids": [
+"ce64bebd-9e2f-4983-b62f-ca3854829e66"
+],
+"images": []
+},
+{
+"name": "Écharpe ou ceinture 3ème Ordre franges",
+"sku": "RFM-3-ORD-376",
+"description": "Écharpe ou ceinture 3ème Ordre franges",
+"short_description": null,
+"price": 75.0,
+"compare_at_price": null,
+"is_active": true,
+"allow_backorders": true,
+"stock_quantity": 0,
+"low_stock_threshold": 5,
+"category_ids": [
+"afe72e02-2f5b-4da7-b7e6-da7ffd177ab9"
+],
+"images": []
+},
+{
+"name": "Tablier Diffusion 3ème Ordre satin, rectangulaire, Pont",
+"sku": "RFM-3-ORD-408-DIFF",
+"description": "Taille : 31 x 36 cm",
+"short_description": null,
+"price": 65.0,
+"compare_at_price": null,
+"is_active": true,
+"allow_backorders": true,
+"stock_quantity": 0,
+"low_stock_threshold": 5,
+"category_ids": [
+"ce64bebd-9e2f-4983-b62f-ca3854829e66"
+],
+"images": []
+},
+{
+"name": "Tablier 3ème Ordre peau, rectangulaire, Pont",
+"sku": "RFM-3-ORD-408-PE",
+"description": "Taille : 31 x 36 cm",
+"short_description": null,
+"price": 92.0,
+"compare_at_price": null,
+"is_active": true,
+"allow_backorders": true,
+"stock_quantity": 0,
+"low_stock_threshold": 5,
+"category_ids": [
+"ce64bebd-9e2f-4983-b62f-ca3854829e66"
+],
+"images": []
+},
+{
+"name": "Sautoir 4ème Ordre rosette noire devant et croix et rosette rouge derrière",
+"sku": "RFM-4-ORD-377",
+"description": "Obédience : Grande Loge Nationale Française",
+"short_description": null,
+"price": 39.0,
+"compare_at_price": null,
+"is_active": true,
+"allow_backorders": true,
+"stock_quantity": 0,
+"low_stock_threshold": 5,
+"category_ids": [
+"dd525a45-680b-467f-8d4c-bf09373396b4"
+],
+"images": []
+},
+{
+"name": "Chlamyde 4ème ordre",
+"sku": "RFM-4-CHLA-450",
+"description": "Obédience : Grande Loge Nationale Française",
+"short_description": null,
+"price": 72.0,
+"compare_at_price": null,
+"is_active": true,
+"allow_backorders": true,
+"stock_quantity": 0,
+"low_stock_threshold": 5,
+"category_ids": [
+"afe72e02-2f5b-4da7-b7e6-da7ffd177ab9"
+],
+"images": []
+}
+]
