@@ -153,7 +153,11 @@ export default async function handler(req, res) {
       const src = req.body || {};
       const row = {};
       for (const k of PAGE_VIEW_FIELDS) {
-        if (src[k] != null && columns.has(k)) row[k] = String(src[k]).replace(/([?&](?:token|email)=)[^&#]*/gi, '$1***').slice(0, 500);
+        if (src[k] != null && columns.has(k)) {
+          // Addresses are stored without query string or fragment (they may carry reset tokens or emails)
+          const v = String(src[k]);
+          row[k] = (k === 'url' || k === 'referrer' ? v.split(/[?#]/)[0] : v).slice(0, 500);
+        }
       }
       const decode = (v) => { try { return v ? decodeURIComponent(String(v)) : null; } catch { return null; } };
       if (columns.has('country')) row.country = req.headers['x-vercel-ip-country'] || null;
