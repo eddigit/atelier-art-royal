@@ -56,12 +56,7 @@ export default function Login() {
       toast.success('Connexion réussie !');
       navigate(returnUrl, { replace: true });
     } catch (error) {
-      if (error.code === 'PASSWORD_NOT_SET') {
-        toast.info(error.message, { duration: 10000 });
-        navigate(`/ForgotPassword?email=${encodeURIComponent(loginData.email)}`);
-        return;
-      }
-      toast.error(error.message || 'Email ou mot de passe incorrect');
+      toast.error(error.message || 'Email ou mot de passe incorrect', { duration: 10000 });
     } finally {
       setIsLoading(false);
     }
@@ -171,8 +166,9 @@ export default function Login() {
                     )}
                   </Button>
                   <div className="text-center mt-2">
-                    <Link to="/ForgotPassword" className="text-sm text-muted-foreground hover:text-primary transition-colors">
-                      Mot de passe oublié ?
+                    <p className="text-sm text-muted-foreground">Mot de passe oublié, ou client de l'ancien site ?</p>
+                    <Link to="/ForgotPassword" state={{ email: loginData.email }} className="text-sm font-medium underline hover:text-primary transition-colors">
+                      Créer ou réinitialiser mon mot de passe
                     </Link>
                   </div>
                 </form>

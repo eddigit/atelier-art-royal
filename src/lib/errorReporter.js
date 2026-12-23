@@ -16,7 +16,7 @@ function report(message, stack) {
     fetch('/api/functions/reportClientError', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ message: key, stack: String(stack || '').slice(0, 2000), page_url: window.location.href }),
+      body: JSON.stringify({ message: key, stack: String(stack || '').slice(0, 2000), page_url: window.location.origin + window.location.pathname }),
       keepalive: true,
     }).catch(() => {});
   } catch {

@@ -182,7 +182,7 @@ export const base44 = {
       });
       if (!response.ok) {
         const error = await response.json().catch(() => ({ message: 'Login failed' }));
-        throw Object.assign(new Error(error.error || error.message || 'Login failed'), { code: error.code });
+        throw new Error(error.error || error.message || 'Login failed');
       }
       const data = await response.json();
       localStorage.setItem('auth_token', data.token);
