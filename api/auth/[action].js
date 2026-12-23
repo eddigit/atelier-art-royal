@@ -12,6 +12,9 @@ function cors(res) {
   res.setHeader('Access-Control-Allow-Headers', 'Content-Type,Authorization');
 }
 
+const LOGIN_REFUSED = 'Email ou mot de passe incorrect. Client de l\'ancien site ? Cliquez sur « Créer ou réinitialiser mon mot de passe ».';
+const DUMMY_HASH = bcrypt.hashSync('no-such-account', 10);
+
 async function handleLogin(req, res) {
   if (req.method !== 'POST') return res.status(405).json({ error: 'Method not allowed' });
 
@@ -19,18 +22,11 @@ async function handleLogin(req, res) {
   if (!email || !password) return res.status(400).json({ error: 'Email and password are required' });
 
   const result = await query('SELECT * FROM users WHERE email = $1', [email.toLowerCase()]);
-  if (result.rows.length === 0) return res.status(401).json({ error: 'Email ou mot de passe incorrect' });
-
+  // Same answer and same work for unknown email, account without password (imported from the
+  // previous site) and wrong password: never reveal who has an account.
   const user = result.rows[0];
-  // Accounts imported from the previous site have no password yet
-  if (!user.password_hash) {
-    return res.status(403).json({
-      code: 'PASSWORD_NOT_SET',
-      error: "Votre compte a été repris de l'ancien site : créez votre mot de passe pour vous connecter.",
-    });
-  }
-  const valid = await bcrypt.compare(password, user.password_hash);
-  if (!valid) return res.status(401).json({ error: 'Email ou mot de passe incorrect' });
+  const valid = await bcrypt.compare(String(password), user?.password_hash || DUMMY_HASH);
+  if (!user?.password_hash || !valid) return res.status(401).json({ error: LOGIN_REFUSED });
 
   const token = signToken(user);
   return res.status(200).json({
