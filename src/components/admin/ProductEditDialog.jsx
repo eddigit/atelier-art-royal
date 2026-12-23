@@ -20,11 +20,11 @@ export default function ProductEditDialog({ product, open, onClose, onSaved }) {
     setUploading(true);
     try {
       const { file_url } = await base44.integrations.Core.UploadFile({ file });
-      const newImages = [...(formData.images || []), file_url];
-      setFormData({ ...formData, images: newImages });
-      toast.success('Image ajoutée');
+      setFormData((prev) => ({ ...prev, images: [...(prev.images || []).filter(Boolean), file_url] }));
+      toast.success('Image ajoutée : pensez à enregistrer le produit');
     } catch (error) {
-      toast.error('Erreur lors de l\'upload');
+      toast.error(error.message || 'Erreur lors de l\'envoi de l\'image');
+      e.target.value = '';
     } finally {
       setUploading(false);
     }

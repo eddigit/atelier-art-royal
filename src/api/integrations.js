@@ -1,3 +1,5 @@
+import { uploadImage } from '@/lib/uploadImage';
+
 const API_URL = import.meta.env.VITE_API_URL || '';
 
 function getAuthHeaders() {
@@ -5,17 +7,7 @@ function getAuthHeaders() {
   return token ? { 'Authorization': `Bearer ${token}` } : {};
 }
 
-export const UploadFile = async ({ file }) => {
-  const formData = new FormData();
-  formData.append('file', file);
-  const response = await fetch(`${API_URL}/api/integrations/upload-file`, {
-    method: 'POST',
-    headers: { ...getAuthHeaders() },
-    body: formData
-  });
-  if (!response.ok) throw new Error('Upload failed');
-  return await response.json(); // { file_url: '...' }
-};
+export const UploadFile = uploadImage;
 
 export const SendEmail = async (params) => {
   console.warn('SendEmail: not configured yet', params);

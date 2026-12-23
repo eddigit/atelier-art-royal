@@ -19,11 +19,18 @@ async function handleLogin(req, res) {
   if (!email || !password) return res.status(400).json({ error: 'Email and password are required' });
 
   const result = await query('SELECT * FROM users WHERE email = $1', [email.toLowerCase()]);
-  if (result.rows.length === 0) return res.status(401).json({ error: 'Invalid email or password' });
+  if (result.rows.length === 0) return res.status(401).json({ error: 'Email ou mot de passe incorrect' });
 
   const user = result.rows[0];
+  // Accounts imported from the previous site have no password yet
+  if (!user.password_hash) {
+    return res.status(403).json({
+      code: 'PASSWORD_NOT_SET',
+      error: "Votre compte a été repris de l'ancien site : créez votre mot de passe pour vous connecter.",
+    });
+  }
   const valid = await bcrypt.compare(password, user.password_hash);
-  if (!valid) return res.status(401).json({ error: 'Invalid email or password' });
+  if (!valid) return res.status(401).json({ error: 'Email ou mot de passe incorrect' });
 
   const token = signToken(user);
   return res.status(200).json({
@@ -39,7 +46,7 @@ async function handleRegister(req, res) {
   if (!email || !password) return res.status(400).json({ error: 'Email and password are required' });
 
   const existing = await query('SELECT id FROM users WHERE email = $1', [email.toLowerCase()]);
-  if (existing.rows.length > 0) return res.status(409).json({ error: 'An account with this email already exists' });
+  if (existing.rows.length > 0) return res.status(409).json({ error: 'Un compte existe déjà avec cet email. Connectez-vous, ou utilisez « Mot de passe oublié ».' });
 
   const password_hash = await bcrypt.hash(password, 10);
   const result = await query(

@@ -56,6 +56,11 @@ export default function Login() {
       toast.success('Connexion réussie !');
       navigate(returnUrl, { replace: true });
     } catch (error) {
+      if (error.code === 'PASSWORD_NOT_SET') {
+        toast.info(error.message, { duration: 10000 });
+        navigate(`/ForgotPassword?email=${encodeURIComponent(loginData.email)}`);
+        return;
+      }
       toast.error(error.message || 'Email ou mot de passe incorrect');
     } finally {
       setIsLoading(false);
