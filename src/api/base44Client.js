@@ -1,3 +1,4 @@
+import { uploadImage } from '@/lib/uploadImage';
 // Frontend adapter that replaces @base44/sdk
 // Production calls are proxied to same-origin Vercel API routes.
 
@@ -181,7 +182,7 @@ export const base44 = {
       });
       if (!response.ok) {
         const error = await response.json().catch(() => ({ message: 'Login failed' }));
-        throw new Error(error.error || error.message || 'Login failed');
+        throw Object.assign(new Error(error.error || error.message || 'Login failed'), { code: error.code });
       }
       const data = await response.json();
       localStorage.setItem('auth_token', data.token);
@@ -226,17 +227,7 @@ export const base44 = {
   // Integrations (Core services)
   integrations: {
     Core: {
-      async UploadFile({ file }) {
-        const formData = new FormData();
-        formData.append('file', file);
-        const response = await fetch(`${API_URL}/api/integrations/upload-file`, {
-          method: 'POST',
-          headers: { ...getAuthHeaders() },
-          body: formData
-        });
-        if (!response.ok) throw new Error('Upload failed');
-        return await response.json();
-      },
+      UploadFile: uploadImage,
       async SendEmail(params) {
         console.warn('SendEmail: not configured yet', params);
         return { success: true };

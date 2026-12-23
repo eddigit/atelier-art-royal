@@ -50,6 +50,10 @@ function sanitizeBody(body, columns) {
   for (const [col, val] of Object.entries(body || {})) {
     if (PROTECTED_COLUMNS.has(col)) continue;
     if (!isSafeColumn(col, columns)) continue; // unknown column → ignored instead of SQL error
+    if (col === 'images' && Array.isArray(val)) {
+      clean[col] = columns.json?.has(col) ? JSON.stringify(val.filter(Boolean)) : val.filter(Boolean);
+      continue;
+    }
     clean[col] = columns.json?.has(col) && val !== null && typeof val === 'object' ? JSON.stringify(val) : val;
   }
   return clean;
