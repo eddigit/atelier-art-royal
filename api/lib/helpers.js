@@ -111,6 +111,7 @@ function mapFromDb(row) {
   if (!row) return row;
   const mapped = {};
   for (const [key, value] of Object.entries(row)) {
+    if (key === 'password_hash') continue; // never leaves the server
     const field = COLUMN_TO_FIELD[key] || key;
     mapped[field] = value;
   }

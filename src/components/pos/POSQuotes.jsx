@@ -7,6 +7,7 @@ import { Input } from '@/components/ui/input';
 import { Badge } from '@/components/ui/badge';
 import { FileText, Download, Eye, CheckCircle2, XCircle, Clock, Send, Loader2 } from 'lucide-react';
 import { toast } from 'sonner';
+import { downloadOrderPdf, orderPdfBase64 } from '@/utils/generatePdf';
 import {
   Select,
   SelectContent,
@@ -34,21 +35,26 @@ export default function POSQuotes() {
     initialData: []
   });
 
-  const generatePdfMutation = useMutation({
-    mutationFn: async (quoteId) => {
-      const quote = quotes.find(q => q.id === quoteId);
-      const response = await base44.functions.invoke('generateQuotePdf', { quoteId: quote.id });
-      return response.data;
+  const quoteCustomer = (quote) => ({ full_name: quote.customer_name, email: quote.customer_email });
+
+  const downloadQuote = (quote) => {
+    try {
+      downloadOrderPdf(quote, quoteCustomer(quote), 'devis');
+    } catch (error) {
+      toast.error('Erreur : ' + error.message);
+    }
+  };
+
+  const sendQuoteMutation = useMutation({
+    mutationFn: async (quote) => {
+      const pdf = orderPdfBase64(quote, quoteCustomer(quote), 'devis');
+      return (await base44.functions.invoke('sendDocument', { type: 'quote', id: quote.id, pdf })).data;
     },
     onSuccess: (data) => {
-      if (data.pdfUrl) {
-        window.open(data.pdfUrl, '_blank');
-        toast.success('PDF du devis généré');
-      }
+      queryClient.invalidateQueries(['pos-quotes']);
+      toast.success(`Devis envoyé à ${data.to}`);
     },
-    onError: (error) => {
-      toast.error(error.message);
-    }
+    onError: (error) => toast.error(error.message)
   });
 
   const updateStatusMutation = useMutation({
@@ -57,7 +63,8 @@ export default function POSQuotes() {
     onSuccess: () => {
       queryClient.invalidateQueries(['pos-quotes']);
       toast.success('Statut mis à jour');
-    }
+    },
+    onError: (error) => toast.error('Erreur : ' + error.message)
   });
 
   const convertToOrderMutation = useMutation({
@@ -66,18 +73,19 @@ export default function POSQuotes() {
       
       const orderData = {
         customer_id: quote.customer_id,
-        order_number: `CMD-${Date.now()}`,
+        // Unique per quote: a quote can never be converted twice
+        order_number: `CMD-${quote.quote_number || quote.id}`,
         status: 'pending',
         payment_status: 'pending',
         payment_method: 'phone_validation',
         sales_channel: 'direct',
         items: quote.items,
-        subtotal: quote.subtotal,
+        subtotal: quote.total - (quote.shipping_cost || 0), // orders store VAT-inclusive subtotals
         shipping_cost: quote.shipping_cost || 0,
         total: quote.total,
         shipping_address: quote.shipping_address,
         billing_address: quote.billing_address,
-        notes: `Converti depuis le devis ${quote.quote_number}`
+        notes: `Converti depuis le devis ${quote.quote_number || quote.id}`
       };
 
       const order = await base44.entities.Order.create(orderData);
@@ -90,8 +98,12 @@ export default function POSQuotes() {
     },
     onSuccess: () => {
       queryClient.invalidateQueries(['pos-quotes']);
+      queryClient.invalidateQueries({ queryKey: ['pos-orders'] });
       toast.success('Devis converti en commande');
-    }
+    },
+    onError: (error) => toast.error(/duplicate|unique/i.test(error.message)
+      ? 'Ce devis a déjà été converti en commande'
+      : 'Erreur : ' + error.message)
   });
 
   const statusConfig = {
@@ -233,25 +245,43 @@ export default function POSQuotes() {
                     <Button
                       variant="outline"
                       size="lg"
-                      onClick={() => generatePdfMutation.mutate(quote.id)}
-                      disabled={generatePdfMutation.isPending}
+                      onClick={() => downloadQuote(quote)}
                     >
-                      {generatePdfMutation.isPending ? (
-                        <Loader2 className="w-5 h-5 mr-2 animate-spin" />
-                      ) : (
-                        <Download className="w-5 h-5 mr-2" />
-                      )}
+                      <Download className="w-5 h-5 mr-2" />
                       PDF
                     </Button>
 
-                    {quote.status === 'draft' && (
-                      <Button
-                        size="lg"
-                        onClick={() => updateStatusMutation.mutate({ quoteId: quote.id, status: 'sent' })}
-                      >
-                        <Send className="w-5 h-5 mr-2" />
-                        Envoyer
-                      </Button>
+                    {['draft', 'sent'].includes(quote.status) && (
+                      <>
+                        <Button
+                          size="lg"
+                          disabled={sendQuoteMutation.isPending}
+                          onClick={() => {
+                            if (window.confirm(`Envoyer ce devis par email à ${quote.customer_email} ?`)) sendQuoteMutation.mutate(quote);
+                          }}
+                        >
+                          <Send className="w-5 h-5 mr-2" />
+                          {quote.status === 'sent' ? 'Renvoyer' : 'Envoyer'}
+                        </Button>
+                        <Button
+                          variant="outline"
+                          size="lg"
+                          disabled={updateStatusMutation.isPending}
+                          onClick={() => updateStatusMutation.mutate({ quoteId: quote.id, status: 'accepted' })}
+                        >
+                          <CheckCircle2 className="w-5 h-5 mr-2" />
+                          Accepté
+                        </Button>
+                        <Button
+                          variant="outline"
+                          size="lg"
+                          disabled={updateStatusMutation.isPending}
+                          onClick={() => updateStatusMutation.mutate({ quoteId: quote.id, status: 'rejected' })}
+                        >
+                          <XCircle className="w-5 h-5 mr-2" />
+                          Refusé
+                        </Button>
+                      </>
                     )}
 
                     {quote.status === 'accepted' && (
@@ -343,7 +373,7 @@ export default function POSQuotes() {
                     </tbody>
                     <tfoot className="bg-muted font-semibold">
                       <tr>
-                        <td colSpan="3" className="text-right p-3">Sous-total</td>
+                        <td colSpan="3" className="text-right p-3">Total HT</td>
                         <td className="text-right p-3">{selectedQuote.subtotal?.toFixed(2)} €</td>
                       </tr>
                       {selectedQuote.shipping_cost > 0 && (

@@ -31,9 +31,10 @@ export function generateOrderPdf(order, customer, docType = 'auto') {
   }
 
   const isPaid = docType === 'facture';
-  const docTitle = isPaid ? 'FACTURE' : 'BON DE COMMANDE';
+  const isQuote = docType === 'devis';
+  const docTitle = isQuote ? 'DEVIS' : isPaid ? 'FACTURE' : 'BON DE COMMANDE';
   const docPrefix = isPaid ? 'FA' : 'BC';
-  const docNumber = `${docPrefix}-${order.order_number || order.id}`;
+  const docNumber = isQuote ? (order.quote_number || order.id) : `${docPrefix}-${order.order_number || order.id}`;
 
   const doc = new jsPDF();
   const pw = 210; // page width
@@ -118,7 +119,7 @@ export function generateOrderPdf(order, customer, docType = 'auto') {
   doc.setFontSize(7);
   doc.setTextColor(...medGray);
   doc.setFont('helvetica', 'bold');
-  doc.text(sanitize(isPaid ? 'FACTURE A :' : 'COMMANDE PAR :'), pw / 2 + 10, y + 1);
+  doc.text(sanitize(isQuote ? 'DEVIS POUR :' : isPaid ? 'FACTURE A :' : 'COMMANDE PAR :'), pw / 2 + 10, y + 1);
 
   // Client name
   const custName = customer?.full_name || order.shipping_address?.name || 'Client';
@@ -157,6 +158,7 @@ export function generateOrderPdf(order, customer, docType = 'auto') {
       check: 'Cheque',
       cash: 'Especes',
       sumup: 'SumUp',
+      phone_validation: 'A convenir par telephone',
     };
     doc.text(sanitize(`Mode de paiement : ${methods[order.payment_method] || order.payment_method}`), ml, y + 8);
   }
@@ -273,7 +275,8 @@ export function generateOrderPdf(order, customer, docType = 'auto') {
 
   const totalTTC = num(order.total);
   const shippingTTC = num(order.shipping_cost);
-  const subtotalTTC = num(order.subtotal) || (totalTTC - shippingTTC);
+  // Quotes store their subtotal without VAT: always work from the VAT-inclusive total
+  const subtotalTTC = (!isQuote && num(order.subtotal)) || (totalTTC - shippingTTC);
   const subtotalHT = subtotalTTC / 1.20;
   const shippingHT = shippingTTC / 1.20;
   const totalHT = subtotalHT + shippingHT;
@@ -318,7 +321,18 @@ export function generateOrderPdf(order, customer, docType = 'auto') {
   // ─────────────────────────────────────────────
   // PAYMENT NOTE (if unpaid)
   // ─────────────────────────────────────────────
-  if (!isPaid) {
+  if (isQuote) {
+    y += 20;
+    doc.setFontSize(9);
+    doc.setFont('helvetica', 'normal');
+    doc.setTextColor(...darkGray);
+    if (order.valid_until) {
+      const until = new Date(order.valid_until).toLocaleDateString('fr-FR', { timeZone: 'UTC' });
+      doc.text(sanitize(`Devis valable jusqu'au ${until}. Paiement a la commande.`), ml, y);
+      y += 10;
+    }
+    doc.text(sanitize('Bon pour accord, date et signature :'), ml, y);
+  } else if (!isPaid) {
     y += 20;
     doc.setFontSize(9);
     doc.setFont('helvetica', 'bold');
@@ -349,19 +363,20 @@ export function generateOrderPdf(order, customer, docType = 'auto') {
   doc.setFont('helvetica', 'normal');
   doc.setTextColor(...medGray);
   doc.text(sanitize('Atelier Art Royal \u2014 La Haute Couture de la Franc-Maconnerie'), 105, 277, { align: 'center' });
-  doc.text('contact@artroyal.fr  |  +33 6 46 68 36 10  |  atelier-art-royal.vercel.app', 105, 282, { align: 'center' });
+  doc.text('contact@artroyal.fr  |  +33 6 46 68 36 10  |  artroyal.fr', 105, 282, { align: 'center' });
   doc.text(sanitize('Merci de votre confiance'), 105, 287, { align: 'center' });
 
   return doc;
 }
 
-/**
- * Generate and download a PDF for an order.
- */
+/** Download a quote, invoice or order form. */
 export function downloadOrderPdf(order, customer, docType = 'auto') {
   const doc = generateOrderPdf(order, customer, docType);
-  const prefix = (docType === 'auto'
-    ? (order.payment_status === 'paid' ? 'facture' : 'bon-de-commande')
-    : (docType === 'facture' ? 'facture' : 'bon-de-commande'));
-  doc.save(`${prefix}-${order.order_number || order.id}.pdf`);
+  const type = docType === 'auto' ? (order.payment_status === 'paid' ? 'facture' : 'bon_de_commande') : docType;
+  doc.save(`${type.replace(/_/g, '-')}-${order.order_number || order.quote_number || order.id}.pdf`);
+}
+
+/** Same document as base64, ready to be e-mailed. */
+export function orderPdfBase64(order, customer, docType = 'auto') {
+  return generateOrderPdf(order, customer, docType).output('datauristring').split('base64,')[1];
 }

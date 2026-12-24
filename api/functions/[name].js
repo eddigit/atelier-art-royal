@@ -3,6 +3,7 @@ import { createBugTicket, reportAlert, alertFromError, ensureSupportTable } from
 import { sendEmail } from '../lib/mailer.js';
 import { query } from '../lib/db.js';
 import { importProductRows } from '../lib/importProducts.js';
+import { createCustomer, sendDocument } from '../lib/pos.js';
 import { emailLayout, goldButton, SITE_URL } from '../lib/emailTemplate.js';
 
 const SUMUP_API_KEY = process.env.SUMUP_API_KEY;
@@ -471,14 +472,17 @@ async function reportClientError(req, res) {
   return res.status(204).end();
 }
 
-async function importProducts(req, res) {
-  if (!requireAdmin(req, res)) return;
-  try {
-    return res.status(200).json(await importProductRows(req.body));
-  } catch (error) {
-    if (error.statusCode === 400) return res.status(400).json({ error: error.message });
-    throw error;
-  }
+/** Admin-only action: errors carrying a statusCode are shown to the admin as they are. */
+function adminAction(action) {
+  return async (req, res) => {
+    if (!requireAdmin(req, res)) return;
+    try {
+      return res.status(200).json(await action(req.body));
+    } catch (error) {
+      if (error.statusCode) return res.status(error.statusCode).json({ error: error.message });
+      throw error;
+    }
+  };
 }
 
 // === Not built yet: answer with a clear error, never with a false success ===
@@ -500,14 +504,13 @@ const HANDLERS = {
   listSupportTickets,
   updateSupportTicket,
   reportClientError,
-  generateInvoice: unavailable('generateInvoice'),
-  generateQuotePdf: unavailable('generateQuotePdf'),
   aiChat: unavailable('aiChat'),
-  importProducts,
+  importProducts: adminAction(importProductRows),
+  createBackendCustomer: adminAction(createCustomer),
+  sendDocument: adminAction(sendDocument),
   checkAbandonedCarts: unavailable('checkAbandonedCarts'),
   sendReactivationEmails: unavailable('sendReactivationEmails'),
   requestReview: unavailable('requestReview'),
-  createBackendCustomer: unavailable('createBackendCustomer'),
   getSecrets: unavailable('getSecrets'),
 };
 
