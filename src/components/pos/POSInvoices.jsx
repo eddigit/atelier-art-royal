@@ -7,7 +7,7 @@ import { Input } from '@/components/ui/input';
 import { Badge } from '@/components/ui/badge';
 import { Search, FileText, Download, Mail, Eye } from 'lucide-react';
 import { toast } from 'sonner';
-import { downloadOrderPdf } from '@/utils/generatePdf';
+import { downloadOrderPdf, orderPdfBase64 } from '@/utils/generatePdf';
 
 export default function POSInvoices() {
   const queryClient = useQueryClient();
@@ -33,17 +33,24 @@ export default function POSInvoices() {
     }
   };
 
+  const docLabel = (order) => (order.payment_status === 'paid' ? 'la facture' : 'le bon de commande');
+
   const sendInvoiceByEmailMutation = useMutation({
-    mutationFn: async ({ orderId, customerEmail }) => {
-      // Générer la facture et l'envoyer par email
-      await base44.functions.invoke('generateInvoice', { orderId, sendEmail: true, email: customerEmail });
+    mutationFn: async (order) => {
+      const pdf = orderPdfBase64(order, customers.find(c => c.id === order.customer_id));
+      return (await base44.functions.invoke('sendDocument', { type: 'order', id: order.id, pdf })).data;
     },
+    onSuccess: (data) => toast.success(`Email envoyé à ${data.to}`),
+    onError: (error) => toast.error(error.message)
+  });
+
+  const markPaidMutation = useMutation({
+    mutationFn: (order) => base44.entities.Order.update(order.id, { payment_status: 'paid' }),
     onSuccess: () => {
-      toast.success('Facture envoyée par email !');
+      queryClient.invalidateQueries({ queryKey: ['pos-orders'] });
+      toast.success('Paiement enregistré : la facture est disponible');
     },
-    onError: (error) => {
-      toast.error('Erreur : ' + error.message);
-    }
+    onError: (error) => toast.error('Erreur : ' + error.message)
   });
 
   const filteredOrders = orders.filter(o =>
@@ -117,9 +124,22 @@ export default function POSInvoices() {
                     </div>
 
                     <div className="flex gap-2">
+                      {order.payment_status === 'pending' && (
+                        <Button
+                          size="sm"
+                          variant="outline"
+                          disabled={markPaidMutation.isPending}
+                          onClick={() => {
+                            if (window.confirm(`Confirmer que ${order.total?.toFixed(2)} € ont bien été reçus ?`)) markPaidMutation.mutate(order);
+                          }}
+                        >
+                          Marquer payé
+                        </Button>
+                      )}
                       <Button
                         size="sm"
                         variant="outline"
+                        title="Télécharger"
                         onClick={() => downloadInvoice(order)}
                       >
                         <Download className="w-4 h-4" />
@@ -128,10 +148,10 @@ export default function POSInvoices() {
                         <Button
                           size="sm"
                           variant="outline"
-                          onClick={() => sendInvoiceByEmailMutation.mutate({
-                            orderId: order.id,
-                            customerEmail
-                          })}
+                          title="Envoyer par email"
+                          onClick={() => {
+                            if (window.confirm(`Envoyer ${docLabel(order)} par email à ${customerEmail} ?`)) sendInvoiceByEmailMutation.mutate(order);
+                          }}
                           disabled={sendInvoiceByEmailMutation.isPending}
                         >
                           <Mail className="w-4 h-4" />

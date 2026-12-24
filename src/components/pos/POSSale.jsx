@@ -10,6 +10,8 @@ import { Separator } from '@/components/ui/separator';
 import { Search, Plus, Minus, Trash2, ShoppingCart, User, CreditCard, Banknote, Phone, FileSignature } from 'lucide-react';
 import { toast } from 'sonner';
 
+const customerAddress = (c) => (c.address ? { name: c.full_name, phone: c.phone || '', ...c.address } : null);
+
 export default function POSSale() {
   const queryClient = useQueryClient();
   const [searchTerm, setSearchTerm] = useState('');
@@ -34,16 +36,20 @@ export default function POSSale() {
     mutationFn: async (orderData) => {
       const order = await base44.entities.Order.create(orderData);
       if (orderData.payment_method === 'phone_validation') {
-        await base44.functions.invoke('sendOrderConfirmation', { 
-          orderId: order.id,
-          customerEmail: orderData.customer_email 
-        });
+        // The sale is already saved: an email problem must not look like a failed sale
+        try {
+          const { data } = await base44.functions.invoke('sendOrderConfirmation', { orderId: order.id });
+          if (data.results?.some(r => !r.success)) throw new Error();
+        } catch {
+          toast.warning('Vente enregistrée, mais l\'email de confirmation n\'est pas parti');
+        }
       }
       return order;
     },
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ['pos-products'] });
       queryClient.invalidateQueries({ queryKey: ['orders'] });
+      queryClient.invalidateQueries({ queryKey: ['pos-orders'] });
       toast.success('Vente enregistrée avec succès !');
       setCart([]);
       setSelectedCustomer(null);
@@ -70,7 +76,10 @@ export default function POSSale() {
   });
 
   const filteredProducts = products.filter(p => 
-    p.name.toLowerCase().includes(searchTerm.toLowerCase())
+    p.price != null && (
+      p.name.toLowerCase().includes(searchTerm.toLowerCase()) ||
+      p.sku?.toLowerCase().includes(searchTerm.toLowerCase())
+    )
   );
 
   const filteredCustomers = customers.filter(c =>
@@ -127,11 +136,13 @@ export default function POSSale() {
     const orderData = {
       order_number: orderNumber,
       customer_id: selectedCustomer.id,
-      customer_email: selectedCustomer.email,
+      billing_address: customerAddress(selectedCustomer),
+      shipping_address: customerAddress(selectedCustomer),
       status: 'pending',
       items: cart.map(item => ({
         product_id: item.id,
         product_name: item.name,
+        product_sku: item.sku || '',
         quantity: item.quantity,
         price: item.price,
         total: item.price * item.quantity
@@ -140,7 +151,8 @@ export default function POSSale() {
       shipping_cost: 0,
       total: total,
       payment_method: paymentMethod,
-      payment_status: paymentMethod === 'phone_validation' ? 'pending' : 'paid',
+      // A bank transfer is only paid once received (button "Marquer payé" in Factures)
+      payment_status: ['cash', 'card'].includes(paymentMethod) ? 'paid' : 'pending',
       sales_channel: 'direct'
     };
 
@@ -172,10 +184,14 @@ export default function POSSale() {
       customer_id: selectedCustomer.id,
       customer_name: selectedCustomer.full_name,
       customer_email: selectedCustomer.email,
+      customer_phone: selectedCustomer.phone || null,
+      billing_address: customerAddress(selectedCustomer),
+      shipping_address: customerAddress(selectedCustomer),
       status: 'draft',
       items: cart.map(item => ({
         product_id: item.id,
         product_name: item.name,
+        product_sku: item.sku || '',
         quantity: item.quantity,
         price: item.price,
         total: item.price * item.quantity
@@ -224,7 +240,7 @@ export default function POSSale() {
               <h3 className="font-bold text-base mb-1 line-clamp-2">{product.name}</h3>
               <div className="flex items-center justify-between mt-2">
                 <span className="text-2xl font-bold text-primary">
-                  {product.price.toFixed(0)}€
+                  {product.price.toFixed(2)}€
                 </span>
                 <span className="text-sm text-muted-foreground">
                   Stock: {product.stock_quantity || 0}

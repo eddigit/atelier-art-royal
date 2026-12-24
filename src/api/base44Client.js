@@ -86,6 +86,7 @@ function createEntityProxy(entityName) {
         headers: { 'Content-Type': 'application/json', ...getAuthHeaders() },
         body: JSON.stringify(data)
       });
+      clearReadCache(); // a read started during the write may hold the old data
       return handleResponse(response, `${entityName}.create`);
     },
 
@@ -96,6 +97,7 @@ function createEntityProxy(entityName) {
         headers: { 'Content-Type': 'application/json', ...getAuthHeaders() },
         body: JSON.stringify({ id, ...data })
       });
+      clearReadCache(); // a read started during the write may hold the old data
       return handleResponse(response, `${entityName}.update`);
     },
 
@@ -106,6 +108,7 @@ function createEntityProxy(entityName) {
         headers: { 'Content-Type': 'application/json', ...getAuthHeaders() },
         body: JSON.stringify({ id })
       });
+      clearReadCache(); // a read started during the write may hold the old data
       return handleResponse(response, `${entityName}.delete`);
     },
 
@@ -134,6 +137,7 @@ export const base44 = {
         headers: { 'Content-Type': 'application/json', ...getAuthHeaders() },
         body: JSON.stringify(payload)
       });
+      clearReadCache(); // functions may write (customers, imports, documents)
       if (!response.ok) {
         let errorData;
         try {
@@ -141,7 +145,7 @@ export const base44 = {
         } catch {
           errorData = { message: response.statusText };
         }
-        const error = new Error(errorData.message || `Function ${functionName} failed: ${response.statusText}`);
+        const error = new Error(errorData.error || errorData.message || `Function ${functionName} failed: ${response.statusText}`);
         error.status = response.status;
         error.data = errorData;
         throw error;

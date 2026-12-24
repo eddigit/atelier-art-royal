@@ -50,7 +50,7 @@ async function failed(result, to, subject, noAlert) {
 }
 
 /** Never throws. Returns { success, messageId? , error? }. */
-export async function sendEmail({ to, subject, bodyHtml, bodyText, replyTo, noAlert = false }) {
+export async function sendEmail({ to, subject, bodyHtml, bodyText, replyTo, attachments, noAlert = false }) {
   const smtp = getTransport();
   if (!smtp) {
     console.error('SMTP not configured (SMTP_HOST / SMTP_USER / SMTP_PASS)');
@@ -64,6 +64,7 @@ export async function sendEmail({ to, subject, bodyHtml, bodyText, replyTo, noAl
       html: bodyHtml || undefined,
       text: bodyText || undefined,
       replyTo: replyTo || undefined,
+      attachments: attachments || undefined,
     });
     console.log(`Email sent via SMTP: ${info.messageId}`);
     return { success: true, messageId: info.messageId };

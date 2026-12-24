@@ -84,6 +84,13 @@ async function recomputeOrder(data) {
   return { ...data, items: lines, subtotal, shipping_cost: shipping, total: subtotal + shipping };
 }
 
+/** Customer quote: prices, shipping and totals come from the database, never from the browser. */
+async function recomputeQuote(data) {
+  const { items, shipping_cost, total } = await recomputeOrder(data);
+  const subtotal = Math.round((total / 1.2) * 100) / 100;
+  return { ...data, items, shipping_cost, total, subtotal, discount: 0, tax_rate: 20, tax_amount: total - subtotal, status: 'draft', order_id: null };
+}
+
 export default async function handler(req, res) {
   cors(res);
   if (req.method === 'OPTIONS') return res.status(200).end();
@@ -186,6 +193,7 @@ export default async function handler(req, res) {
         body.payment_status = 'pending';
         body = sanitizeBody(body, columns);
       }
+      if (!isAdmin && tableName === 'quotes') body = sanitizeBody(await recomputeQuote(body), columns);
       if (Object.keys(body).length === 0) {
         return res.status(400).json({ error: 'Request body is empty' });
       }
@@ -207,6 +215,9 @@ export default async function handler(req, res) {
       } else if (!requireAuth(req, res)) {
         return;
       }
+
+      // Only the shop changes a quote (status, prices)
+      if (!isAdmin && tableName === 'quotes') return res.status(403).json({ error: 'Admin access required' });
 
       const { id, ...rest } = req.body || {};
       if (!id) return res.status(400).json({ error: 'Missing id in request body' });

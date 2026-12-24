@@ -119,7 +119,7 @@ export default function POSCustomers() {
               Nouveau Client
             </Button>
           </DialogTrigger>
-              <DialogContent className="max-w-2xl">
+              <DialogContent className="max-w-2xl max-h-[90vh] overflow-y-auto">
                 <DialogHeader>
                   <DialogTitle className="text-2xl">Créer un nouveau client</DialogTitle>
                 </DialogHeader>
