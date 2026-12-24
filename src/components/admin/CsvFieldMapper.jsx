@@ -10,13 +10,14 @@ const ENTITY_FIELDS = [
   { value: 'price', label: 'Tarif régulier €', required: true },
   { value: 'compare_at_price', label: 'Tarif promo €', required: false },
   { value: 'sku', label: 'Référence produit', required: false },
+  { value: 'woo_type', label: 'Type WooCommerce (variations ignorées)', required: false },
   { value: 'product_type', label: 'Type produit', required: false },
-  { value: 'rite_hint', label: 'Obédience (détection)', required: false },
+  { value: 'rite_hint', label: 'Rite / obédience (détection)', required: false },
   { value: 'grade_hint', label: 'Ordre et degré (détection)', required: false },
   { value: 'category_id', label: 'Famille produit', required: false },
   { value: 'description', label: 'Description', required: false },
   { value: 'short_description', label: 'Description courte', required: false },
-  { value: 'images', label: 'Images du produit (URLs)', required: false },
+  { value: 'images', label: 'Photos (adresses web)', required: false },
   { value: 'sizes', label: 'Taille', required: false },
   { value: 'tags', label: 'Étiquettes Tag', required: false },
   { value: 'is_active', label: 'Publié ? (1=Oui)', required: false },
@@ -38,48 +39,53 @@ const ENTITY_FIELDS = [
   { value: 'enable_reviews', label: 'Autoriser avis clients ? (1=Oui)', required: false },
   { value: 'customer_note', label: 'Note de commande', required: false },
   { value: 'product_groups', label: 'Groupes de produits', required: false },
-  { value: 'related_products', label: 'Produits suggérés', required: false },
-  { value: 'cross_sell_products', label: 'Ventes croisées', required: false },
   { value: 'ignore', label: '— Ignorer —', required: false }
 ];
 
-const DEFAULT_MAPPING = {
-  'ID': 'product_id',
-  'Type produit': 'product_type',
-  'Ordre et degré': 'grade_hint',
-  'Obédiences': 'rite_hint',
-  'Nom du produit': 'name',
-  'Référence du produit': 'sku',
-  'Images du produit ( à importer )': 'images',
-  'Taille': 'sizes',
-  'Tarif régulier €': 'price',
-  'Description courte': 'short_description',
-  'Description': 'description',
-  'Publié': 'is_active',
-  'Mis en avant ?': 'featured',
-  'Date de début de promo': 'promo_start_date',
-  'Date de fin de promo': 'promo_end_date',
-  'En stock ?': 'stock_status',
-  'Stock': 'stock_quantity',
-  'Montant de stock faible': 'low_stock_threshold',
-  'État de la TVA': 'tax_status',
-  'Classe de TVA': 'tax_class',
-  'Classe d\'expédition': 'shipping_class',
-  'Autoriser les commandes de produits en rupture ?': 'allow_backorders',
-  'Vendre individuellement ?': 'sold_individually',
-  'Poids (kg)': 'weight',
-  'Longueur (cm)': 'length',
-  'Largeur (cm)': 'width',
-  'Hauteur (cm)': 'height',
-  'Autoriser les avis clients ?': 'enable_reviews',
-  'Note de commande': 'customer_note',
-  'Tarif promo': 'compare_at_price',
-  'Étiquettes Tag': 'tags',
-  'Famille produit': 'category_id',
-  'Groupes de produits': 'product_groups',
-  'Produits suggérés': 'related_products',
-  'Ventes croisées': 'cross_sell_products'
+// Column titles recognised automatically (old shop export, WooCommerce export, simple Excel files)
+const KNOWN_HEADERS = {
+  product_id: ['ID'],
+  woo_type: ['Type'],
+  product_type: ['Type produit'],
+  grade_hint: ['Ordre et degré', 'Degré', 'Degrés'],
+  rite_hint: ['Obédiences', 'Obédience', 'Rite', 'Rites'],
+  name: ['Nom du produit', 'Nom', 'Name'],
+  sku: ['Référence du produit', 'Référence produit', 'Référence', 'UGS', 'SKU'],
+  images: ['Images du produit ( à importer )', 'Images', 'Image', 'Photos'],
+  sizes: ['Taille', 'Tailles'],
+  price: ['Tarif régulier €', 'Tarif régulier', 'Prix', 'Prix €', 'Tarif', 'Regular price'],
+  compare_at_price: ['Tarif promo', 'Tarif promo €', 'Prix promo', 'Sale price'],
+  short_description: ['Description courte'],
+  description: ['Description'],
+  is_active: ['Publié', 'Publié ?'],
+  featured: ['Mis en avant ?'],
+  promo_start_date: ['Date de début de promo'],
+  promo_end_date: ['Date de fin de promo'],
+  stock_status: ['En stock ?'],
+  stock_quantity: ['Stock', 'Quantité'],
+  low_stock_threshold: ['Montant de stock faible'],
+  tax_status: ['État de la TVA'],
+  tax_class: ['Classe de TVA'],
+  shipping_class: ["Classe d'expédition"],
+  allow_backorders: ['Autoriser les commandes de produits en rupture ?'],
+  sold_individually: ['Vendre individuellement ?'],
+  weight: ['Poids (kg)', 'Poids'],
+  length: ['Longueur (cm)', 'Longueur'],
+  width: ['Largeur (cm)', 'Largeur'],
+  height: ['Hauteur (cm)', 'Hauteur'],
+  enable_reviews: ['Autoriser les avis clients ?'],
+  customer_note: ['Note de commande'],
+  tags: ['Étiquettes Tag', 'Étiquettes'],
+  category_id: ['Famille produit', 'Famille', 'Catégorie', 'Catégories'],
+  product_groups: ['Groupes de produits'],
 };
+
+const normalize = (s) => String(s || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '')
+  .replace(/[^a-zA-Z0-9]+/g, ' ').trim().toLowerCase();
+
+const FIELD_BY_HEADER = new Map(
+  Object.entries(KNOWN_HEADERS).flatMap(([field, titles]) => titles.map((t) => [normalize(t), field]))
+);
 
 export default function CsvFieldMapper({ csvHeaders, mapping, onMappingChange }) {
   const [localMapping, setLocalMapping] = useState({});
@@ -90,10 +96,7 @@ export default function CsvFieldMapper({ csvHeaders, mapping, onMappingChange })
       const autoMapping = {};
       csvHeaders.forEach(header => {
         const cleanHeader = header.trim();
-        const match = Object.keys(DEFAULT_MAPPING).find(key => 
-          cleanHeader.toLowerCase().includes(key.toLowerCase())
-        );
-        autoMapping[cleanHeader] = match ? DEFAULT_MAPPING[match] : 'ignore';
+        autoMapping[cleanHeader] = FIELD_BY_HEADER.get(normalize(cleanHeader)) || 'ignore';
       });
       setLocalMapping(autoMapping);
       onMappingChange(autoMapping);
@@ -132,8 +135,8 @@ export default function CsvFieldMapper({ csvHeaders, mapping, onMappingChange })
       </CardHeader>
       <CardContent>
         <div className="space-y-3">
-          {csvHeaders.map((csvField) => (
-            <div key={csvField} className="flex items-center gap-4 p-3 border rounded-lg bg-muted/30">
+          {csvHeaders.map((csvField, i) => (
+            <div key={`${csvField}-${i}`} className="flex items-center gap-4 p-3 border rounded-lg bg-muted/30">
               <div className="flex-1">
                 <p className="font-medium text-sm">{csvField}</p>
                 <p className="text-xs text-muted-foreground">Colonne CSV</p>

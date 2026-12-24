@@ -13,7 +13,7 @@ export default function ProductGridView({ products, onEdit, onDelete, selectedPr
       {products.map((product) => (
         <Card key={product.id} className="group overflow-hidden hover:shadow-lg transition-shadow relative">
           {onToggleSelect && (
-            <div className="absolute top-3 left-3 z-10">
+            <div className="absolute top-3 left-3 z-20">
               <Checkbox
                 checked={selectedProducts.includes(product.id)}
                 onCheckedChange={() => onToggleSelect(product.id)}

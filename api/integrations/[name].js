@@ -10,10 +10,11 @@ function cors(res) {
   res.setHeader('Access-Control-Allow-Headers', 'Content-Type,Authorization');
 }
 
-function stub(name) {
+// Not built yet: answer with a clear error, never with a false success
+function unavailable(name) {
   return async (_req, res) => {
-    console.log(`[STUB] Integration ${name} called`);
-    return res.status(200).json({ success: true, message: `${name}: not configured yet` });
+    console.log(`[UNAVAILABLE] Integration ${name} called`);
+    return res.status(501).json({ error: "Cette fonction n'est pas encore disponible" });
   };
 }
 
@@ -72,7 +73,7 @@ async function handleUploadFile(req, res) {
 const HANDLERS = {
   'send-email': handleSendEmail,
   'upload-file': handleUploadFile,
-  'invoke-llm': stub('invoke-llm'),
+  'invoke-llm': unavailable('invoke-llm'),
 };
 
 export default async function handler(req, res) {

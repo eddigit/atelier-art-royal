@@ -26,6 +26,7 @@ import {
   PowerOff,
   Award
 } from 'lucide-react';
+import { parseCsv, decodeCsv, mapRows } from '@/lib/csv';
 import { Link } from 'react-router-dom';
 import { createPageUrl } from '@/utils';
 import { toast } from 'sonner';
@@ -47,6 +48,8 @@ import ProductEditDialogFull from '@/components/admin/ProductEditDialogFull';
 import ProductListView from '@/components/admin/ProductListView';
 import ProductGridView from '@/components/admin/ProductGridView';
 
+const IMPORT_BATCH = 40;
+
 export default function AdminProducts() {
   const queryClient = useQueryClient();
   const [isImporting, setIsImporting] = useState(false);
@@ -54,7 +57,8 @@ export default function AdminProducts() {
   const [showDeleteDialog, setShowDeleteDialog] = useState(false);
   const [csvHeaders, setCsvHeaders] = useState(null);
   const [fieldMapping, setFieldMapping] = useState({});
-  const [uploadedFileUrl, setUploadedFileUrl] = useState(null);
+  const [csvRows, setCsvRows] = useState([]);
+  const [importProgress, setImportProgress] = useState(0);
   const [viewMode, setViewMode] = useState('grid');
   const [searchQuery, setSearchQuery] = useState('');
   const [editingProduct, setEditingProduct] = useState(null);
@@ -125,7 +129,18 @@ export default function AdminProducts() {
 
   const bulkUpdateMutation = useMutation({
     mutationFn: async ({ productIds, updates }) => {
-      await Promise.all(productIds.map(id => base44.entities.Product.update(id, updates)));
+      await Promise.all(productIds.map(id => {
+        const product = products.find(p => p.id === id);
+        // Rites, obediences and degrees are lists: add to the product's own, never replace them
+        const changes = Object.fromEntries(Object.entries(updates).map(([field, value]) => (
+          field.endsWith('_ids') ? [field, [...new Set([...(product?.[field] || []), value])]] : [field, value]
+        )));
+        return base44.entities.Product.update(id, changes);
+      }));
+    },
+    onError: (error) => {
+      queryClient.invalidateQueries(['admin-products']);
+      toast.error('Mise à jour incomplète : ' + error.message);
     },
     onSuccess: () => {
       queryClient.invalidateQueries(['admin-products']);
@@ -196,9 +211,9 @@ export default function AdminProducts() {
     const updates = {};
     if (action === 'activate') updates.is_active = true;
     else if (action === 'deactivate') updates.is_active = false;
-    else if (action === 'rite') updates.rite_id = value;
-    else if (action === 'obedience') updates.obedience_id = value;
-    else if (action === 'degreeOrder') updates.degree_order_id = value;
+    else if (action === 'rite') updates.rite_ids = value;
+    else if (action === 'obedience') updates.obedience_ids = value;
+    else if (action === 'degreeOrder') updates.degree_order_ids = value;
 
     bulkUpdateMutation.mutate({ productIds: selectedProducts, updates });
   };
@@ -208,57 +223,52 @@ export default function AdminProducts() {
     if (!file) return;
 
     setCsvHeaders(null);
+    setCsvRows([]);
     setImportResults(null);
     setFieldMapping({});
 
     try {
-      // Upload file
-      const { file_url } = await base44.integrations.Core.UploadFile({ file });
-      setUploadedFileUrl(file_url);
-
-      // Read CSV headers
-      const reader = new FileReader();
-      reader.onload = (event) => {
-        const text = event.target.result;
-        const firstLine = text.split('\n')[0];
-        const headers = firstLine.split(',').map(h => h.trim().replace(/^"|"$/g, ''));
-        setCsvHeaders(headers);
-      };
-      reader.readAsText(file);
-
-      toast.success('Fichier chargé, configurez le mappage ci-dessous');
+      const { headers, rows } = parseCsv(decodeCsv(await file.arrayBuffer()));
+      setCsvHeaders(headers);
+      setCsvRows(rows);
+      toast.success(`${rows.length} ligne(s) lue(s) : vérifiez les colonnes ci-dessous`);
     } catch (error) {
-      toast.error('Erreur lors du chargement: ' + error.message);
+      toast.error('Fichier non lisible : ' + error.message);
     }
   };
 
-  const handleImport = async () => {
-    if (!uploadedFileUrl || !fieldMapping) return;
+  const handleMappingChange = (mapping) => {
+    setFieldMapping(mapping);
+    setImportResults(null); // a check is only valid for the mapping it was run with
+  };
 
+  // dryRun = check only, nothing is written
+  const runImport = async (dryRun) => {
     setIsImporting(true);
     setImportResults(null);
+    setImportProgress(0);
 
+    const { rows, errors } = mapRows(csvRows, csvHeaders, fieldMapping);
+    const total = { dry_run: dryRun, imported: 0, updated: 0, skipped: 0, errors: [...errors], warnings: [] };
     try {
-      toast.info('Import en cours, cela peut prendre quelques minutes...');
-      
-      const { data } = await base44.functions.invoke('importProducts', {
-        file_url: uploadedFileUrl,
-        field_mapping: fieldMapping
-      });
-
-      setImportResults(data);
-      queryClient.invalidateQueries(['admin-products']);
-      
-      if (data.success) {
-        toast.success(`Import terminé: ${data.imported + data.updated} produits traités`);
-      } else {
-        toast.error('Import terminé avec des erreurs');
+      for (let i = 0; i < rows.length; i += IMPORT_BATCH) {
+        const { data } = await base44.functions.invoke('importProducts', {
+          rows: rows.slice(i, i + IMPORT_BATCH),
+          dry_run: dryRun
+        });
+        for (const k of ['imported', 'updated', 'skipped']) total[k] += data[k];
+        total.errors.push(...data.errors);
+        total.warnings.push(...data.warnings);
+        setImportProgress(Math.min(rows.length, i + IMPORT_BATCH));
       }
+      if (!dryRun) toast.success(`Import terminé : ${total.imported} créé(s), ${total.updated} mis à jour`);
     } catch (error) {
-      toast.error('Erreur lors de l\'import: ' + error.message);
-      setImportResults({ success: false, error: error.message });
+      total.errors.push(`Arrêt avant la fin : ${error.message}`);
+      toast.error('Import interrompu : ' + error.message);
     } finally {
+      setImportResults(total);
       setIsImporting(false);
+      if (!dryRun) queryClient.invalidateQueries(['admin-products']);
     }
   };
 
@@ -532,9 +542,10 @@ export default function AdminProducts() {
             <div className="text-sm text-muted-foreground">
               <p className="font-medium mb-2">Format attendu :</p>
               <ul className="list-disc list-inside space-y-1 ml-2">
-                <li>Export CSV WooCommerce standard</li>
-                <li>Encodage UTF-8 recommandé</li>
-                <li>Les doublons (même UGS) seront mis à jour</li>
+                <li>Fichier CSV venant d'Excel ou de WooCommerce, avec les titres de colonnes en première ligne</li>
+                <li>Une référence déjà présente sur le site est mise à jour, une nouvelle est créée</li>
+                <li>Une case vide ne supprime rien sur le site</li>
+                <li>Photos : adresses web séparées par des virgules, elles remplacent celles du produit</li>
               </ul>
             </div>
           </CardContent>
@@ -545,41 +556,43 @@ export default function AdminProducts() {
             <CsvFieldMapper 
               csvHeaders={csvHeaders}
               mapping={fieldMapping}
-              onMappingChange={setFieldMapping}
+              onMappingChange={handleMappingChange}
             />
 
             <Card>
               <CardHeader>
                 <CardTitle className="flex items-center gap-2">
                   <CheckCircle2 className="w-5 h-5" />
-                  Étape 3 : Lancer l'import
+                  Étape 3 : Vérifier puis importer
                 </CardTitle>
               </CardHeader>
               <CardContent className="space-y-4">
-                <Button
-                  onClick={handleImport}
-                  disabled={isImporting || !uploadedFileUrl}
-                  size="lg"
-                  className="w-full"
-                >
-                  {isImporting ? (
-                    <>
-                      <Loader2 className="w-4 h-4 mr-2 animate-spin" />
-                      Import en cours...
-                    </>
-                  ) : (
-                    <>
-                      <Download className="w-4 h-4 mr-2" />
-                      Importer et télécharger les images
-                    </>
-                  )}
-                </Button>
-
-                {isImporting && (
-                  <p className="text-sm text-muted-foreground text-center">
-                    Traitement des produits et téléchargement des images en cours...
-                  </p>
-                )}
+                <div className="flex flex-col sm:flex-row gap-3">
+                  <Button
+                    onClick={() => runImport(true)}
+                    disabled={isImporting}
+                    size="lg"
+                    variant="outline"
+                    className="flex-1"
+                  >
+                    <Search className="w-4 h-4 mr-2" />
+                    Vérifier le fichier
+                  </Button>
+                  <Button
+                    onClick={() => runImport(false)}
+                    disabled={isImporting || !importResults?.dry_run || importResults.imported + importResults.updated === 0}
+                    size="lg"
+                    className="flex-1"
+                  >
+                    <Upload className="w-4 h-4 mr-2" />
+                    Importer les produits
+                  </Button>
+                </div>
+                <p className="text-sm text-muted-foreground text-center">
+                  {isImporting
+                    ? `Traitement en cours : ${importProgress} / ${csvRows.length} lignes. Ne fermez pas la page.`
+                    : "La vérification ne modifie rien : elle montre ce qui sera créé ou mis à jour."}
+                </p>
               </CardContent>
             </Card>
           </>
@@ -587,50 +600,26 @@ export default function AdminProducts() {
 
         {importResults && (
           <Card>
-            <CardContent className="pt-6">
-              <div className={`p-4 rounded-lg border ${
-                importResults.success 
-                  ? 'bg-green-600/10 border-green-600/30' 
-                  : 'bg-red-600/10 border-red-600/30'
-              }`}>
-                <div className="flex items-start gap-3">
-                  {importResults.success ? (
-                    <CheckCircle2 className="w-5 h-5 text-green-400 mt-0.5" />
-                  ) : (
-                    <AlertCircle className="w-5 h-5 text-red-400 mt-0.5" />
-                  )}
-                  <div className="flex-1">
-                    <h4 className="font-semibold mb-2">
-                      {importResults.success ? 'Import réussi' : 'Erreurs détectées'}
-                    </h4>
-                    <div className="text-sm space-y-1">
-                      {importResults.imported && (
-                        <p>✅ {importResults.imported} produits importés</p>
-                      )}
-                      {importResults.updated && (
-                        <p>🔄 {importResults.updated} produits mis à jour</p>
-                      )}
-                      {importResults.skipped && (
-                        <p>⏭️ {importResults.skipped} produits ignorés</p>
-                      )}
-                      {importResults.errors && importResults.errors.length > 0 && (
-                        <details className="mt-2" open>
-                          <summary className="cursor-pointer font-medium text-red-400 mb-2">
-                            ❌ {importResults.errors.length} erreur(s) détectée(s)
-                          </summary>
-                          <div className="mt-2 ml-4 space-y-1 max-h-64 overflow-y-auto bg-red-950/30 p-3 rounded border border-red-600/30">
-                            {importResults.errors.map((err, i) => (
-                              <div key={i} className="text-xs font-mono border-b border-red-600/20 pb-1">
-                                {err}
-                              </div>
-                            ))}
-                          </div>
-                        </details>
-                      )}
-                    </div>
-                  </div>
-                </div>
-              </div>
+            <CardContent className="pt-6 space-y-3 text-sm">
+              <h4 className="font-semibold text-base flex items-center gap-2">
+                {importResults.errors.length === 0
+                  ? <CheckCircle2 className="w-5 h-5 text-green-500" />
+                  : <AlertCircle className="w-5 h-5 text-red-500" />}
+                {importResults.dry_run ? 'Vérification : rien n\'a encore été modifié' : 'Import terminé'}
+              </h4>
+              <p>{importResults.imported} produit(s) {importResults.dry_run ? 'à créer' : 'créé(s)'}</p>
+              <p>{importResults.updated} produit(s) {importResults.dry_run ? 'à mettre à jour' : 'mis à jour'}</p>
+              {importResults.skipped > 0 && <p>{importResults.skipped} variation(s) WooCommerce ignorée(s)</p>}
+              {[['errors', 'ligne(s) refusée(s)'], ['warnings', 'remarque(s)']].map(([key, label]) => (
+                importResults[key].length > 0 && (
+                  <details key={key} open={key === 'errors'}>
+                    <summary className="cursor-pointer font-medium">{importResults[key].length} {label}</summary>
+                    <ul className="mt-2 max-h-64 overflow-y-auto border rounded p-3 space-y-1 text-xs">
+                      {importResults[key].map((message, i) => <li key={i}>{message}</li>)}
+                    </ul>
+                  </details>
+                )
+              ))}
             </CardContent>
           </Card>
         )}
