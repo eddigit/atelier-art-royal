@@ -23,4 +23,5 @@ ALTER TABLE quotes
   ADD COLUMN IF NOT EXISTS shipping_address JSONB,
   ADD COLUMN IF NOT EXISTS billing_address JSONB,
   ADD COLUMN IF NOT EXISTS order_id UUID REFERENCES orders(id) ON DELETE SET NULL;
+CREATE UNIQUE INDEX IF NOT EXISTS idx_quotes_quote_number ON quotes(quote_number);
 COMMIT;

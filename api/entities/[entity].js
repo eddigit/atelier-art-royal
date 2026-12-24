@@ -84,11 +84,31 @@ async function recomputeOrder(data) {
   return { ...data, items: lines, subtotal, shipping_cost: shipping, total: subtotal + shipping };
 }
 
-/** Customer quote: prices, shipping and totals come from the database, never from the browser. */
-async function recomputeQuote(data) {
-  const { items, shipping_cost, total } = await recomputeOrder(data);
+/**
+ * Quote asked by a customer: only the products and quantities come from the browser.
+ * Identity, number, prices, delivery (always charged like a delivery) and validity are set here.
+ */
+async function buildCustomerQuote(body, userId) {
+  const u = await query('SELECT email, full_name FROM users WHERE id::text = $1', [String(userId)]);
+  if (!u.rows[0]) throw Object.assign(new Error('Unknown customer'), { statusCode: 400 });
+  const { items, shipping_cost, total } = await recomputeOrder({ items: body.items });
   const subtotal = Math.round((total / 1.2) * 100) / 100;
-  return { ...data, items, shipping_cost, total, subtotal, discount: 0, tax_rate: 20, tax_amount: total - subtotal, status: 'draft', order_id: null };
+  return {
+    quote_number: `WEB-${Date.now()}-${Math.random().toString(36).slice(2, 6).toUpperCase()}`,
+    customer_id: userId,
+    customer_name: u.rows[0].full_name,
+    customer_email: u.rows[0].email,
+    status: 'draft',
+    items: items.map((i) => ({
+      product_id: i.product_id, product_name: i.product_name, product_sku: i.product_sku,
+      quantity: i.quantity, price: i.price, total: i.total,
+    })),
+    subtotal, shipping_cost, discount: 0, tax_rate: 20,
+    tax_amount: Math.round((total - subtotal) * 100) / 100,
+    total,
+    valid_until: new Date(Date.now() + 30 * 86400000).toISOString().slice(0, 10),
+    notes: 'Devis valable 30 jours. Paiement à la commande.',
+  };
 }
 
 export default async function handler(req, res) {
@@ -193,7 +213,7 @@ export default async function handler(req, res) {
         body.payment_status = 'pending';
         body = sanitizeBody(body, columns);
       }
-      if (!isAdmin && tableName === 'quotes') body = sanitizeBody(await recomputeQuote(body), columns);
+      if (!isAdmin && tableName === 'quotes') body = sanitizeBody(await buildCustomerQuote(body, authUser.id), columns);
       if (Object.keys(body).length === 0) {
         return res.status(400).json({ error: 'Request body is empty' });
       }
@@ -247,7 +267,7 @@ export default async function handler(req, res) {
     // DELETE
     // -----------------------------------------------------------------------
     if (req.method === 'DELETE') {
-      if (isAdminWrite || tableName === 'orders') {
+      if (isAdminWrite || tableName === 'orders' || tableName === 'quotes') {
         if (!requireAdmin(req, res)) return;
       } else if (!requireAuth(req, res)) {
         return;
