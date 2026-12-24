@@ -47,7 +47,7 @@ export default function POSQuotes() {
       }
     },
     onError: (error) => {
-      toast.error('Erreur lors de la génération du PDF');
+      toast.error(error.message);
     }
   });
 

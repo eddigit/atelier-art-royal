@@ -2,6 +2,7 @@ import { requireAuth, requireAdmin } from '../lib/auth.js';
 import { createBugTicket, reportAlert, alertFromError, ensureSupportTable } from '../lib/support.js';
 import { sendEmail } from '../lib/mailer.js';
 import { query } from '../lib/db.js';
+import { importProductRows } from '../lib/importProducts.js';
 import { emailLayout, goldButton, SITE_URL } from '../lib/emailTemplate.js';
 
 const SUMUP_API_KEY = process.env.SUMUP_API_KEY;
@@ -470,11 +471,21 @@ async function reportClientError(req, res) {
   return res.status(204).end();
 }
 
-// === Stub functions (remaining) ===
-function stub(name) {
+async function importProducts(req, res) {
+  if (!requireAdmin(req, res)) return;
+  try {
+    return res.status(200).json(await importProductRows(req.body));
+  } catch (error) {
+    if (error.statusCode === 400) return res.status(400).json({ error: error.message });
+    throw error;
+  }
+}
+
+// === Not built yet: answer with a clear error, never with a false success ===
+function unavailable(name) {
   return async (_req, res) => {
-    console.log(`[STUB] ${name} called`);
-    return res.status(200).json({ success: true, message: `${name}: not implemented yet` });
+    console.log(`[UNAVAILABLE] ${name} called`);
+    return res.status(501).json({ error: "Cette fonction n'est pas encore disponible : rien n'a été fait ni envoyé" });
   };
 }
 
@@ -489,16 +500,15 @@ const HANDLERS = {
   listSupportTickets,
   updateSupportTicket,
   reportClientError,
-  generateInvoice: stub('generateInvoice'),
-  generateQuotePdf: stub('generateQuotePdf'),
-  aiChat: stub('aiChat'),
-  importProducts: stub('importProducts'),
-  importProductsWithProgress: stub('importProductsWithProgress'),
-  checkAbandonedCarts: stub('checkAbandonedCarts'),
-  sendReactivationEmails: stub('sendReactivationEmails'),
-  requestReview: stub('requestReview'),
-  createBackendCustomer: stub('createBackendCustomer'),
-  getSecrets: stub('getSecrets'),
+  generateInvoice: unavailable('generateInvoice'),
+  generateQuotePdf: unavailable('generateQuotePdf'),
+  aiChat: unavailable('aiChat'),
+  importProducts,
+  checkAbandonedCarts: unavailable('checkAbandonedCarts'),
+  sendReactivationEmails: unavailable('sendReactivationEmails'),
+  requestReview: unavailable('requestReview'),
+  createBackendCustomer: unavailable('createBackendCustomer'),
+  getSecrets: unavailable('getSecrets'),
 };
 
 export default async function handler(req, res) {

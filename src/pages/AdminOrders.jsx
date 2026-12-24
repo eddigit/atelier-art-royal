@@ -308,7 +308,7 @@ export default function AdminOrders() {
                             await base44.functions.invoke('requestReview', { orderId: order.id });
                             toast.success('Email d\'avis envoyé');
                           } catch (error) {
-                            toast.error('Erreur lors de l\'envoi');
+                            toast.error(error.message);
                           }
                         }}
                       >

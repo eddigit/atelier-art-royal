@@ -22,7 +22,7 @@ async function handleResponse(response, context) {
     } catch {
       errorData = { message: response.statusText };
     }
-    const error = new Error(errorData.message || `${context} failed: ${response.statusText}`);
+    const error = new Error(errorData.error || errorData.message || `${context} failed: ${response.statusText}`);
     error.status = response.status;
     error.data = errorData;
     throw error;
@@ -238,7 +238,10 @@ export const base44 = {
           headers: { 'Content-Type': 'application/json', ...getAuthHeaders() },
           body: JSON.stringify(params)
         });
-        if (!response.ok) throw new Error('LLM invocation failed');
+        if (!response.ok) {
+          const error = await response.json().catch(() => ({}));
+          throw new Error(error.error || 'LLM invocation failed');
+        }
         return await response.json();
       },
       async SendSMS(params) {

@@ -58,7 +58,7 @@ Réponds en JSON avec cette structure exacte.`,
       setSuggestions(result);
       toast.success('Suggestions IA générées avec succès');
     } catch (error) {
-      toast.error('Erreur lors de la génération des suggestions');
+      toast.error(error.message);
       console.error(error);
     } finally {
       setLoading(false);

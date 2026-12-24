@@ -7,6 +7,7 @@ import { Input } from '@/components/ui/input';
 import { Badge } from '@/components/ui/badge';
 import { Search, FileText, Download, Mail, Eye } from 'lucide-react';
 import { toast } from 'sonner';
+import { downloadOrderPdf } from '@/utils/generatePdf';
 
 export default function POSInvoices() {
   const queryClient = useQueryClient();
@@ -24,27 +25,13 @@ export default function POSInvoices() {
     initialData: []
   });
 
-  const generateInvoiceMutation = useMutation({
-    mutationFn: async (orderId) => {
-      const response = await base44.functions.invoke('generateInvoice', { orderId });
-      return response.data;
-    },
-    onSuccess: (data) => {
-      const blob = new Blob([data], { type: 'application/pdf' });
-      const url = window.URL.createObjectURL(blob);
-      const a = document.createElement('a');
-      a.href = url;
-      a.download = `facture-${Date.now()}.pdf`;
-      document.body.appendChild(a);
-      a.click();
-      window.URL.revokeObjectURL(url);
-      a.remove();
-      toast.success('Facture téléchargée !');
-    },
-    onError: (error) => {
+  const downloadInvoice = (order) => {
+    try {
+      downloadOrderPdf(order, customers.find(c => c.id === order.customer_id));
+    } catch (error) {
       toast.error('Erreur : ' + error.message);
     }
-  });
+  };
 
   const sendInvoiceByEmailMutation = useMutation({
     mutationFn: async ({ orderId, customerEmail }) => {
@@ -133,8 +120,7 @@ export default function POSInvoices() {
                       <Button
                         size="sm"
                         variant="outline"
-                        onClick={() => generateInvoiceMutation.mutate(order.id)}
-                        disabled={generateInvoiceMutation.isPending}
+                        onClick={() => downloadInvoice(order)}
                       >
                         <Download className="w-4 h-4" />
                       </Button>
